@@ -66,6 +66,15 @@ from a temp dir named exactly the project containing only
 `/assets/og-image.png`; wiki `/`, a branch, an entry,
 `/assets/og-wiki.png` (200, image/png, 1200x630).
 
+live tonight (Dec 11, 2026, pre-dns): docs face
+https://docs-sooty-one-21.vercel.app · wiki face
+https://wiki-six-iota.vercel.app — both curl-verified (index, project
+section, tcpbot prose, generated code docs, wiki branch + entry,
+json/txt twins, og images 200 image/png 1200x630, cross-links both
+ways). note: wiki.casuconsulto.click currently points at the
+living-wiki-explorer project — moving it to the new wiki face is oz's
+call, not done tonight.
+
 ## waiting on oz
 
 - porkbun 2fa code to wire the `docs` and `wiki` dns records — og urls already point
