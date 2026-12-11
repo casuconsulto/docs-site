@@ -1,1 +1,213 @@
-{"projects":[{"description":"the python glitch engine as an installable package: 29 effects, 20 blends, 4 detectors, 16 shipped ascii palettes, 77 shipped presets, and the dsl that ties them together — one line = one layer, max 20 layers.","endpoints":[{"label":"live app","url":"https://gigglebitch.casuconsulto.click/"},{"label":"api","url":"https://api.casuconsulto.click/"}],"generated":"content/generated/gigglebitch-core.json","live":"https://gigglebitch.casuconsulto.click/","name":"gigglebitch-core","prose":"content/prose/gigglebitch-core.md","repo":"ozmos343/gigglebitch-core (local: ~/workspace/gigglebitch-core)","slug":"gigglebitch-core","status":"documented"},{"description":"one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. force graph, 2d dasher-inspired continuous navigation, 3d waypoint spheres (parked).","endpoints":[{"label":"live (wordspace)","url":"https://wordspace.casuconsulto.click/"}],"generated":null,"live":"https://wordspace.casuconsulto.click/","name":"etymography","prose":"content/prose/etymography.md","repo":"local: ~/workspace/etymology-explorer","slug":"etymography","status":"documented"},{"description":"pub-sub wake system so scripts can trigger work in muse. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.","endpoints":[{"label":"live page","url":"https://bidipoqo.casuconsulto.click/"},{"label":"api base","url":"https://api.casuconsulto.click/bidipoqo"}],"generated":null,"live":"https://bidipoqo.casuconsulto.click/","name":"bidipoqo / wake-trigger","prose":"content/prose/bidipoqo.md","repo":"local: ~/workspace/wake-trigger","slug":"bidipoqo","status":"documented"},{"description":"upload a track, get a kinetic-typography lyric video back. upload prepares the job (transcribe -> align -> stage); nothing renders until the playground's render button is hit.","endpoints":[{"label":"live (upload at root)","url":"https://kinesys.casuconsulto.click/"},{"label":"service","url":"https://api.casuconsulto.click:8001/"}],"generated":null,"live":"https://kinesys.casuconsulto.click/","name":"kinesys","prose":"content/prose/kinesys.md","repo":"local: ~/workspace/kinesys-service (service) + vercel frontend","slug":"kinesys","status":"documented"},{"description":"the irc bot ([0], formerly extendobot): plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. the model prose section — a full modular reference manual set, copied here verbatim.","endpoints":[],"generated":null,"live":null,"name":"tcpbot","prose":"content/prose/tcpbot/","proseIndex":"README.md","repo":"local: ~/workspace/tcpbot-irc-prefix","slug":"tcpbot","status":"documented"},{"description":"the operators manual itself. one catch-all vercel function dispatching to underscore-prefixed handlers, manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings. born documented.","endpoints":[{"label":"manifest json","url":"/api/manifest.json"},{"label":"wiki index json","url":"/api/wiki.json"}],"generated":"content/generated/docs-site.json","live":"https://docs.casuconsulto.click/","name":"docs-site (this site)","prose":"content/prose/docs-site.md","repo":"local: ~/workspace/docs-site","slug":"docs-site","status":"documented"},{"description":"the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.","endpoints":[{"label":"live","url":"https://tunes.casuconsulto.click/"}],"generated":null,"live":"https://tunes.casuconsulto.click/","name":"player (la.playa)","prose":null,"repo":"vercel-apps/player","slug":"player","status":"pending"},{"description":"the personal dashboard — 13 themes, manifest-driven sections planned. documentation pass pending.","endpoints":[{"label":"live","url":"https://dashboard.casuconsulto.click/"}],"generated":null,"live":"https://dashboard.casuconsulto.click/","name":"dashboard","prose":null,"repo":"vercel-apps/dashboard","slug":"dashboard","status":"pending"},{"description":"the music library data behind la.playa — seed catalog, audio hosting, listen ids. documentation pass pending.","endpoints":[],"generated":null,"live":null,"name":"music","prose":null,"repo":"vercel-apps/music","slug":"music","status":"pending"},{"description":"the random website generator. documentation pass pending.","endpoints":[],"generated":null,"live":null,"name":"rng","prose":null,"repo":"vercel-apps/rng","slug":"rng","status":"pending"},{"description":"casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api. documentation pass pending.","endpoints":[{"label":"live","url":"https://casuconsulto.click/"}],"generated":null,"live":"https://casuconsulto.click/","name":"projects hub","prose":null,"repo":"vercel-apps/projects-hub","slug":"hub","status":"pending"}],"site":{"baseUrl":"https://docs.casuconsulto.click","description":"the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.","generatedNote":"manifest-driven: add a project here, drop prose in content/prose/<slug>/, run tools/extract_docs.py for code docs, redeploy. no page code changes.","name":"docs.casuconsulto.click","title":"operators manual"}}
+{
+ "projects": [
+  {
+   "description": "the python glitch engine as an installable package: 29 effects, 20 blends, 4 detectors, 16 shipped ascii palettes, 77 shipped presets, and the dsl that ties them together — one line = one layer, max 20 layers.",
+   "endpoints": [
+    {
+     "label": "live app",
+     "url": "https://gigglebitch.casuconsulto.click/"
+    },
+    {
+     "label": "api",
+     "url": "https://api.casuconsulto.click/"
+    }
+   ],
+   "generated": "content/generated/gigglebitch-core.json",
+   "live": "https://gigglebitch.casuconsulto.click/",
+   "name": "gigglebitch-core",
+   "prose": "content/prose/gigglebitch-core.md",
+   "repo": "ozmos343/gigglebitch-core (local: ~/workspace/gigglebitch-core)",
+   "slug": "gigglebitch-core",
+   "status": "documented",
+   "wiki_slug": "creative",
+   "docs_slug": "gigglebitch-core"
+  },
+  {
+   "description": "one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. force graph, 2d dasher-inspired continuous navigation, 3d waypoint spheres (parked).",
+   "endpoints": [
+    {
+     "label": "live (wordspace)",
+     "url": "https://wordspace.casuconsulto.click/"
+    }
+   ],
+   "generated": null,
+   "live": "https://wordspace.casuconsulto.click/",
+   "name": "etymography",
+   "prose": "content/prose/etymography.md",
+   "repo": "local: ~/workspace/etymology-explorer",
+   "slug": "etymography",
+   "status": "documented",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "etymography"
+  },
+  {
+   "description": "pub-sub wake system so scripts can trigger work in muse. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.",
+   "endpoints": [
+    {
+     "label": "live page",
+     "url": "https://bidipoqo.casuconsulto.click/"
+    },
+    {
+     "label": "api base",
+     "url": "https://api.casuconsulto.click/bidipoqo"
+    }
+   ],
+   "generated": null,
+   "live": "https://bidipoqo.casuconsulto.click/",
+   "name": "bidipoqo / wake-trigger",
+   "prose": "content/prose/bidipoqo.md",
+   "repo": "local: ~/workspace/wake-trigger",
+   "slug": "bidipoqo",
+   "status": "documented",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "bidipoqo"
+  },
+  {
+   "description": "upload a track, get a kinetic-typography lyric video back. upload prepares the job (transcribe -> align -> stage); nothing renders until the playground's render button is hit.",
+   "endpoints": [
+    {
+     "label": "live (upload at root)",
+     "url": "https://kinesys.casuconsulto.click/"
+    },
+    {
+     "label": "service",
+     "url": "https://api.casuconsulto.click:8001/"
+    }
+   ],
+   "generated": null,
+   "live": "https://kinesys.casuconsulto.click/",
+   "name": "kinesys",
+   "prose": "content/prose/kinesys.md",
+   "repo": "local: ~/workspace/kinesys-service (service) + vercel frontend",
+   "slug": "kinesys",
+   "status": "documented",
+   "wiki_slug": "creative",
+   "docs_slug": "kinesys"
+  },
+  {
+   "description": "the irc bot ([0], formerly extendobot): plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. the model prose section — a full modular reference manual set, copied here verbatim.",
+   "endpoints": [],
+   "generated": null,
+   "live": null,
+   "name": "tcpbot",
+   "prose": "content/prose/tcpbot/",
+   "proseIndex": "README.md",
+   "repo": "local: ~/workspace/tcpbot-irc-prefix",
+   "slug": "tcpbot",
+   "status": "documented",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "tcpbot"
+  },
+  {
+   "description": "the operators manual itself. one catch-all vercel function dispatching to underscore-prefixed handlers, manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings. born documented.",
+   "endpoints": [
+    {
+     "label": "manifest json",
+     "url": "/api/manifest.json"
+    },
+    {
+     "label": "wiki index json",
+     "url": "/api/wiki.json"
+    }
+   ],
+   "generated": "content/generated/docs-site.json",
+   "live": "https://docs.casuconsulto.click/",
+   "name": "docs-site (this site)",
+   "prose": "content/prose/docs-site.md",
+   "repo": "local: ~/workspace/docs-site",
+   "slug": "docs-site",
+   "status": "documented",
+   "wiki_slug": "about-the-wiki",
+   "docs_slug": "docs-site"
+  },
+  {
+   "description": "the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.",
+   "endpoints": [
+    {
+     "label": "live",
+     "url": "https://tunes.casuconsulto.click/"
+    }
+   ],
+   "generated": null,
+   "live": "https://tunes.casuconsulto.click/",
+   "name": "player (la.playa)",
+   "prose": null,
+   "repo": "vercel-apps/player",
+   "slug": "player",
+   "status": "pending",
+   "wiki_slug": "creative",
+   "docs_slug": "player"
+  },
+  {
+   "description": "the personal dashboard — 13 themes, manifest-driven sections planned. documentation pass pending.",
+   "endpoints": [
+    {
+     "label": "live",
+     "url": "https://dashboard.casuconsulto.click/"
+    }
+   ],
+   "generated": null,
+   "live": "https://dashboard.casuconsulto.click/",
+   "name": "dashboard",
+   "prose": null,
+   "repo": "vercel-apps/dashboard",
+   "slug": "dashboard",
+   "status": "pending",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "dashboard"
+  },
+  {
+   "description": "the music library data behind la.playa — seed catalog, audio hosting, listen ids. documentation pass pending.",
+   "endpoints": [],
+   "generated": null,
+   "live": null,
+   "name": "music",
+   "prose": null,
+   "repo": "vercel-apps/music",
+   "slug": "music",
+   "status": "pending",
+   "wiki_slug": "creative",
+   "docs_slug": "music"
+  },
+  {
+   "description": "the random website generator. documentation pass pending.",
+   "endpoints": [],
+   "generated": null,
+   "live": null,
+   "name": "rng",
+   "prose": null,
+   "repo": "vercel-apps/rng",
+   "slug": "rng",
+   "status": "pending",
+   "wiki_slug": "technomancy",
+   "docs_slug": "rng"
+  },
+  {
+   "description": "casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api. documentation pass pending.",
+   "endpoints": [
+    {
+     "label": "live",
+     "url": "https://casuconsulto.click/"
+    }
+   ],
+   "generated": null,
+   "live": "https://casuconsulto.click/",
+   "name": "projects hub",
+   "prose": null,
+   "repo": "vercel-apps/projects-hub",
+   "slug": "hub",
+   "status": "pending",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "hub"
+  }
+ ],
+ "site": {
+  "baseUrl": "https://docs.casuconsulto.click",
+  "description": "the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.",
+  "generatedNote": "manifest-driven: add a project here, drop prose in content/prose/<slug>/, run tools/extract_docs.py for code docs, redeploy. no page code changes.",
+  "name": "docs.casuconsulto.click",
+  "title": "operators manual",
+  "wikiBaseUrl": "https://wiki.casuconsulto.click",
+  "split": "two sites, one system (oz, Dec 11 2026): docs.casuconsulto.click = technical/operational documentation; wiki.casuconsulto.click = personal, vibes-oriented documentation about oz's life. each project may declare wiki_slug (its counterpart branch on the wiki side) and docs_slug; cross-links render both ways."
+ }
+}

@@ -18,6 +18,55 @@ const path = require('path');
 
 const manifest = require('../manifest.json');
 const wiki = require('../content/wiki.json');
+const siteFile = require('../site.json');
+
+/**
+ * The two sites of the one system (oz, Dec 11 2026): docs is the
+ * technical/operational manual, wiki is the personal, vibes-oriented
+ * documentation of oz's life. Same repo, same router, same data layer —
+ * the deployment's mode (site.json, SITE_MODE env wins) decides which
+ * face renders. Cross-links between the faces come from each manifest
+ * entry's wiki_slug / docs_slug and render both ways.
+ */
+const SITE_CONFIGS = {
+  docs: {
+    mode: 'docs', name: 'docs.casuconsulto.click',
+    baseUrl: 'https://docs.casuconsulto.click',
+    otherBaseUrl: 'https://wiki.casuconsulto.click',
+    otherName: 'wiki.casuconsulto.click',
+    ogImage: '/assets/og-image.png', icon: '/assets/apple-touch-icon.png',
+    ogAlt: 'docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black',
+    tagline: 'the operators manual',
+  },
+  wiki: {
+    mode: 'wiki', name: 'wiki.casuconsulto.click',
+    baseUrl: 'https://wiki.casuconsulto.click',
+    otherBaseUrl: 'https://docs.casuconsulto.click',
+    otherName: 'docs.casuconsulto.click',
+    ogImage: '/assets/og-wiki.png', icon: '/assets/apple-touch-icon-wiki.png',
+    ogAlt: 'wiki.casuconsulto.click — the living wiki, glitch halftone in neon green pink and cyan on black',
+    tagline: 'the living wiki',
+  },
+};
+
+/**
+ * Which site this deployment serves, with its full config.
+ * @returns {object} the active site config (docs unless mode says wiki).
+ */
+const siteConfig = () => {
+  const mode = process.env.SITE_MODE || siteFile.mode;
+  return SITE_CONFIGS[mode] || SITE_CONFIGS.docs;
+};
+
+/**
+ * Projects whose wiki counterpart is a given branch — the reverse
+ * cross-link, rendered on wiki branch pages ("the operational version
+ * of this lives over on docs").
+ * @param {string} branchSlug - wiki branch slug.
+ * @returns {Array<object>} manifest projects pointing at that branch.
+ */
+const projectsForWikiBranch = (branchSlug) =>
+  manifest.projects.filter((p) => p.wiki_slug === branchSlug);
 
 // Static requires, one per generated project — a dynamic require would
 // look fine locally and ship an empty bundle (the hub router learned this
@@ -109,6 +158,6 @@ const wikiEntry = (id) => {
 };
 
 module.exports = {
-  manifest, site, projects, projectBySlug, generatedDocs, proseFor,
-  wikiData, wikiBranch, wikiEntry,
+  manifest, site, siteConfig, projects, projectBySlug, generatedDocs,
+  proseFor, wikiData, wikiBranch, wikiEntry, projectsForWikiBranch,
 };

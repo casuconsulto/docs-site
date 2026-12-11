@@ -87,14 +87,14 @@
      "kind": "function",
      "signature": "send(res, status, type, body)",
      "doc": "Send a response with a content type and a modest edge-cache header.\nContent is committed data, so a short shared cache is safe; writes are\ndeploys, which purge it.\n@param {object} res - vercel/node response.\n@param {number} status - http status code.\n@param {string} type - content-type value.\n@param {string} body - response body.\n@returns {void}",
-     "line": 209
+     "line": 214
     },
     {
      "name": "queryOf",
      "kind": "function",
      "signature": "queryOf(req)",
      "doc": "Parse the query string of a request url into a plain object.\n@param {object} req - vercel/node request.\n@returns {object} query params (first value wins).",
-     "line": 221
+     "line": 226
     }
    ]
   },
@@ -128,14 +128,14 @@
      "kind": "function",
      "signature": "moduleHtml(mod)",
      "doc": "Render one module of generated code documentation: module docstring,\nthen each symbol with signature and doc. Undocumented symbols are shown\nas such — the coverage gap is part of the manual's honesty.\n@param {object} mod - generated module {path, doc, symbols}.\n@returns {string} html.",
-     "line": 94
+     "line": 95
     },
     {
      "name": "codePage",
      "kind": "function",
      "signature": "codePage(slug)",
      "doc": "Build the generated code-reference page for a project.\n@param {string} slug - project slug from the url.\n@returns {object|null} page object, or null when no docs are generated.",
-     "line": 109
+     "line": 110
     }
    ]
   },
@@ -144,114 +144,149 @@
    "doc": "The data layer of the operators manual: the projects manifest, the\nmigrated living-wiki dataset, the generated code-docs JSON, and the\nprose files. JSON is required statically (literal paths only) so\nvercel's bundler ships it inside the function; prose markdown is read\nfrom content/ via fs, which vercel.json pulls in with includeFiles.\n\nThis module is the seam the database-backed future swaps: handlers ask\nthe store for projects/entries/docs and never touch the filesystem or\nthe raw JSON shapes themselves.",
    "symbols": [
     {
+     "name": "SITE_CONFIGS",
+     "kind": "const",
+     "signature": "const SITE_CONFIGS = {",
+     "doc": "The two sites of the one system (oz, Dec 11 2026): docs is the\ntechnical/operational manual, wiki is the personal, vibes-oriented\ndocumentation of oz's life. Same repo, same router, same data layer —\nthe deployment's mode (site.json, SITE_MODE env wins) decides which\nface renders. Cross-links between the faces come from each manifest\nentry's wiki_slug / docs_slug and render both ways.",
+     "line": 31
+    },
+    {
+     "name": "siteConfig",
+     "kind": "function",
+     "signature": "siteConfig()",
+     "doc": "Which site this deployment serves, with its full config.\n@returns {object} the active site config (docs unless mode says wiki).",
+     "line": 56
+    },
+    {
+     "name": "projectsForWikiBranch",
+     "kind": "function",
+     "signature": "projectsForWikiBranch(branchSlug)",
+     "doc": "Projects whose wiki counterpart is a given branch — the reverse\ncross-link, rendered on wiki branch pages (\"the operational version\nof this lives over on docs\").\n@param {string} branchSlug - wiki branch slug.\n@returns {Array<object>} manifest projects pointing at that branch.",
+     "line": 68
+    },
+    {
      "name": "projects",
      "kind": "function",
      "signature": "projects()",
      "doc": "All projects declared in the manifest, in manifest order.\n@returns {Array<object>} project entries.",
-     "line": 37
+     "line": 86
     },
     {
      "name": "projectBySlug",
      "kind": "function",
      "signature": "projectBySlug(slug)",
      "doc": "Look up one project by slug.\n@param {string} slug - manifest slug, e.g. \"tcpbot\".\n@returns {object|null} the project entry, or null if undeclared.",
-     "line": 44
+     "line": 93
     },
     {
      "name": "site",
      "kind": "function",
      "signature": "site()",
      "doc": "The site block of the manifest (name, title, description, base url).\n@returns {object} site metadata.",
-     "line": 51
+     "line": 100
     },
     {
      "name": "generatedDocs",
      "kind": "function",
      "signature": "generatedDocs(slug)",
      "doc": "Generated code documentation for a project, if the extractor has run.\n@param {string} slug - project slug.\n@returns {object|null} the generated-docs document, or null.",
-     "line": 58
+     "line": 107
     },
     {
      "name": "proseFor",
      "kind": "function",
      "signature": "proseFor(project, file)",
      "doc": "Read a prose file declared in the manifest. A prose path ending in \"/\"\nis a directory of markdown manuals (tcpbot's model section): the index\nfile renders as the section front page and siblings are listed.\n@param {object} project - manifest project entry.\n@param {string} [file] - specific file inside a prose directory.\n@returns {{markdown: string, files: Array<string>}|null} prose payload,\n  or null when the project has no prose yet (documentation pending).",
-     "line": 69
+     "line": 118
     },
     {
      "name": "wikiData",
      "kind": "function",
      "signature": "wikiData()",
      "doc": "The migrated living-wiki dataset (branches with full entry bodies).\n@returns {object} wiki document as written by tools/migrate_wiki.py.",
-     "line": 89
+     "line": 138
     },
     {
      "name": "wikiBranch",
      "kind": "function",
      "signature": "wikiBranch(slug)",
      "doc": "Look up a wiki branch by its url slug.\n@param {string} slug - branch slug, e.g. \"agent-projects\".\n@returns {object|null} branch with entries, or null.",
-     "line": 96
+     "line": 145
     },
     {
      "name": "wikiEntry",
      "kind": "function",
      "signature": "wikiEntry(id)",
      "doc": "Look up one wiki entry by id across all branches.\n@param {string} id - entry id from the explorer dataset.\n@returns {{branch: object, entry: object}|null} entry plus its branch.",
-     "line": 103
+     "line": 152
     }
    ]
   },
   {
    "path": "api/_wiki.js",
-   "doc": "The living wiki section: branch index, per-branch entry listings, and\nfull entry pages, server-rendered from the migrated explorer dataset\n(content/wiki.json, a copy — the explorer originals are untouched).\nEntries render their markdown bodies; the json twin of every page is\nthe dumb-client route into the same content.",
+   "doc": "The living wiki face of the system — wiki.casuconsulto.click, the\npersonal, vibes-oriented documentation of oz's life (the docs face is\nthe operational one; same repo, same router, mode decides). Branch\nindex, per-branch listings and full entry pages, server-rendered from\nthe migrated explorer dataset (content/wiki.json, a copy — originals\nuntouched). Branch pages cross-link their operational counterparts on\ndocs via the manifest's wiki_slug fields, and the docs face answers\n/wiki/* with a signpost page pointing here, deep links preserved.",
    "symbols": [
     {
-     "name": "wikiIndexPage",
+     "name": "docsCounterpartHtml",
      "kind": "function",
-     "signature": "wikiIndexPage()",
-     "doc": "Build the wiki branch index page, including an honest account of what\nthe migration carried and what stayed behind in the explorer.\n@returns {object} page object.",
-     "line": 20
+     "signature": "docsCounterpartHtml(branchSlug)",
+     "doc": "The \"operational counterpart\" cross-link block for a branch: projects\nwhose manifest wiki_slug points here get linked back to docs.\n@param {string} branchSlug - wiki branch slug.\n@returns {string} html, or '' when no project points at this branch.",
+     "line": 24
+    },
+    {
+     "name": "wikiHomePage",
+     "kind": "function",
+     "signature": "wikiHomePage()",
+     "doc": "Build the wiki home page: what this place is (in the house voice —\nseriously silly, maximally authentic), the branch index, and an honest\naccount of the migration extent.\n@returns {object} page object.",
+     "line": 39
     },
     {
      "name": "wikiBranchPage",
      "kind": "function",
      "signature": "wikiBranchPage(slug)",
      "doc": "Build one branch's entry listing.\n@param {string} slug - branch slug from the url.\n@returns {object|null} page object, or null for an unknown branch.",
-     "line": 61
+     "line": 87
     },
     {
      "name": "wikiEntryPage",
      "kind": "function",
      "signature": "wikiEntryPage(id)",
      "doc": "Build one entry's full-text page.\n@param {string} id - entry id from the url.\n@returns {object|null} page object, or null for an unknown id.",
-     "line": 94
+     "line": 121
+    },
+    {
+     "name": "wikiSignpostPage",
+     "kind": "function",
+     "signature": "wikiSignpostPage(parts)",
+     "doc": "The docs-face signpost for /wiki/*: the wiki moved to its own house,\ndeep links translate (/wiki/entry/<id> -> wiki /entry/<id>,\n/wiki/<branch> -> wiki /<branch>).\n@param {Array<string>} parts - path segments after \"wiki\".\n@returns {object} page object.",
+     "line": 146
     }
    ]
   },
   {
    "path": "api/router.js",
-   "doc": "/api/router — the single serverless function of docs.casuconsulto.click.\nEvery url rewrites here (see vercel.json) with ?path=<original path>,\nthe same one-function router pattern the projects hub bouncer uses:\nhandlers live beside this file as underscore-prefixed modules (vercel\nmakes no functions out of _-prefixed files) and this file dispatches to\nthem. Tomorrow's ssr kit absorbs this as one more route table; the\npublic urls never change.\n\nRoutes (all server-rendered, full content on arrival):\n  /                              manual index, manifest-driven\n  /projects/<slug>/              project section (prose + endpoints)\n  /projects/<slug>/prose/<file>  one manual from a prose directory\n  /projects/<slug>/code/         generated code reference\n  /wiki/                         living wiki branch index\n  /wiki/<branch>/                branch entry listing\n  /wiki/entry/<id>/              full entry text\n  /api/manifest.json             projects manifest (dumb-client door)\n  /api/projects/<slug>.json      one project\n  /api/generated/<slug>.json     generated code docs, raw\n  /api/wiki.json                 wiki index\n  /api/wiki/entry/<id>.json      one wiki entry\nAny html page also answers ?format=json and ?format=txt.\n\nThe requires below are STATIC on purpose: vercel's bundler only\nincludes files it can see in literal require() calls.",
+   "doc": "/api/router — the single serverless function of docs.casuconsulto.click.\nEvery url rewrites here (see vercel.json) with ?path=<original path>,\nthe same one-function router pattern the projects hub bouncer uses:\nhandlers live beside this file as underscore-prefixed modules (vercel\nmakes no functions out of _-prefixed files) and this file dispatches to\nthem. Tomorrow's ssr kit absorbs this as one more route table; the\npublic urls never change.\n\nRoutes (all server-rendered, full content on arrival):\n  /                              manual index, manifest-driven\n  /projects/<slug>/              project section (prose + endpoints)\n  /projects/<slug>/prose/<file>  one manual from a prose directory\n  /projects/<slug>/code/         generated code reference\ndocs face (mode=docs):  /  /projects/<slug>/[/prose/<file>|/code/]\n  /wiki/* is a signpost to the wiki face, deep links preserved.\nwiki face (mode=wiki):  /  /<branch>/  /entry/<id>/\n  the living wiki — personal documentation, vibes division.\n  /api/manifest.json             projects manifest (dumb-client door)\n  /api/projects/<slug>.json      one project\n  /api/generated/<slug>.json     generated code docs, raw\n  /api/wiki.json                 wiki index\n  /api/wiki/entry/<id>.json      one wiki entry\nAny html page also answers ?format=json and ?format=txt.\n\nThe requires below are STATIC on purpose: vercel's bundler only\nincludes files it can see in literal require() calls.",
    "symbols": [
     {
      "name": "resolvePage",
      "kind": "function",
      "signature": "resolvePage(parts)",
      "doc": "Resolve a url path to a page object via the handler modules.\n@param {Array<string>} parts - decoded path segments, no empties.\n@returns {object|null} page {title, description, path, bodyHtml, text, json}.",
-     "line": 43
+     "line": 45
     },
     {
      "name": "notFoundPage",
      "kind": "function",
      "signature": "notFoundPage(path)",
      "doc": "The 404 page — still a real page with json/txt twins, still glitch.\n@param {string} path - the path that missed.\n@returns {object} page object with status 404.",
-     "line": 65
+     "line": 69
     },
     {
      "name": "handler",
      "kind": "function",
      "signature": "handler(req, res)",
      "doc": "The function entry point. Reads ?path= from the rewrite (falling back\nto the raw url path for local runs), dispatches to a handler, and\nrenders html, json or txt per ?format=. Read-only: non-GET/HEAD\nmethods get a 405, since the manual takes no writes over http.\n@param {object} req - vercel/node request.\n@param {object} res - vercel/node response.\n@returns {void}",
-     "line": 87
+     "line": 91
     }
    ]
   },
@@ -352,16 +387,16 @@
     {
      "name": "make_og",
      "kind": "function",
-     "signature": "make_og(path)",
-     "doc": "Render the 1200x630 og image: channel-split title over halftone.",
+     "signature": "make_og(path, lines=('docs.casuconsulto', '.click'), sub='the operators manual', small=\"an interactive hitchhiker's guide to the ecosystem\", seed=343)",
+     "doc": "Render a 1200x630 og image: channel-split title over halftone.\n\nParameterised for the two faces of the system — docs and wiki each\nget a unique image in the same glitch language (standing og rule:\nunique per subdomain, never a shared placeholder).",
      "line": 74
     },
     {
      "name": "make_touch_icon",
      "kind": "function",
-     "signature": "make_touch_icon(path)",
-     "doc": "Render the 180x180 touch icon: a green 'd.' glitch mark on black.",
-     "line": 100
+     "signature": "make_touch_icon(path, mark='d.', seed=34)",
+     "doc": "Render a 180x180 touch icon: a green glitch mark on black.",
+     "line": 105
     }
    ]
   },
@@ -388,7 +423,7 @@
  ],
  "stats": {
   "modules": 10,
-  "symbols": 46,
-  "documented": 46
+  "symbols": 51,
+  "documented": 51
  }
 }

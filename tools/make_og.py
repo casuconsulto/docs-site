@@ -71,9 +71,17 @@ def smear_bars(draw, width, height, rng):
                        fill=tuple(c // 3 for c in color))
 
 
-def make_og(path):
-    """Render the 1200x630 og image: channel-split title over halftone."""
-    rng = random.Random(343)
+def make_og(path, lines=("docs.casuconsulto", ".click"),
+            sub="the operators manual",
+            small="an interactive hitchhiker's guide to the ecosystem",
+            seed=343):
+    """Render a 1200x630 og image: channel-split title over halftone.
+
+    Parameterised for the two faces of the system — docs and wiki each
+    get a unique image in the same glitch language (standing og rule:
+    unique per subdomain, never a shared placeholder).
+    """
+    rng = random.Random(seed)
     img = Image.new("RGB", (1200, 630), BG)
     draw = ImageDraw.Draw(img)
     halftone(draw, 1200, 630, rng)
@@ -81,31 +89,28 @@ def make_og(path):
     title_font = load_font(84)
     sub_font = load_font(40)
     small_font = load_font(28)
-    lines = ["docs.casuconsulto", ".click"]
     y = 150
     for line in lines:
         for dx, color in ((4, PINK), (-4, CYAN), (0, INK)):
             draw.text((90 + dx, y), line, font=title_font, fill=color)
         y += 104
     draw.rectangle([92, y + 6, 92 + 340, y + 14], fill=GREEN)
-    draw.text((90, y + 36), "the operators manual", font=sub_font, fill=GREEN)
-    draw.text((90, y + 96),
-              "an interactive hitchhiker's guide to the ecosystem",
-              font=small_font, fill=(139, 149, 165))
+    draw.text((90, y + 36), sub, font=sub_font, fill=GREEN)
+    draw.text((90, y + 96), small, font=small_font, fill=(139, 149, 165))
     img = scanlines(img)
     img.save(path, "PNG")
     print(f"og: {path} {img.size}")
 
 
-def make_touch_icon(path):
-    """Render the 180x180 touch icon: a green 'd.' glitch mark on black."""
-    rng = random.Random(34)
+def make_touch_icon(path, mark="d.", seed=34):
+    """Render a 180x180 touch icon: a green glitch mark on black."""
+    rng = random.Random(seed)
     img = Image.new("RGB", (180, 180), BG)
     draw = ImageDraw.Draw(img)
     halftone(draw, 180, 180, rng)
     font = load_font(96)
     for dx, color in ((3, PINK), (-3, CYAN), (0, GREEN)):
-        draw.text((38 + dx, 34), "d.", font=font, fill=color)
+        draw.text((38 + dx, 34), mark, font=font, fill=color)
     img = scanlines(img)
     img.save(path, "PNG")
     print(f"icon: {path} {img.size}")
@@ -115,3 +120,10 @@ if __name__ == "__main__":
     os.makedirs(ASSETS, exist_ok=True)
     make_og(os.path.join(ASSETS, "og-image.png"))
     make_touch_icon(os.path.join(ASSETS, "apple-touch-icon.png"))
+    make_og(os.path.join(ASSETS, "og-wiki.png"),
+            lines=("wiki.casuconsulto", ".click"),
+            sub="the living wiki",
+            small="personal documentation, vibes division",
+            seed=719)
+    make_touch_icon(os.path.join(ASSETS, "apple-touch-icon-wiki.png"),
+                    mark="w.", seed=71)

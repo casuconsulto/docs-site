@@ -13,9 +13,10 @@
  *   /projects/<slug>/              project section (prose + endpoints)
  *   /projects/<slug>/prose/<file>  one manual from a prose directory
  *   /projects/<slug>/code/         generated code reference
- *   /wiki/                         living wiki branch index
- *   /wiki/<branch>/                branch entry listing
- *   /wiki/entry/<id>/              full entry text
+ * docs face (mode=docs):  /  /projects/<slug>/[/prose/<file>|/code/]
+ *   /wiki/* is a signpost to the wiki face, deep links preserved.
+ * wiki face (mode=wiki):  /  /<branch>/  /entry/<id>/
+ *   the living wiki — personal documentation, vibes division.
  *   /api/manifest.json             projects manifest (dumb-client door)
  *   /api/projects/<slug>.json      one project
  *   /api/generated/<slug>.json     generated code docs, raw
@@ -32,7 +33,8 @@
 const { layout, send, queryOf, esc } = require('./_lib');
 const { homePage } = require('./_home');
 const { projectPage, codePage } = require('./_project');
-const { wikiIndexPage, wikiBranchPage, wikiEntryPage } = require('./_wiki');
+const { wikiHomePage, wikiBranchPage, wikiEntryPage, wikiSignpostPage } = require('./_wiki');
+const store = require('./_store');
 const { dataPayload } = require('./_data');
 
 /**
@@ -41,6 +43,13 @@ const { dataPayload } = require('./_data');
  * @returns {object|null} page {title, description, path, bodyHtml, text, json}.
  */
 const resolvePage = (parts) => {
+  const cfg = store.siteConfig();
+  if (cfg.mode === 'wiki') {
+    if (parts.length === 0) return wikiHomePage();
+    if (parts[0] === 'entry' && parts[1]) return wikiEntryPage(parts[1]);
+    if (parts.length === 1) return wikiBranchPage(parts[0]);
+    return null;
+  }
   if (parts.length === 0) return homePage();
   if (parts[0] === 'projects' && parts[1]) {
     if (parts[2] === 'code') return codePage(parts[1]);
@@ -48,12 +57,7 @@ const resolvePage = (parts) => {
     if (parts.length === 2) return projectPage(parts[1]);
     return null;
   }
-  if (parts[0] === 'wiki') {
-    if (parts.length === 1) return wikiIndexPage();
-    if (parts[1] === 'entry' && parts[2]) return wikiEntryPage(parts[2]);
-    if (parts.length === 2) return wikiBranchPage(parts[1]);
-    return null;
-  }
+  if (parts[0] === 'wiki') return wikiSignpostPage(parts.slice(1));
   return null;
 };
 
@@ -108,6 +112,7 @@ const handler = (req, res) => {
   }
 
   const page = resolvePage(parts) || notFoundPage(path);
+  page.cfg = store.siteConfig();
   const status = page.status || 200;
   if (query.format === 'json') {
     return send(res, status, 'application/json; charset=utf-8',

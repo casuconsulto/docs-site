@@ -139,12 +139,17 @@ const BASE_URL = 'https://docs.casuconsulto.click';
  * @returns {string} the complete html document.
  */
 const layout = (page) => {
-  const title = page.title === 'operators manual'
-    ? 'docs.casuconsulto.click — operators manual'
-    : `${page.title} — docs.casuconsulto.click`;
+  const cfg = page.cfg || { name: 'docs.casuconsulto.click', baseUrl: BASE_URL,
+    otherBaseUrl: 'https://wiki.casuconsulto.click', otherName: 'wiki.casuconsulto.click',
+    ogImage: '/assets/og-image.png', icon: '/assets/apple-touch-icon.png',
+    ogAlt: 'docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black',
+    tagline: 'the operators manual', mode: 'docs' };
+  const title = page.title === cfg.tagline
+    ? `${cfg.name} — ${cfg.tagline}`
+    : `${page.title} — ${cfg.name}`;
   const desc = page.description
     || 'the operators manual for oz\'s cognitive/operational ecosystem.';
-  const url = BASE_URL + (page.path || '/');
+  const url = cfg.baseUrl + (page.path || '/');
   const sep = (page.path || '/').includes('?') ? '&' : '?';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -155,30 +160,30 @@ const layout = (page) => {
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:site_name" content="docs.casuconsulto.click">
+<meta property="og:site_name" content="${esc(cfg.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${BASE_URL}/assets/og-image.png">
+<meta property="og:image" content="${cfg.baseUrl}${cfg.ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black">
+<meta property="og:image:alt" content="${esc(cfg.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${BASE_URL}/assets/og-image.png">
+<meta name="twitter:image" content="${cfg.baseUrl}${cfg.ogImage}">
 <link rel="alternate" type="application/json" href="${esc(page.path || '/')}${sep}format=json" title="this page as json">
 <link rel="alternate" type="text/plain" href="${esc(page.path || '/')}${sep}format=txt" title="this page as plain text">
 <link rel="alternate" type="application/json" href="/api/manifest.json" title="projects manifest">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="${cfg.icon}">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <div class="scanlines" aria-hidden="true"></div>
 <header class="topbar">
-<a class="brand" href="/">docs<span class="dot">.</span>casuconsulto<span class="dot">.</span>click</a>
+<a class="brand" href="/">${esc(cfg.name).replace(/\./g, '<span class="dot">.</span>')}</a>
 <nav>
-<a href="/">manual</a>
-<a href="/wiki/">living wiki</a>
+<a href="/">${cfg.mode === 'wiki' ? 'the living wiki' : 'manual'}</a>
+<a href="${cfg.otherBaseUrl}/">${esc(cfg.otherName)}</a>
 <a href="/api/manifest.json">manifest.json</a>
 </nav>
 </header>
@@ -186,7 +191,7 @@ const layout = (page) => {
 ${page.bodyHtml}
 </main>
 <footer>
-<p>the operators manual — server-rendered, js is only an enhancement.
+<p>${esc(cfg.tagline)} — server-rendered, js is only an enhancement.
 this page as <a href="${esc(page.path || '/')}${sep}format=json">json</a> ·
 <a href="${esc(page.path || '/')}${sep}format=txt">txt</a> ·
 <a href="/api/manifest.json">manifest</a> · <a href="/api/wiki.json">wiki index</a></p>

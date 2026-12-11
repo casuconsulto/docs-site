@@ -1,9 +1,22 @@
-# docs-site — docs.casuconsulto.click, the operators manual
+# docs-site — docs + wiki, two sites one system
 
-the home of the operators manual: an interactive hitchhiker's guide to
-oz's life and cognitive/operational ecosystem, a living documentation
-system, the living wiki all grown up. foundation built overnight
-Dec 11, 2026.
+an interactive hitchhiker's guide to oz's life and cognitive/operational
+ecosystem, a living documentation system, the living wiki all grown up.
+foundation built overnight Dec 11, 2026.
+
+**two faces (oz, Dec 11 2026):** docs.casuconsulto.click = technical /
+operational documentation (the operators manual). wiki.casuconsulto.click
+= personal, vibes-oriented documentation about oz's life (the living
+wiki). one repo, one router, one data layer; `site.json` mode (or
+`SITE_MODE` env) decides which face a deployment serves. manifest entries
+carry `wiki_slug` / `docs_slug` cross-links, rendered both ways; docs
+answers `/wiki/*` with a signpost preserving deep links.
+
+**voice rule:** written prose is seriously silly, casu consulto absurdist
+energy, humor first-class, vulnerability and maximal authenticity,
+lowercase except proper nouns. dry boilerplate is fine for generated
+reference; the written voice is never boring. accuracy first in
+generated reference; voice lives in intros, section prose, rationale.
 
 ## shape
 
@@ -43,15 +56,19 @@ don't bundle — see the comment there).
 
 ## deploy
 
-vercel project `docs`, scope `ozmos`. deploy from a temp dir named exactly
-`docs` containing only `api/ assets/ content/ manifest.json vercel.json`
-plus `.vercel/` linkage (kept in this repo). curl-verify after: `/`,
-a project section, `/projects/gigglebitch-core/code/`, `/wiki/`,
-`/assets/og-image.png` (200, image/png, 1200x630).
+vercel projects `docs` and `wiki`, scope `ozmos`, same code. deploy each
+from a temp dir named exactly the project containing only
+`api/ assets/ content/ manifest.json site.json vercel.json` plus
+`.vercel/` linkage; the wiki copy gets `site.json` mode flipped to
+`wiki`. linkage for both kept in this repo (`.vercel-docs/`,
+`.vercel-wiki/`). curl-verify after: docs `/`, a project section,
+`/projects/gigglebitch-core/code/`, `/wiki/` signpost,
+`/assets/og-image.png`; wiki `/`, a branch, an entry,
+`/assets/og-wiki.png` (200, image/png, 1200x630).
 
 ## waiting on oz
 
-- porkbun 2fa code to wire the `docs` dns record — og urls already point
+- porkbun 2fa code to wire the `docs` and `wiki` dns records — og urls already point
   at https://docs.casuconsulto.click/ as final.
 - github remote (gh unauthenticated on the vm; local repo only for now).
 - documentation pass for player/dashboard/music/rng/hub (manifest
