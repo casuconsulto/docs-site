@@ -199,6 +199,28 @@
    "status": "pending",
    "wiki_slug": "agent-projects",
    "docs_slug": "hub"
+  },
+  {
+   "description": "the central theme schema — one json definition per theme (origin project, preferred font slug, 19 semantic color tokens, palettes as subset overrides, structure tokens carrying the reskin, reasoned escape hatch), generated to canonical or per-project adapter css and vendored at build time. global set: dashboard 13 + playa = 14; selectors segregate by origin project. operators-manual chapter pending — the repo readme (model + opt-in) and schema.md (token reference with evidence) are the source of truth meanwhile, and the chapter should link those rather than duplicating the token table.",
+   "endpoints": [
+    {
+     "label": "repo",
+     "url": "https://github.com/ozmos343/themes"
+    },
+    {
+     "label": "schema reference",
+     "url": "https://github.com/ozmos343/themes/blob/main/schema.md"
+    }
+   ],
+   "generated": null,
+   "live": null,
+   "name": "themes (central schema)",
+   "prose": null,
+   "repo": "ozmos343/themes (local: ~/workspace/themes)",
+   "slug": "themes",
+   "status": "pending",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "themes"
   }
  ],
  "site": {
