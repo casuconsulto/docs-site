@@ -72,7 +72,6 @@ const projectPage = (slug, proseFile) => {
   const meta = [
     p.repo ? `<li>repo: ${repoHtml(p.repo)}</li>` : '',
     p.live ? `<li>live: <a href="${esc(p.live)}">${esc(p.live)}</a></li>` : '',
-    p.prose ? `<li>prose: <code>${esc(p.prose)}</code></li>` : '',
     p.generated ? `<li>generated docs: <code>${esc(p.generated)}</code> — <a href="/projects/${esc(slug)}/code/">browse</a> · <a href="/api/generated/${esc(slug)}.json">json</a></li>` : '',
   ].join('');
   const bodyHtml = `<p class="kicker"><a href="/">manual</a> / projects</p>

@@ -325,8 +325,6 @@ def project_page(store, slug, prose_file=None):
         meta.append("<li>repo: %s</li>" % repo_html(p["repo"]))
     if p.get("live"):
         meta.append('<li>live: <a href="%s">%s</a></li>' % (esc(p["live"]), esc(p["live"])))
-    if p.get("prose"):
-        meta.append("<li>prose: <code>%s</code></li>" % esc(p["prose"]))
     if p.get("generated"):
         meta.append('<li>generated docs: <code>%s</code> — <a href="/projects/%s/code/">browse</a>'
                     ' · <a href="/api/generated/%s.json">json</a></li>'
