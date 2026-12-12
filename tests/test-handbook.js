@@ -67,6 +67,23 @@ for (const f of chapters) {
   assert(index.includes(`/projects/${SLUG}/prose/${f}`), `index links ${f}`);
 }
 
+// Shadow patterns: every pattern + worked-example chapter (01-13) carries
+// a counter-example section; the definition lives in the index and ch 01;
+// the starter kit carries the compact one-line shadow list.
+const SHADOW_DEF = 'looks like the pattern and feels like doing the work, but quietly inverts it';
+assert(index.includes(SHADOW_DEF), 'index defines shadow pattern');
+for (const f of chapters.slice(0, 13)) {
+  const md = fs.readFileSync(path.join(dir, f), 'utf8');
+  assert(md.includes('## the shadow pattern'), `${f}: shadow pattern section`);
+  assert(/the tell/i.test(md), `${f}: shadow names the tell`);
+  assert(/the exit/i.test(md), `${f}: shadow names the exit`);
+}
+const ch01 = fs.readFileSync(path.join(dir, chapters[0]), 'utf8');
+assert(ch01.includes(SHADOW_DEF), 'chapter 01 defines shadow pattern');
+const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
+assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');
+assert(starter.includes('dictation:'), 'starter kit dictation phrasing');
+
 /** Fetch a path from the local smoke server. */
 const get = (port, p) => new Promise((resolve, reject) => {
   http.get({ host: '127.0.0.1', port, path: p }, (res) => {
