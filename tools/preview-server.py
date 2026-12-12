@@ -152,8 +152,15 @@ class Store:
                 d = os.path.join(self.root, "content", rel)
                 files = sorted(f for f in os.listdir(d) if f.endswith(".md"))
                 wanted = file if file in files else (project.get("proseIndex") or files[0])
+                titles = {}
+                for name in files:
+                    with open(os.path.join(d, name)) as f:
+                        h1 = re.search(r"^#\s+(.+)$", f.read(512), re.M)
+                    if h1:
+                        titles[name] = h1.group(1).strip()
                 with open(os.path.join(d, wanted)) as f:
-                    return {"markdown": f.read(), "files": files, "file": wanted}
+                    return {"markdown": f.read(), "files": files,
+                            "titles": titles, "file": wanted}
             with open(os.path.join(self.root, "content", rel)) as f:
                 return {"markdown": f.read(), "files": [], "file": None}
         except OSError as err:
@@ -356,7 +363,8 @@ def project_page(store, slug, prose_file=None):
         if prose["files"] and len(prose["files"]) >= 2:
             items = []
             for f in prose["files"]:
-                label = f.replace(".md", "").replace("_", " ").lower()
+                label = prose.get("titles", {}).get(f) or \
+                    f.replace(".md", "").replace("_", " ").lower()
                 href = ("/projects/%s/" % p["slug"] if f == (p.get("proseIndex") or prose["files"][0])
                         else "/projects/%s/prose/%s" % (p["slug"], f))
                 current = ' aria-current="page"' if f == prose["file"] else ""

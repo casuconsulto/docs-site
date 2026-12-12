@@ -112,8 +112,10 @@ const generatedDocs = (slug) => GENERATED[slug] || null;
  * file renders as the section front page and siblings are listed.
  * @param {object} project - manifest project entry.
  * @param {string} [file] - specific file inside a prose directory.
- * @returns {{markdown: string, files: Array<string>}|null} prose payload,
- *   or null when the project has no prose yet (documentation pending).
+ * @returns {{markdown: string, files: Array<string>,
+ *   titles: Object<string,string>}|null} prose payload (titles maps each
+ *   sibling file to its h1, so nav labels track chapter titles, not
+ *   filenames), or null when the project has no prose yet.
  */
 const proseFor = (project, file) => {
   if (!project.prose) return null;
@@ -123,7 +125,13 @@ const proseFor = (project, file) => {
       const dir = path.join(CONTENT_ROOT, rel);
       const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
       const wanted = file && files.includes(file) ? file : (project.proseIndex || files[0]);
-      return { markdown: fs.readFileSync(path.join(dir, wanted), 'utf8'), files, file: wanted };
+      const titles = {};
+      for (const f of files) {
+        const head = fs.readFileSync(path.join(dir, f), 'utf8').slice(0, 512);
+        const h1 = head.match(/^#\s+(.+)$/m);
+        if (h1) titles[f] = h1[1].trim();
+      }
+      return { markdown: fs.readFileSync(path.join(dir, wanted), 'utf8'), files, titles, file: wanted };
     }
     return { markdown: fs.readFileSync(path.join(CONTENT_ROOT, rel), 'utf8'), files: [], file: null };
   } catch (err) {

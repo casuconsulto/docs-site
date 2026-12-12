@@ -143,6 +143,11 @@ assert(provenance.includes('provenance and evidence'), 'provenance chapter retit
 assert(renderMarkdown('claim [[01.2]](/x#evidence-01-2).')
   .includes('<sup class="fn"><a href="/x#evidence-01-2">[01.2]</a></sup>'),
   'evidence footnote renders as superscript marker');
+// nav labels are chapter h1 titles, never filename slugs (oz, dec 11 2026)
+for (const f of chapters) {
+  const h1 = fs.readFileSync(path.join(dir, f), 'utf8').split('\n')[0].replace(/^#\s+/, '').trim();
+  assert(index.includes(h1), `index contents title synced with ${f} h1: ${h1}`);
+}
 const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
 assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');
 assert(starter.includes('dictation:'), 'starter kit dictation phrasing');

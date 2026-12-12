@@ -40,7 +40,10 @@ const repoHtml = (repo) => esc(repo).replace(
 
 /**
  * Render the sibling-manuals nav for a prose directory (tcpbot's model
- * section: index + architecture + plugin development + …).
+ * section: index + architecture + plugin development + …). Labels are
+ * each file's h1 title from the store, never the filename slug — retitle
+ * a chapter and the nav follows (oz, dec 11 2026: nav said
+ * 01-directing-not-prompting over a chapter titled riff, verdict, repair).
  * @param {object} p - manifest project entry.
  * @param {object} prose - prose payload from the store.
  * @returns {string} html, or '' for single-file prose.
@@ -48,7 +51,8 @@ const repoHtml = (repo) => esc(repo).replace(
 const proseNavHtml = (p, prose) => {
   if (!prose.files || prose.files.length < 2) return '';
   const items = prose.files.map((f) => {
-    const label = f.replace(/\.md$/, '').replace(/_/g, ' ').toLowerCase();
+    const label = (prose.titles && prose.titles[f])
+      || f.replace(/\.md$/, '').replace(/_/g, ' ').toLowerCase();
     const href = f === (p.proseIndex || prose.files[0])
       ? `/projects/${p.slug}/` : `/projects/${p.slug}/prose/${f}`;
     const current = f === prose.file ? ' aria-current="page"' : '';
