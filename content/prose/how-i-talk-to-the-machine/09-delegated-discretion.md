@@ -26,4 +26,6 @@ approval fatigue, the silent killer of every safeguard in this manual, and its t
 
 discretion's shadow is "or whatever" sprayed over decisions you secretly care about, paired with micromanagement of the trivial. "just handle the applications however, or whatever" — said about the thing with your name on it — while you spend twenty minutes approving the exact wording of a status report nobody reads. it mimics trust and diligence simultaneously and delivers abdication plus approval fatigue, the two failures this chapter exists to prevent. the tell is the flinch: output arrives, something in you recoils, and you realize a kept decision was treated as a slot. the exit: move that decision to the kept pile out loud, record it, and hand back a trivial one in exchange. boundaries are maintained by trading, not by hoping.
 
+dispatch is this pattern with machinery: oz hands scoped work to subagents and background jobs in Muse and judges the report that comes back, proof level labeled, instead of hovering over the work.
+
 next: [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).

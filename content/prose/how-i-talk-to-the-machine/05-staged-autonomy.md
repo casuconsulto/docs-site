@@ -28,4 +28,6 @@ the irreversible action taken at demo-level trust: applications sent in a voice 
 
 staged autonomy has two shadows wearing one coat. the first is the nightly-report autopsy: gates exist on paper, but the report arrives after the applications sent, so the stage is really just unsupervised action with paperwork. the second is approval fatigue: drafts queue up, you rubber-stamp them at midnight to clear the pile, and the approval gate becomes a turnstile. both mimic control while the actual decision happens somewhere you are not looking. the tell: you cannot remember the last draft you changed, or the last report that stopped anything. the exit: move the report before the send button, shrink the queue to what you will genuinely read, and demote any category you have stopped actually reviewing.
 
+scheduled work in Muse — watches, scans, morning notes — lives under the same stages: a new watch starts read-only and quiet-when-nothing, and earns louder reporting only by being right.
+
 next: [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).

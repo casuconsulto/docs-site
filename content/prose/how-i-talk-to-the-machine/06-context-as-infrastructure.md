@@ -26,4 +26,6 @@ starting from zero every session, re-teaching the same lessons, and the slow inv
 
 context's shadow is hoarding. everything gets dumped into memory — every chat, every draft, every half-true fact from March — because saving feels like building infrastructure. it is not; it is a junk drawer with a search function. the agent now re-reads stale facts with total confidence, and the voice pile quietly becomes a facts pile because it is bigger and more fluent. it mimics the workshop while burying the tools. the tell: you cannot say where a claim came from, or when the fact it rests on was last true. the exit: two piles, kept separate and pruned — verified facts with dates, voice samples for cadence only — and delete context like you mean it.
 
+in Muse the furniture has names: a soul file for persona, a conventions file for how work gets done, memory for facts and decisions. oz's lowercase rule lives there — trivial, visible, written once, never re-negotiated. the full inventory is in [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
+
 next: [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md).

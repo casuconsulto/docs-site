@@ -28,4 +28,6 @@ the long, competent, well-executed run in the wrong direction. also its cousin: 
 
 alignment's shadow is restatement theater. you ask "does that make sense?" the machine says "absolutely, great plan," and work starts — or it does restate, in a long fluent paragraph, and you skim it and say "yep" without actually checking whether its version matches yours. it mimics the checkpoint while removing the checking, which is worse than no checkpoint, because now the wrong task has your signature on it. the tell: the restatement never surprises you and never gets corrected; a real one sometimes does both. the exit: read the restatement like a contract, correct one specific thing or explicitly confirm the parts that must not drift, and only then say go. thirty seconds of actual reading is the whole price of the checkpoint; skipping it makes the ritual pure cost.
 
+in Muse, this is also what side chats are for: a discussion gets its own room, so arguing an idea out does not pollute the room where the work happens. see [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
+
 next: [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).

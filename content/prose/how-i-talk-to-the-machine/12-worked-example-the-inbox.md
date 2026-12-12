@@ -26,4 +26,6 @@ quota death on day one, a confident sort that buries the one message that matter
 
 the inbox shadow is bulk-delete as cleanup. select all, delete, inbox zero, a clean number and a quiet hit of accomplishment — while the one legal message with a deadline goes out with four hundred newsletters. it mimics the staged sort because the inbox does get smaller, but it inverts the point: the categories were never about emptiness, they were about knowing what you have. the tell: you feel better and know less than before you started. the exit: archive beats delete, pile by pile, with samples checked on the actual surface — reversible first, irreversible only as its own explicit decision.
 
+mechanically, this is a connector doing what connectors are for: Gmail connected to Muse once, with approval, then directed in plain language. connect the account the project needs; do not connect everything because the buttons exist.
+
 next: [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md).

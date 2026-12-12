@@ -2,7 +2,7 @@
 
 a field manual for working with an ai agent, built from how oz actually works with tacitus, his Muse, day to day. it was made to share with one beginner in particular: Thomas, who had just started, whose first project was sorting an overflowing Gmail inbox, and whose next idea was a job-application watcher that answers in his own voice. if that is you, welcome. if that is not you, the patterns still hold; only the examples have a name on them.
 
-the short version: this is not a list of magic prompts. there are no magic prompts. there is a way of directing something powerful without handing it your judgment, and it is mostly made of small, boring, repeatable moves. boring is good. boring is what survives contact with a real inbox.
+the short version: this is not a list of magic prompts. there are no magic prompts. it is also not authoritative or canonical. nothing here is the correct way to use an ai; it is extracted from one working relationship — oz directing tacitus, his Muse, daily — and it works for him. steal what fits, adapt what almost fits, and judge every pattern by whether it works for you. chapter fifteen is where the general principles turn into the specific machinery oz actually runs, Muse included. there is a way of directing something powerful without handing it your judgment, and it is mostly made of small, boring, repeatable moves. boring is good. boring is what survives contact with a real inbox.
 
 ## how to read this
 
@@ -22,6 +22,7 @@ read it in order once, then come back to single chapters when something goes sid
 - [12 worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md)
 - [13 worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md)
 - [14 starter kit and cheat sheet](/projects/how-i-talk-to-the-machine/prose/14-starter-kit-and-cheat-sheet.md)
+- [15 patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md)
 
 ## provenance, because it matters here
 
