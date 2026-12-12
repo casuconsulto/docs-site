@@ -17,7 +17,7 @@ the suggestion: open every substantial task with state, constraints, edge cases,
 
 ## 2. per-task alignment restatement
 
-the suggestion: before work that matters, the agent restates the task and waits for a yes. oz imposed this rule on nov 18, 2026, verbatim — "confirm your understanding of what i'm asking you before you start working" — and then essentially never asked for a restatement again, auditing by exception instead. see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
+the suggestion: before work that matters, the agent restates the task and waits for a yes. oz imposed this rule verbatim and then essentially never asked for a restatement again, auditing by exception instead [[16.1]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-1). see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
 
 - who: a new reader first, oz second. a beginner cannot yet tell a wrong restatement from a right one, which is the argument for practicing on cheap tasks.
 - trial: ten tasks. ask for the restatement, correct it if needed, then release the work. log how many restatements were wrong in a way that would have wasted real effort.
@@ -35,7 +35,7 @@ the suggestion: outcome, constraints, what must not change, and what counts as p
 
 ## 4. the staged-autonomy ladder
 
-the suggestion: read-only, then draft-only, then approve-and-send, then limited auto-send with an auditable log, promoting a category only on evidence. oz's lived dial is stakes times reversibility: sends and spending gated hard since nov 6, 2026, sole-user reversible work at full send immediately. see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
+the suggestion: read-only, then draft-only, then approve-and-send, then limited auto-send with an auditable log, promoting a category only on evidence. oz's lived dial is stakes times reversibility: sends and spending gated hard, sole-user reversible work at full send immediately [[16.2]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-2). see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
 
 - who: a new reader, mainly. the ladder is training wheels for judgment about stakes, and training wheels are for people who have not crashed yet. oz's version works because he has crashed in most of the relevant directions.
 - trial: run the inbox sort and the job watcher on the ladder exactly as written in the worked examples — [the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md) and [job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md) — and do not skip a rung because a demo went well.
@@ -80,7 +80,7 @@ the suggestion: say which decisions are yours and which are "or whatever" slots,
 
 ## 9. pilots before rollouts, even for design
 
-the suggestion: small real run, evidence, then rollout — for everything, not just data you distrust. oz pilots data work beautifully (counts, samples, test batch, then 75,903 messages trashed and verified) and rolls design decisions out site-wide on fiat, which is how dec 11, 2026 produced 103 production deploys in a day and forced a deployment budget into existence that evening. see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
+the suggestion: small real run, evidence, then rollout — for everything, not just data you distrust. oz pilots data work beautifully and rolls design decisions out site-wide on fiat, which is how one day produced over a hundred production deploys and forced a deployment budget into existence that evening [[16.3]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-3). see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
 
 - who: oz. a new reader has no site-wide anything yet; their version of this is the ladder in item 4.
 - trial: the next site-wide change ships to one property first, sits for a day, then spreads. the deployment budget already enforces the cost side; this is the evidence side.
@@ -89,7 +89,7 @@ the suggestion: small real run, evidence, then rollout — for everything, not j
 
 ## 10. preview before production, always
 
-the suggestion: nothing reaches the real surface without a preview deployment and a check there. as a habit this is younger than this manual: oz questioned a preview deployment on dec 9, 2026, and preview-first became a rule on dec 11, the day the manual was written. see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
+the suggestion: nothing reaches the real surface without a preview deployment and a check there. as a habit this is younger than this manual: oz questioned a preview deployment, then made preview-first a rule the day the manual was written [[16.4]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-4). see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
 
 - who: oz, as a rule still being installed; a new reader, as a habit to start before production exists to break.
 - trial: thirty days with no exceptions that are not named as exceptions in the report. defect fixes to shipped work may go immediately, labeled as such.
@@ -107,7 +107,7 @@ the suggestion: pull sender, subject, date, and labels for everything in bulk, p
 
 ## 12. connect one account at a time
 
-the suggestion: connect the one account the current project needs, direct one real task across it, add the next when a project asks. oz connected several services in one evening in november and dropped at least one within the week for non-use. see [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
+the suggestion: connect the one account the current project needs, direct one real task across it, add the next when a project asks. oz connected several services in one evening and dropped at least one within the week for non-use [[16.5]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-5). see [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
 
 - who: a new reader. oz's connect-everything approach cost him little because he directs work across all of it daily; a beginner connecting everything directs none of it.
 - trial: Gmail first, because the inbox is the project. calendar and the rest wait until a named task needs them.
@@ -134,7 +134,7 @@ two small ones, paired because both are about oz's hand, not tacitus's. the sugg
 
 ## 15. speaker-aware, stateful dictation
 
-the suggestion: dictation that knows who is talking and lets you edit by voice — a scratch command, corrections applied to the stream instead of typed after. oz asked for both after real failures (roommate speech mixed into a decision message dec 8, 2026; a live aside during dictation dec 1 spawned the stateful-dictation spec), and neither is built. see [dictate first, typing as a surgical tool](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md).
+the suggestion: dictation that knows who is talking and lets you edit by voice — a scratch command, corrections applied to the stream instead of typed after. oz asked for both after real failures — roommate speech mixed into a decision message, a live aside during dictation — and neither is built [[16.6]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-6). see [dictate first, typing as a surgical tool](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md).
 
 - who: oz, as a build; a new reader, only as a warning label — dictation's garble tax is real even without other voices in the room.
 - trial: build the smallest version that handles one failure class (other-speaker bleed, or scratch-that) and run it for two weeks against the current dictate-then-type-edit flow.
