@@ -14,7 +14,7 @@ three terms carry the structure. a *shadow pattern* is a move that looks like th
 
 ## what you will be able to do
 
-- open with a messy riff instead of a polished prompt, get the agent to structure it, and direct by verdict and repair instead of by specification (chapters 01 to 03).
+- open with a messy riff instead of a polished prompt, have the agent draft the spec from the riff, then iterate on that spec together — directing by verdict and repair on a document, instead of specifying everything up front yourself (chapters 01 to 03).
 - tell a claimed result from a checked one, and make the agent label which is which before you trust a report (chapters 04 and 11).
 - set autonomy by stakes and reversibility — hard approval gates on anything that sends, spends, or deletes, full send on reversible work only you can see — and run a real project, an overflowing inbox or a job hunt, through those gates (chapters 05, 12, and 13).
 
@@ -27,7 +27,7 @@ the patterns assume capabilities, not a brand. check yours against this list:
 - **scheduled or background work** that runs while you are not watching and reports back, ideally only when there is something to report (chapters 13 and 15).
 - **approval gates**: a way for the agent to draft and wait — exact-text approval before anything sends in your name (chapters 05 and 13).
 
-no persistence? the manual still works, degraded. paste your standing rules into the start of each chat and re-paste after long gaps; the riff-verdict-repair loop, dictation, alignment checkpoints, proof labels, and the stakes dial all survive, because they live in the conversation. what dies is compounding: rules you corrected once will need correcting again, context will not accumulate, and scheduled machinery has nothing to stand on. treat that as the trial version, and judge any agent upgrade by whether it gives the rules somewhere to live.
+no persistence? the manual still works, degraded. paste your standing rules into the start of each chat and re-paste after long gaps; the riff-spec-verdict loop, dictation, alignment checkpoints, proof labels, and the stakes dial all survive, because they live in the conversation. what dies is compounding: rules you corrected once will need correcting again, context will not accumulate, and scheduled machinery has nothing to stand on. treat that as the trial version, and judge any agent upgrade by whether it gives the rules somewhere to live.
 
 ## how to read this
 

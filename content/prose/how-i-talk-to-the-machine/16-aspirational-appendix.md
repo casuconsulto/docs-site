@@ -20,7 +20,7 @@ that log is what makes "survived a month" checkable instead of a vibe: after fou
 
 ## 1. the five-part directing grammar
 
-the suggestion: open every substantial task with state, constraints, edge cases, acceptance criteria, and proof, in that shape, before any work starts. see [directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md) for what oz does instead (riff, structure, verdict).
+the suggestion: open every substantial task with state, constraints, edge cases, acceptance criteria, and proof, in that shape, before any work starts. see [01 riff, verdict, repair](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md) for what oz does instead (riff, agent-drafted spec, iterate by verdict and repair).
 
 - who: both. a new reader, because a beginner has no verdict instinct yet and the grammar substitutes for one. oz, because his riff-first opening is exactly where tacitus guesses wrong about scope.
 - trial: for one week, any task expected to take more than an hour gets the five parts dictated before the word "go." small tasks exempt; the exemption is what makes the rule survivable.
@@ -38,7 +38,7 @@ the suggestion: before work that matters, the agent restates the task and waits 
 
 ## 3. four things up front, every task
 
-the suggestion: outcome, constraints, what must not change, and what counts as proof, stated before the run. oz's lived version is proof demanded at the end; up-front specification is the rare half. see [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
+the suggestion: outcome, constraints, what must not change, and what counts as proof, stated before the run. oz's lived version is a spec drafted by the agent from his riff and iterated by verdict, with proof demanded at the end; oz specifying it all himself up front is the rare half. see [04 proof at the end, spec discovered by building](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
 
 - who: both, with different failure modes. a new reader underspecifies because they do not know what can go wrong. oz underspecifies on purpose — "just make a builder thing for it" — because specifying feels slower than repairing, and sometimes it is.
 - trial: pick the next three tasks where a wrong result would be expensive to unbuild. write the four things. leave cheap tasks alone.
@@ -134,7 +134,7 @@ the suggestion: a structured first week — one room per topic (a room is a side
 - trial: run these seven days, one small exercise per day, each on a real task of yours, and log each in the trial log above.
 
   - day 1, one room: start a separate conversation thread for one real project and do that project's work only there. name it after the project.
-  - day 2, dictate the riff: give the agent one task by voice, unedited, then ask it to structure what you said before building anything. verdict the structure out loud.
+  - day 2, dictate the riff: give the agent one task by voice, unedited, then ask it to draft a spec from what you said before building anything. verdict and repair the spec out loud.
   - day 3, three standing rules: write down three permanent instructions — how you want to be addressed, what never sends without your approval, how proof should be reported — and put them wherever your tool keeps standing instructions.
   - day 4, alignment once: on one task that matters, ask the agent to restate what you are asking before it starts. correct the restatement if needed, then release it.
   - day 5, one scheduled thing: set up one recurring job that reports only when there is something to report — a morning summary, a watch on one inbox label, anything quiet by default.
