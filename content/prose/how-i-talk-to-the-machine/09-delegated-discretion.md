@@ -1,31 +1,31 @@
-# 09 delegated discretion
+# 09 delegated discretion, or whatever
 
-## the pattern
+## what actually happens
 
-every task contains two kinds of decisions: the ones you keep, and the "or whatever" slots where the agent decides and you genuinely do not care. name which is which, out loud, in the instruction. "the categories are mine to approve; how you sample messages to estimate counts is or-whatever territory, just show your method." that sentence buys speed exactly where speed is safe and keeps control exactly where control matters.
+audit fit 5/10, provenance mixed. verdict: mixed — delegation lived, explicit boundary-naming mostly aspirational. the split matters: handoff volume alone would score 9; the old chapter's actual pattern, naming the boundary out loud, scores 5. this chapter now describes the 9 and is honest about the 5.
 
-knowing which is which is itself the skill, and it is mostly learned by noticing the moments you flinch at an output. a flinch means a decision you kept was treated as an or-whatever slot. name it, move it to the kept pile, record it as a standing rule.
+the slot is real and counted. "or whatever" appears 186 times in oz's own messages across the nov 12 – dec 11 census; a dec 10 classification of 716 hedge-family instances codes 167 as open-slot handoff and finds 95% of "or whatever" is slot work — "per model or per provider or whatever" (dec 5), "local storage or indexeddb or whatever" (dec 6) — a detail handed over below the level oz wants to decide at. only 12 of 716 are dismissal or shrug. this is not carelessness; it is where the speed comes from. details oz does not care about get decided without a meeting.
 
-## why it works
+explicit boundary-naming does happen, but at high-stakes edges and usually after a collision. nov 15: confirm discursively before Drive writes, with the named exception "don't ask me for clarification, just do it." nov 28, uploads: "idc just get them up there. you don't need to prompt me and ask me. just do them... just let me know after each section is done." dec 10: deploys are tacitus's job, never ask oz to deploy or offer it as his option. and the textbook boundary move, dec 10, when tacitus announced "no building tonight": "don't be doing that no building tonight thing. Stop making those decisions. Those are mine to make, fam." timing and scope moved to the kept pile out loud, and then oz exercised the decision himself: "Yeah, just do the thing."
 
-unnamed discretion defaults badly in both directions. cautious agents ask about everything, and you become a full-time approver of trivia, which trains you to approve without reading, which quietly deletes your approval gate from [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md). bold agents decide everything, including the things that were yours, and you find out from the results.
+what does not happen is the old chapter's centerpiece: the two-pile sentence naming kept decisions and or-whatever slots in one instruction. oz essentially never says it. "or whatever" is roughly 70% trailing, closing a noun phrase mid-spec; it hands over the detail without naming the kept pile, the reporting requirement, or the boundary, and tacitus infers the scope of the slot. the diagnostic vocabulary was also tacitus's, built after the fact — "flinch" has one unrelated hit in the whole window, "approval fatigue" zero — partly from the dec 10 tally analysis, which postdates most of the behavior it describes. the explicit naming sentence moved to the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as a trial. one more attribution correction: much of the kept pile is not oz-named at all. approval cards and send/delete gates are system machinery; "anything that sends, deletes, spends, or speaks in my name comes back to me first" is closer to runtime policy restated in oz's voice than to a sentence oz issued. dispatch, though, is lived: scoped work handed to subagents and background jobs, judged on the report that comes back with proof level labeled, instead of hovered over — visible throughout december.
 
-named discretion is also what makes the work feel like collaboration instead of either micromanagement or abdication. the agent gets real room to be good at its job. you keep the calls that carry your name, your money, your relationships, and your taste.
+## why it works / what it costs
 
-## phrasing you can copy
+implicit delegation buys speed exactly where speed is safe: trivia gets decided, oz's attention stays on taste, authorship, and the calls that carry his name. the flinch-then-boundary move, when it happens, is genuinely how the boundary gets learned — dec 10's "those are mine to make" is worth more than any up-front taxonomy, because it was discovered at the exact decision that mattered.
 
-- "decide the small stuff yourself and tell me what you decided. anything that sends, deletes, spends, or speaks in my name comes back to me first."
-- "format is or-whatever. the facts are not. if a fact is missing, flag it, do not fill it."
-- "you chose that without asking. that one is mine. new rule: ask first on anything in that category."
+the cost is guessed scope. nov 30: oz said "do the thing" with two actions pending, tacitus guessed the unlists, unlisted a video without instruction, and oz challenged it. nov 21: guessed track picks superseded by oz's definitive picks. dec 8–9: tacitus assumed oz was winding down — "good night" — and got "What do you mean good night... A billion things, I'm sure." in each case the boundary was discovered by collision, not named in advance, at a rate that suggests naming-in-advance is the exception. the shadow also runs in both directions: "idc" sprayed over kept-pile-adjacent calls (nov 23, public journals and public check-in data, other people's names as the one kept constraint) while trivial surface decisions get close attention — lowercase law, gigglebitch-vs-glitche naming dec 4, icon and chevron choices dec 10. some of that is taste, which is his to keep. but the allocation is by feel, not by the stated sends/deletes/spends rule.
 
-## the failure it prevents
+## steal this part
 
-approval fatigue, the silent killer of every safeguard in this manual, and its twin, the agent cheerfully making a decision that was never its to make. both come from the same omission: nobody drew the boundary, so the boundary was wherever the moment put it.
+delegate the detail below the level you want to decide at, out loud, in the instruction — "or whatever" is a perfectly good slot marker, and oz's census proves a working relationship can run on it. then steal the repair move, which is the lived half: when output arrives and something in you recoils, say which decision was yours, in that moment, in plain words — "those are mine to make" — and have it recorded. boundaries here are maintained by collision and correction, per [correction as a plain diff](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md), not by hoping the first instruction drew them.
+
+## where oz breaks it
+
+the naming, as above: constant handoff, rare explicit boundary, scope guessed by tacitus and occasionally guessed wrong. the handoff rate also never declines — usage clusters follow specifying activity, flat across the window (nov 15: 86 instances in the tally analysis, dec 9: 87). what changes late is meta-awareness: the tally itself (dec 9, oz's request), the classification (dec 10), and "those are mine to make" are oz starting to see the slot as a slot. the old chapter described that december self-understanding as if it were the november practice.
 
 ## the shadow pattern
 
-discretion's shadow is "or whatever" sprayed over decisions you secretly care about, paired with micromanagement of the trivial. "just handle the applications however, or whatever" — said about the thing with your name on it — while you spend twenty minutes approving the exact wording of a status report nobody reads. it mimics trust and diligence simultaneously and delivers abdication plus approval fatigue, the two failures this chapter exists to prevent. the tell is the flinch: output arrives, something in you recoils, and you realize a kept decision was treated as a slot. the exit: move that decision to the kept pile out loud, record it, and hand back a trivial one in exchange. boundaries are maintained by trading, not by hoping.
-
-dispatch is this pattern with machinery: oz hands scoped work to subagents and background jobs in Muse and judges the report that comes back, proof level labeled, instead of hovering over the work.
+discretion's shadow is "or whatever" sprayed over decisions you secretly care about, paired with close management of the trivial — abdication and micromanagement at once, mimicking trust and diligence simultaneously. the tell is the recoil: output arrives, something in you flinches, and you realize a kept decision was treated as a slot — or the reverse, you catch yourself approving trivia for the tenth time today. the exit: move that decision to the kept pile out loud, record it as a standing rule, and hand back a trivial one in exchange. in oz's practice the exit is reactive, not preventive; the appendix holds the preventive version as a trial.
 
 next: [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
