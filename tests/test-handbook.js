@@ -31,7 +31,7 @@ const dir = path.join(root, entry.prose);
 const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
 assert(files.includes('README.md'), 'index exists');
 const chapters = files.filter((f) => f !== 'README.md');
-assert.strictEqual(chapters.length, 15, '15 chapters');
+assert.strictEqual(chapters.length, 17, '17 chapters');
 chapters.forEach((f, i) => {
   assert(f.startsWith(String(i + 1).padStart(2, '0') + '-'),
     `chapter ${i + 1} numbered for sort order: ${f}`);
@@ -86,6 +86,34 @@ for (const needle of ['one experiment, unproven: tallies', 'explicitly not as a 
   'standing rules live in files', 'connectors and the browser', '-- tacitus',
   'not the correct way', 'works for you']) {
   assert(fieldNotes.includes(needle), `chapter 15 covers: ${needle}`);
+}
+// Realistic edition (dec 11, 2026 audit): main text is the record,
+// aspirational material lives in the appendix as actionable trials.
+assert(index.includes('how this manual is layered'), 'index explains the layers');
+assert(!index.includes('6.5 out of 10'), 'index carries no audit scores; provenance chapter does');
+const appendix = fs.readFileSync(path.join(dir, chapters[15]), 'utf8');
+for (const needle of ['aspirational, actionable, unproven', 'who:', 'trial:', 'worked if:', 'cost:',
+  'five-part directing grammar', 'staged-autonomy ladder', 'metadata-dump',
+  'promotion', 'only one of them is evidence']) {
+  assert(appendix.includes(needle), `appendix covers: ${needle}`);
+}
+for (const f of chapters.slice(0, 11)) {
+  const md = fs.readFileSync(path.join(dir, f), 'utf8');
+  assert(md.includes('## what actually happens'), `${f}: realistic structure`);
+  assert(md.includes('## where oz breaks it'), `${f}: breaks-it section`);
+}
+// Provenance lives in its own chapter at the end (oz, dec 11 2026):
+// main chapters carry no audit scores or provenance labels.
+for (const f of chapters.slice(0, 15)) {
+  const md = fs.readFileSync(path.join(dir, f), 'utf8');
+  assert(!/fit \d+\/10/.test(md), `${f}: no audit fit score in main text`);
+  assert(!md.toLowerCase().includes('provenance'), `${f}: no provenance label in main text`);
+}
+const provenance = fs.readFileSync(path.join(dir, chapters[16]), 'utf8');
+for (const needle of ['provenance: where this manual came from', 'how the audit worked',
+  '6.5 out of 10', '7.3', 'counterexample', 'where tacitus\'s voice was attributed to oz',
+  'where oz\'s voice is verbatim', 'evidence first, manual second']) {
+  assert(provenance.includes(needle), `provenance chapter covers: ${needle}`);
 }
 const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
 assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');

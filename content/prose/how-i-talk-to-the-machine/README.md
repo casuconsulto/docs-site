@@ -1,31 +1,37 @@
 # how i talk to the machine
 
-a field manual for working with an ai agent, built from how oz actually works with tacitus, his Muse, day to day. it was made to share with one beginner in particular: Thomas, who had just started, whose first project was sorting an overflowing Gmail inbox, and whose next idea was a job-application watcher that answers in his own voice. if that is you, welcome. if that is not you, the patterns still hold; only the examples have a name on them.
+a field manual for working with an ai agent, built from how oz actually works with tacitus, his Muse, day to day — and then audited against the record to make sure "actually" was doing real work in that sentence. it was made to share with one beginner in particular: Thomas, who had just started, whose first project was sorting an overflowing Gmail inbox, and whose next idea was a job-application watcher that answers in his own voice. if that is you, welcome. if that is not you, the patterns still hold; only the examples have a name on them.
 
-the short version: this is not a list of magic prompts. there are no magic prompts. it is also not authoritative or canonical. nothing here is the correct way to use an ai; it is extracted from one working relationship — oz directing tacitus, his Muse, daily — and it works for him. steal what fits, adapt what almost fits, and judge every pattern by whether it works for you. chapter fifteen is where the general principles turn into the specific machinery oz actually runs, Muse included. there is a way of directing something powerful without handing it your judgment, and it is mostly made of small, boring, repeatable moves. boring is good. boring is what survives contact with a real inbox.
+the short version: there are no magic prompts, and this is not authoritative or canonical. nothing here is the correct way to use an ai. chapters 01 to 15 describe what oz demonstrably does, including where he breaks his own patterns. chapter 16 is an appendix of aspirational suggestions written as actionable trials, and chapter 17 carries the provenance. steal what fits, adapt what almost fits, and judge every pattern by whether it works for you.
+
+## how this manual is layered
+
+the first version described a tidier oz than the record supports, so oz had it checked against the actual history of how he and tacitus work, and the manual was rebuilt in layers. chapters 01 to 15 are the realistic method: what oz demonstrably does, including where he breaks his own patterns. chapter 16 is an appendix of aspirational suggestions written as actionable trials, and chapter 17 carries the provenance. chapter 17 is the provenance appendix: where the manual came from, how it was checked, and how much of each chapter the record supports. read the method first; flip to the back when you want to know why you should believe it.
 
 ## how to read this
 
-read it in order once, then come back to single chapters when something goes sideways. each chapter is one pattern: what it is, why it works, phrasing you can copy, the failure it prevents, and its shadow pattern. a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it — same motions, opposite effect. not just bad prompting; the seductive near-miss. learn to spot the shadows and you have learned most of the manual, because the shadows are where beginners actually live. the two worked examples near the end run the patterns through the inbox and the job hunt, in that order, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
+read it in order once, then come back to single chapters when something goes sideways. each main chapter is one pattern: what actually happens, why it works and what it costs, the part you can steal, where oz breaks it, and its shadow pattern. a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it — same motions, opposite effect. not just bad prompting; the seductive near-miss. learn to spot the shadows and you have learned most of the manual, because the shadows are where beginners actually live — and where oz lives a fair amount of the time too. the two worked examples are constructions built for Thomas from real patterns, labeled as such, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
 
-- [01 directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md)
-- [02 dictate, don't type](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md)
-- [03 confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md)
-- [04 specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md)
-- [05 staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md)
-- [06 context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md)
-- [07 correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md)
-- [08 pushback by default](/projects/how-i-talk-to-the-machine/prose/08-pushback-by-default.md)
-- [09 delegated discretion](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md)
-- [10 batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md)
-- [11 verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md)
-- [12 worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md)
-- [13 worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md)
+- [01 riff, verdict, repair](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md)
+- [02 dictate first, typing as a surgical tool](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md)
+- [03 confirm alignment first, imposed once](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md)
+- [04 proof at the end, spec discovered by building](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md)
+- [05 the stakes dial: gated where it can't be undone, full send where it can](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md)
+- [06 context he commissions, tacitus maintains, nobody prunes](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md)
+- [07 correction as a plain diff, then machinery](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md)
+- [08 pushback, demanded and re-demanded](/projects/how-i-talk-to-the-machine/prose/08-pushback-by-default.md)
+- [09 delegated discretion, or whatever](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md)
+- [10 batching and systems thinking, when the data is not trusted](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md)
+- [11 verification over trust, after the fake lands](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md)
+- [12 worked example: the inbox, a construction for Thomas](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md)
+- [13 worked example: job applications, a construction for Thomas](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md)
 - [14 starter kit and cheat sheet](/projects/how-i-talk-to-the-machine/prose/14-starter-kit-and-cheat-sheet.md)
 - [15 patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md)
+- [16 appendix: aspirational, actionable, unproven](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md)
+- [17 provenance: where this manual came from, and how much of it is true](/projects/how-i-talk-to-the-machine/prose/17-provenance.md)
 
-## provenance, because it matters here
+## provenance, in the back where it belongs
 
-the method is oz's, mined from real working patterns, including the rules he set after things went wrong. the prose was drafted by tacitus, the ai, from those patterns. oz reads and approves it before it gets shared as his. that split is not a disclaimer; it is chapter six in action. whose words, whose judgment, whose call — kept explicit so authorship never blurs.
+the method is oz's, the prose was drafted by tacitus, and the first draft tidied oz up. the full account — authorship, how the manual was checked against the record, scores and counterexamples per chapter — is carried in [chapter 17, provenance](/projects/how-i-talk-to-the-machine/prose/17-provenance.md), so it can be thorough without interrupting the method.
 
 the personal, vibes-side counterpart of this manual lives in the [methods branch of the living wiki](https://wiki.casuconsulto.click/methods/). this page is the operational story. the rest of the operators manual is [the docs index](/), and the section about the manual itself is [docs-site](/projects/docs-site/).
