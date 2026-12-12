@@ -1,0 +1,107 @@
+/**
+ * Handbook section tests: the how-i-talk-to-the-machine manifest entry,
+ * its prose directory, markdown rendering (no literal link syntax leaks),
+ * internal link integrity, index completeness, and a local router smoke
+ * test (section + chapter + txt/json twins) on an ephemeral port.
+ * Plain node, no dependencies: `node tests/test-handbook.js`.
+ */
+
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const manifest = require(path.join(root, 'manifest.json'));
+const { renderMarkdown } = require(path.join(root, 'api', '_lib'));
+const handler = require(path.join(root, 'api', 'router'));
+
+const SLUG = 'how-i-talk-to-the-machine';
+const entry = manifest.projects.find((p) => p.slug === SLUG);
+assert(entry, 'manifest entry exists');
+assert.strictEqual(entry.status, 'documented');
+assert.strictEqual(entry.wiki_slug, 'methods');
+assert.strictEqual(entry.docs_slug, SLUG);
+assert.strictEqual(entry.prose, `content/prose/${SLUG}/`);
+assert.strictEqual(entry.proseIndex, 'README.md');
+
+const dir = path.join(root, entry.prose);
+const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
+assert(files.includes('README.md'), 'index exists');
+const chapters = files.filter((f) => f !== 'README.md');
+assert.strictEqual(chapters.length, 13, '13 chapters');
+chapters.forEach((f, i) => {
+  assert(f.startsWith(String(i + 1).padStart(2, '0') + '-'),
+    `chapter ${i + 1} numbered for sort order: ${f}`);
+});
+
+const slugs = new Set(manifest.projects.map((p) => p.slug));
+const wiki = require(path.join(root, 'content', 'wiki.json'));
+const branches = new Set(wiki.branches.map((b) => b.slug));
+assert(branches.has(entry.wiki_slug), 'wiki cross-link branch exists');
+
+let linkCount = 0;
+for (const f of files) {
+  const md = fs.readFileSync(path.join(dir, f), 'utf8');
+  const html = renderMarkdown(md);
+  assert(!html.includes(']('), `${f}: no literal markdown link syntax leaks`);
+  assert(!/\*\*[^*]+\*\*/.test(html), `${f}: no literal bold syntax leaks`);
+  for (const m of md.matchAll(/\]\(([^)\s]+)\)/g)) {
+    linkCount += 1;
+    const url = m[1];
+    const chapter = url.match(new RegExp(`^/projects/${SLUG}/prose/([^/]+\\.md)$`));
+    const section = url.match(/^\/projects\/([^/]+)\/$/);
+    const wikiLink = url.match(/^https:\/\/wiki\.casuconsulto\.click\/([^/]+)\/$/);
+    if (chapter) assert(files.includes(chapter[1]), `${f}: chapter link target exists: ${url}`);
+    else if (section) assert(slugs.has(section[1]), `${f}: section link is a declared slug: ${url}`);
+    else if (wikiLink) assert(branches.has(wikiLink[1]), `${f}: wiki link is a real branch: ${url}`);
+    else assert.strictEqual(url, '/', `${f}: unexpected internal link shape: ${url}`);
+  }
+}
+assert(linkCount >= 40, `interlinked: ${linkCount} links checked`);
+
+const index = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
+for (const f of chapters) {
+  assert(index.includes(`/projects/${SLUG}/prose/${f}`), `index links ${f}`);
+}
+
+/** Fetch a path from the local smoke server. */
+const get = (port, p) => new Promise((resolve, reject) => {
+  http.get({ host: '127.0.0.1', port, path: p }, (res) => {
+    let body = '';
+    res.on('data', (c) => { body += c; });
+    res.on('end', () => resolve({ status: res.statusCode, type: res.headers['content-type'], body }));
+  }).on('error', reject);
+});
+
+(async () => {
+  const server = http.createServer(handler);
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const port = server.address().port;
+  try {
+    const section = await get(port, `/projects/${SLUG}/`);
+    assert.strictEqual(section.status, 200);
+    assert(section.body.includes('how i talk to the machine'));
+    assert(section.body.includes('https://wiki.casuconsulto.click/methods/'),
+      'wiki cross-link href rendered');
+    assert(section.body.includes('property="og:title"'), 'og tags present');
+
+    const chapter = await get(port, `/projects/${SLUG}/prose/04-staged-autonomy.md`);
+    assert.strictEqual(chapter.status, 200);
+    assert(chapter.body.includes('autopsy, not a control'));
+
+    const txt = await get(port, `/projects/${SLUG}/?format=txt`);
+    assert.strictEqual(txt.status, 200);
+    assert(txt.type.includes('text/plain'));
+    assert(txt.body.includes('field manual'));
+
+    const json = await get(port, `/projects/${SLUG}/?format=json`);
+    assert.strictEqual(json.status, 200);
+    assert.strictEqual(JSON.parse(json.body).project.slug, SLUG);
+  } finally {
+    server.close();
+  }
+  console.log(`test-handbook: ok (${files.length} files, ${linkCount} links, router smoke green)`);
+})().catch((err) => { console.error(err); process.exit(1); });
