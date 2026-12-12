@@ -73,10 +73,13 @@ for i in 1 2 3 4 5; do
 done
 grep -q 'how i talk to the machine' /tmp/docs-preview-check.html
 grep -q 'https://wiki.casuconsulto.click/methods/' /tmp/docs-preview-check.html
-curl -sf "${URL}prose/04-staged-autonomy.md" | grep -q 'autopsy, not a control'
-curl -sf "${URL}?format=txt" | grep -q 'field manual'
+curl -sf "${URL}prose/04-staged-autonomy.md" -o /tmp/docs-preview-chapter.html
+grep -q 'autopsy, not a control' /tmp/docs-preview-chapter.html
+curl -sf "${URL}?format=txt" -o /tmp/docs-preview.txt
+grep -q 'field manual' /tmp/docs-preview.txt
 curl -sf https://cloud.casuconsulto.click/preview/docs/projects/how-i-talk-to-the-machine/ \
-  | grep -q 'how i talk to the machine'
+  -o /tmp/docs-preview-legacy.html
+grep -q 'how i talk to the machine' /tmp/docs-preview-legacy.html
 # existing preview + up service still answer
 curl -sf -o /dev/null https://preview.casuconsulto.click/trackist/
 curl -sf -o /dev/null https://up.casuconsulto.click/ || true
