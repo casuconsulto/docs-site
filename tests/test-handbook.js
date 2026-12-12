@@ -51,10 +51,17 @@ for (const f of files) {
   for (const m of md.matchAll(/\]\(([^)\s]+)\)/g)) {
     linkCount += 1;
     const url = m[1];
-    const chapter = url.match(new RegExp(`^/projects/${SLUG}/prose/([^/]+\\.md)$`));
+    const chapter = url.match(new RegExp(`^/projects/${SLUG}/prose/([^/]+\\.md)(#.*)?$`));
     const section = url.match(/^\/projects\/([^/]+)\/$/);
     const wikiLink = url.match(/^https:\/\/wiki\.casuconsulto\.click\/([^/]+)\/$/);
-    if (chapter) assert(files.includes(chapter[1]), `${f}: chapter link target exists: ${url}`);
+    if (chapter) {
+      assert(files.includes(chapter[1]), `${f}: chapter link target exists: ${url}`);
+      if (chapter[2]) {
+        const target = fs.readFileSync(path.join(dir, chapter[1]), 'utf8');
+        const heading = chapter[2].slice(1).replace(/^evidence-([0-9]+)-([0-9]+)$/, 'evidence $1.$2');
+        assert(target.includes(`### ${heading}`), `${f}: footnote anchor resolves: ${url}`);
+      }
+    }
     else if (section) assert(slugs.has(section[1]), `${f}: section link is a declared slug: ${url}`);
     else if (wikiLink) assert(branches.has(wikiLink[1]), `${f}: wiki link is a real branch: ${url}`);
     else assert.strictEqual(url, '/', `${f}: unexpected internal link shape: ${url}`);
@@ -107,10 +114,11 @@ for (const f of chapters.slice(0, 11)) {
 for (const f of chapters.slice(0, 15)) {
   const md = fs.readFileSync(path.join(dir, f), 'utf8');
   assert(!/fit \d+\/10/.test(md), `${f}: no audit fit score in main text`);
-  assert(!md.toLowerCase().includes('provenance'), `${f}: no provenance label in main text`);
+  assert(!md.replace(/17-provenance\.md/g, '').toLowerCase().includes('provenance'),
+    `${f}: no provenance label in main text (footnote urls excepted)`);
 }
 const provenance = fs.readFileSync(path.join(dir, chapters[16]), 'utf8');
-for (const needle of ['provenance: where this manual came from', 'how the audit worked',
+for (const needle of ['provenance and evidence: where this manual came from', 'how the audit worked',
   '6.5 out of 10', '7.3', 'counterexample', 'where tacitus\'s voice was attributed to oz',
   'where oz\'s voice is verbatim', 'evidence first, manual second']) {
   assert(provenance.includes(needle), `provenance chapter covers: ${needle}`);
@@ -118,6 +126,23 @@ for (const needle of ['provenance: where this manual came from', 'how the audit 
 assert(index.includes('first intended reader is Thomas'), 'index: Thomas is first reader, not only reader');
 assert(index.includes('YouTube'), 'index: series derivation noted');
 assert(provenance.includes('wider dissemination'), 'provenance: wider dissemination noted');
+// evidence lives in chapter 17; prose footnotes it, numbered by chapter
+const anchors = [];
+for (const f of chapters.slice(0, 16)) {
+  const body = fs.readFileSync(path.join(dir, f), 'utf8');
+  anchors.push(...[...body.matchAll(/17-provenance\.md#(evidence-[0-9]+-[0-9]+)/g)].map((m) => m[1]));
+  assert(!/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec) [0-9]{1,2}\b/i.test(body),
+    `${f}: dated evidence belongs in chapter 17, footnoted from prose`);
+}
+const entries = [...provenance.matchAll(/^### evidence ([0-9]+)\.([0-9]+)/gm)]
+  .map((m) => `evidence-${m[1]}-${m[2]}`);
+assert(entries.length === new Set(entries).size, 'provenance: evidence entries unique');
+assert(JSON.stringify([...new Set(anchors)].sort()) === JSON.stringify([...entries].sort()),
+  'every prose footnote has exactly one evidence entry, no orphans');
+assert(provenance.includes('provenance and evidence'), 'provenance chapter retitled');
+assert(renderMarkdown('claim [[01.2]](/x#evidence-01-2).')
+  .includes('<sup class="fn"><a href="/x#evidence-01-2">[01.2]</a></sup>'),
+  'evidence footnote renders as superscript marker');
 const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
 assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');
 assert(starter.includes('dictation:'), 'starter kit dictation phrasing');

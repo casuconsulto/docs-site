@@ -22,10 +22,13 @@ const esc = (value) => String(value == null ? '' : value)
   .replace(/"/g, '&quot;');
 
 /**
- * Render inline markdown (code spans, bold, italic, links) on already
- * escaped text. Code spans are stashed first so emphasis markers inside
- * them stay literal. Links only render for http(s), root-relative and
- * fragment urls; anything else degrades to its label text.
+ * Render inline markdown (code spans, bold, italic, links, evidence
+ * footnotes) on already escaped text. Code spans are stashed first so
+ * emphasis markers inside them stay literal. Links only render for
+ * http(s), root-relative and fragment urls; anything else degrades to
+ * its label text. Evidence footnotes are written [[01.2]](/path#anchor)
+ * and render as a superscript bracketed marker linking to the evidence
+ * entry — prose carries the claim, the appendix carries the receipts.
  * @param {string} text - escaped inline markdown.
  * @returns {string} html.
  */
@@ -36,6 +39,8 @@ const inline = (text) => {
     return `\u0000${stash.length - 1}\u0000`;
   });
   out = out
+    .replace(/\[\[([0-9]+\.[0-9]+)\]\]\((\/[^)\s]*)\)/g,
+      '<sup class="fn"><a href="$2">[$1]</a></sup>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+|\/[^)\s]*|#[^)\s]*)\)/g,
       '<a href="$2">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -122,6 +127,7 @@ const renderMarkdown = (md) => {
  * @returns {string} plain text.
  */
 const markdownToText = (md) => String(md || '')
+  .replace(/\[\[([0-9]+\.[0-9]+)\]\]\(([^)]+)\)/g, '[$1] ($2)')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
   .replace(/\*\*([^*]+)\*\*/g, '$1')
   .replace(/`([^`]+)`/g, '$1');
