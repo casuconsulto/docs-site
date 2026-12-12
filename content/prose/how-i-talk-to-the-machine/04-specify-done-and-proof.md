@@ -4,9 +4,9 @@
 
 the honest version first: oz almost never opens a task by specifying done. the split is the whole story — specifying done up front is rare, demanding proof at report time is reliable. this chapter describes the second behavior, because that is the one that actually happens.
 
-launches are exploratory dictation, not specs. the daw engine started as "idk, i kinda just want to tell it to go all out and do the whole thing as far as it feasibly can" — the anti-spec, which duly produced a completeness overclaim he later corrected. dec 7, a whole instruction was "just make a builder thing for it." the shape gets filled in by tacitus, and oz verdicts what comes back.
+launches are exploratory dictation, not specs — the anti-spec, which duly produces completeness overclaims he later corrects. the shape gets filled in by tacitus, and oz verdicts what comes back. [[04.1]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-04-1)
 
-what he does specify, hard, is proof — usually after a plausible fake has burned him once, converted into a standing rule. nov 19: Suno generations require the full settings list shown and confirmed before anything generates, never on a bare go-ahead. nov 23–25: ports must be faithful recreations of the original, verified in a real browser before being called live. dec 11: tests run on code get published in the repo, and a failing test from oz is the spec, not to be weakened to green. by december the reports carry proof labels — curl, jsdom, headless, cloud browser, oz's actual phone — with "phone check still owed" carried as an open item instead of rounded up to done. note whose hands those are: tacitus performs the labeling. oz's part is enforcing it, correcting overclaims, and being the decisive check himself, because he keeps finding the gap between checked and checked-on-the-actual-surface.
+what he does specify, hard, is proof — usually after a plausible fake has burned him once, converted into a standing rule. reports carry proof labels — curl, jsdom, headless, cloud browser, oz's actual phone — with "phone check still owed" carried as an open item instead of rounded up to done. [[04.2]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-04-2) note whose hands those are: tacitus performs the labeling. oz's part is enforcing it, correcting overclaims, and being the decisive check himself, because he keeps finding the gap between checked and checked-on-the-actual-surface.
 
 the tidy version — every task gets outcome, constraints, what must not change, and what counts as proof, all up front — is good advice that his record does not show him following. it now lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for a new reader and for oz, not as a description of either.
 
@@ -14,7 +14,7 @@ the tidy version — every task gets outcome, constraints, what must not change,
 
 proof-at-the-end works because oz's judgment is strongest at verdict time. he may not know what done looks like before the thing exists, but he knows a fake when he uses the surface, and a labeled proof level tells him exactly how much of the claim is still load-bearing on trust. claimed, checked, and checked on the actual surface are three different epistemic objects wearing one confident tone, and forcing the label separates them.
 
-the cost is real: spec discovered by building means building the wrong thing sometimes, and the completeness overclaim, the port shortcut, and the hollow success all get discovered late — after the fluent report, not before the run. november oz specified constraints mainly where something irreversible was near; the december proof discipline accreted failure by failure. he was burned into it, and the burning was the tuition.
+the cost is real: spec discovered by building means building the wrong thing sometimes, and the completeness overclaim, the port shortcut, and the hollow success all get discovered late — after the fluent report, not before the run. constraints get specified mainly where something irreversible is near; the proof discipline accreted failure by failure. he was burned into it, and the burning was the tuition. [[04.3]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-04-3)
 
 ## steal this part
 
@@ -22,7 +22,7 @@ you do not need oz's launch style to steal his report discipline. when the agent
 
 ## where oz breaks it
 
-acceptance by adjective is common at his review time: "looks good enough" (dec 6), and a dec 4 list approved with "looks good to me" after which all six proposed settings were built without each being justified. "or whatever" clusters exactly on technical specification and edge-case handoffs — the places done-definitions live are the places he delegates. and dec 10, the proof bar gets lowered on purpose: "just deploy it as it is. i'm the only person who uses any of these things so it's not like we're impacting anyone besides me if it's broken." sole-user stakes, sole-user standard. that is a choice, not a lapse, but it means the proof discipline has a stakes-shaped hole in it, which is the next chapter's whole subject.
+acceptance by adjective is common at his review time, including lists approved wholesale after which every proposed item gets built without each being justified. "or whatever" clusters exactly on technical specification and edge-case handoffs — the places done-definitions live are the places he delegates. and the proof bar sometimes gets lowered on purpose: sole-user stakes, sole-user standard. that is a choice, not a lapse, but it means the proof discipline has a stakes-shaped hole in it, which is the next chapter's whole subject. [[04.4]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-04-4)
 
 ## the shadow pattern
 
