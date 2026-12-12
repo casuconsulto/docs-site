@@ -24,4 +24,8 @@ stage four, limited auto-send, maybe. only for a narrow category that has earned
 
 applications spammed in an almost-voice claiming almost-true things, duplicate applications to the same employer, and a nightly report that reads like a list of things already done to his reputation. Thomas's instinct was tune first, spam never. this staging is that instinct with gates on it. the scheduled-watching machinery underneath is the same family as [bidipoqo](/projects/bidipoqo/); the gates are what make it safe to run.
 
+## the shadow pattern
+
+the job hunt's shadow is spam dressed as diligence, with a voice-perfect invented résumé riding along. fifty applications a night feels like hustle; the short answers sound exactly like Thomas, including the certification he does not have, because the voice pile was allowed to write checks the facts pile cannot cash. it mimics the whole system — watcher, drafts, nightly report — while inverting every gate that made it safe. the tell: volume is the metric you brag about and you cannot name what any single application claimed. the exit: back to the draft queue, claims only from the facts bank, and let fit — not count — be the number that goes up. employers can smell volume; it reads as desperation with good formatting.
+
 next: [starter kit and cheat sheet](/projects/how-i-talk-to-the-machine/prose/14-starter-kit-and-cheat-sheet.md).

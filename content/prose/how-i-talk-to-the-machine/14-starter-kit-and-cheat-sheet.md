@@ -3,6 +3,7 @@
 ## copy-paste phrasings, one per move
 
 - directing: "here is the state, the goal, the constraints, and what done looks like. work inside that frame." see [directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md).
+- dictation: "i'm going to ramble, don't act yet. restate what you heard, then i'll type-edit the small things." see [dictate, don't type](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md).
 - alignment: "restate what i am asking before you start. discussion first, no implementation until we agree." see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
 - done and proof: "label the proof: claimed, checked, or checked on the actual surface. name what is still unverified." see [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
 - autonomy: "read-only until i promote you. drafts wait for my approval. stop means stop." see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
@@ -12,6 +13,22 @@
 - discretion: "small stuff is yours, tell me what you decided. sending, deleting, spending, and speaking in my name are mine." see [delegated discretion](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md).
 - batching: "aggregate first, samples second, rules third. do not process thousands of things one at a time." see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
 - verification: "show me the evidence and re-pull the live source before i act on that status." see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
+
+## the shadows, one line each
+
+a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it. the near-misses, so you can catch yourself mid-motion:
+
+- directing: magic prompt templates instead of state, constraints, and done.
+- dictation: performing clarity for the transcriber, cleaning the ramble before sending.
+- alignment: "does that make sense?" rubber stamps and restatements nobody reads.
+- done and proof: checklists as decoration, adjectives that cannot fail.
+- autonomy: nightly-report autopsies and approval-fatigue turnstiles.
+- context: hoarding everything into memory until stale facts outrank true ones.
+- repair: restarting from zero, apologizing instead of naming the drift.
+- pushback: contrarian theater that never costs you a plan.
+- discretion: "or whatever" on the decisions with your name on them.
+- batching: earnest one-by-one reading until the quota dies.
+- verification: "are you sure?" asked of the only witness who cannot disagree.
 
 ## first-week exercises
 
