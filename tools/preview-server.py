@@ -532,6 +532,16 @@ def make_handler(store, prefixes):
         def handle_req(self):
             parsed = urlparse(self.path)
             raw = unquote(parsed.path)
+            if raw == "/.deploy-token":
+                # driver-minted proof-of-deployment nonce, served
+                # root-shaped on the vhost regardless of prefix
+                token_path = os.path.join(store.root, ".deploy-token")
+                if os.path.isfile(token_path):
+                    with open(token_path, "rb") as f:
+                        return self.send_body(
+                            200, "text/plain; charset=utf-8", f.read())
+                return self.send_body(404, "text/plain; charset=utf-8",
+                                      "not found\n")
             prefix = ""
             for cand in sorted(prefixes, key=len, reverse=True):
                 if raw == cand or raw.startswith(cand + "/"):

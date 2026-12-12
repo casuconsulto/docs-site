@@ -15,6 +15,9 @@ RSYNC=(rsync -az
 STAGE="$(mktemp -d)/dist"; mkdir -p "$STAGE"
 cp -r api assets content "$STAGE/"
 cp manifest.json site.json vercel.json "$STAGE/"
+# deploy token (driver-minted, oz dec 11 2026): ship it when the
+# driver placed one in cwd; success = token observed live
+[ -f .deploy-token ] && cp .deploy-token "$STAGE/" || true
 "${SSH[@]}" 'mkdir -p /srv/preview/docs/dist'
 "${RSYNC[@]}" --delete "$STAGE/" tacitus@cloud.casuconsulto.click:/srv/preview/docs/dist/
 "${RSYNC[@]}" tools/preview-server.py \
