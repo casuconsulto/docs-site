@@ -1,0 +1,25 @@
+# 09 batching and systems thinking
+
+## the pattern
+
+aggregate before you read everything. when the job involves thousands of anything (emails, postings, files), the first move is never to process items one at a time like a very earnest intern. the first move is counts: by sender, by domain, by type, by date. then samples from the big piles. then rules that handle whole piles at once. individual attention is the most expensive resource in the system, yours and the machine's, so spend it where the aggregates say it matters.
+
+the companion moves: pilots before rollouts, one thing at a time in a named sequence, and parked concepts named as parked. a pilot is a small real run that produces evidence. a rollout is what evidence justifies. sequencing means stage two does not start until stage one reported back. parked means written down as deliberately not-now, so it stops leaking into every conversation as a maybe.
+
+## why it works
+
+Thomas hit Gmail's access limit sorting his inbox, and that limit was doing him a favor: it was the system announcing that the approach did not scale. reading ten thousand messages individually burns quota, time, and attention to learn what a sender count teaches in one pass, namely that four hundred of them are from the same newsletter and the category decision is really one decision, not four hundred.
+
+systems thinking is mostly this: find the level where one decision covers a thousand cases, make that decision carefully with samples in front of you, then let machinery apply it. the agent is the machinery and also, if you direct it well, the thing that finds the level.
+
+## phrasing you can copy
+
+- "do not read messages one at a time. first: counts by sender and domain, oldest and newest per pile, and three samples from each big pile. then propose rules."
+- "pilot this on one category. report what happened, with proof, before we roll it to the rest."
+- "park the auto-send idea. write it down as parked, with what would unpark it. today is read-only."
+
+## the failure it prevents
+
+quota death, attention death, and the rollout of an untested rule across your whole inbox or job hunt at machine speed. machinery amplifies whatever it touches, including mistakes, which is why [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md) comes next and why the inbox example in [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/11-worked-example-the-inbox.md) is staged the way it is.
+
+next: [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md).

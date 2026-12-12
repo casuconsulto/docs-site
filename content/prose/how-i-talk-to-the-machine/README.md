@@ -1,0 +1,29 @@
+# how i talk to the machine
+
+a field manual for working with an ai agent, built from how oz actually works with tacitus, his Muse, day to day. it was made to share with one beginner in particular: Thomas, who had just started, whose first project was sorting an overflowing Gmail inbox, and whose next idea was a job-application watcher that answers in his own voice. if that is you, welcome. if that is not you, the patterns still hold; only the examples have a name on them.
+
+the short version: this is not a list of magic prompts. there are no magic prompts. there is a way of directing something powerful without handing it your judgment, and it is mostly made of small, boring, repeatable moves. boring is good. boring is what survives contact with a real inbox.
+
+## how to read this
+
+read it in order once, then come back to single chapters when something goes sideways. each chapter is one pattern: what it is, why it works, phrasing you can copy, and the failure it prevents. the two worked examples near the end run the patterns through the inbox and the job hunt, in that order, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
+
+- [01 directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md)
+- [02 confirm alignment first](/projects/how-i-talk-to-the-machine/prose/02-confirm-alignment-first.md)
+- [03 specify done and proof](/projects/how-i-talk-to-the-machine/prose/03-specify-done-and-proof.md)
+- [04 staged autonomy](/projects/how-i-talk-to-the-machine/prose/04-staged-autonomy.md)
+- [05 context as infrastructure](/projects/how-i-talk-to-the-machine/prose/05-context-as-infrastructure.md)
+- [06 correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/06-correction-as-one-line-repair.md)
+- [07 pushback by default](/projects/how-i-talk-to-the-machine/prose/07-pushback-by-default.md)
+- [08 delegated discretion](/projects/how-i-talk-to-the-machine/prose/08-delegated-discretion.md)
+- [09 batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/09-batching-and-systems-thinking.md)
+- [10 verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md)
+- [11 worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/11-worked-example-the-inbox.md)
+- [12 worked example: job applications](/projects/how-i-talk-to-the-machine/prose/12-worked-example-job-applications.md)
+- [13 starter kit and cheat sheet](/projects/how-i-talk-to-the-machine/prose/13-starter-kit-and-cheat-sheet.md)
+
+## provenance, because it matters here
+
+the method is oz's, mined from real working patterns, including the rules he set after things went wrong. the prose was drafted by tacitus, the ai, from those patterns. oz reads and approves it before it gets shared as his. that split is not a disclaimer; it is chapter five in action. whose words, whose judgment, whose call — kept explicit so authorship never blurs.
+
+the personal, vibes-side counterpart of this manual lives in the [methods branch of the living wiki](https://wiki.casuconsulto.click/methods/). this page is the operational story. the rest of the operators manual is [the docs index](/), and the section about the manual itself is [docs-site](/projects/docs-site/).
