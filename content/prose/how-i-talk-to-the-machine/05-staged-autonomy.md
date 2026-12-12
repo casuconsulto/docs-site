@@ -24,4 +24,8 @@ and the hard rule under all of it: stop means stop. when you say stop, the work 
 
 the irreversible action taken at demo-level trust: applications sent in a voice that is almost yours claiming experience that is almost true, to employers who do not offer undo. see the full staging in [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md). the wake-up machinery that lets an agent act on a schedule at all is documented in [bidipoqo](/projects/bidipoqo/), and it is powerful precisely because stages like these fence it.
 
+## the shadow pattern
+
+staged autonomy has two shadows wearing one coat. the first is the nightly-report autopsy: gates exist on paper, but the report arrives after the applications sent, so the stage is really just unsupervised action with paperwork. the second is approval fatigue: drafts queue up, you rubber-stamp them at midnight to clear the pile, and the approval gate becomes a turnstile. both mimic control while the actual decision happens somewhere you are not looking. the tell: you cannot remember the last draft you changed, or the last report that stopped anything. the exit: move the report before the send button, shrink the queue to what you will genuinely read, and demote any category you have stopped actually reviewing.
+
 next: [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).

@@ -22,4 +22,8 @@ the steelman half matters as much as the attack. pushback without steelmanning i
 
 the echo chamber with a productivity aesthetic: weeks of fluent, agreeable output built on a premise nobody tested. it also prevents a subtler one, where the agent's agreement becomes your evidence. "the ai thought it was good" is not evidence. it is a mirror reporting that you look like yourself.
 
+## the shadow pattern
+
+pushback's shadow is contrarian theater. you ask it to argue the other side, it performs a spirited objection, you feel rigorously tested — and then you do exactly what you were going to do, unchanged, every time. or the mirror version: it steelmans so lovingly and attacks so gently that the pushback is sycophancy with extra steps, a compliment wearing a debate costume. both mimic the second mind while guaranteeing your first idea survives. the tell: pushback has never once cost you a plan. the exit: before asking, name what evidence would change your mind; after hearing it, say out loud what, if anything, actually moved. if the answer is always nothing, you are not being challenged, you are being entertained.
+
 next: [delegated discretion](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md).

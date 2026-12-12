@@ -22,4 +22,8 @@ naming what must not change is the quiet half of the skill. agents optimize for 
 
 the plausible fake: output that has the shape of success and none of the substance, accepted because nobody defined success before the run. it also prevents the slow drift where each step is locally fine and the whole is quietly wrong. this chapter pairs with [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md), which is the same discipline pointed at the agent's reports instead of your instructions.
 
+## the shadow pattern
+
+the shadow here is acceptance criteria as decoration. the instruction says "make it good, professional, in my voice, high quality" and maybe even carries a checklist — that nobody, including you, ever checks the result against. it mimics specifying done while specifying only adjectives, and adjectives cannot fail, so everything passes. the machine grades its own homework against vibes and, shockingly, awards itself full marks. the tell: you cannot describe what a failing result would look like. if failure is unimaginable, done was never defined. the exit: name one observable check per claim — counts, samples, the actual surface — and ask what would prove it only looks like it worked. adjectives are seasoning, not criteria.
+
 next: [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).

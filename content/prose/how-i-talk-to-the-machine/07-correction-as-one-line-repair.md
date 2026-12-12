@@ -24,4 +24,8 @@ correct plainly, in both directions. if the agent is wrong, say so without a pra
 
 the restart loop, where every attempt is a fresh lottery ticket and quality wanders instead of converging. and the quieter failure: correcting the same drift forever because the correction lived in one conversation and died there.
 
+## the shadow pattern
+
+correction's shadow comes in three flavors, all polite. restarting from zero because one paragraph drifted, re-rolling every dice that came up fine. apologizing to the ai — "sorry, that was my fault, let me re-explain everything" — instead of naming the drift. and correcting tone instead of substance, polishing the rhythm of a claim that should not exist. each feels like repair and none of them is a diff; the drift survives, now better dressed. the tell: your corrections get longer while the output gets no closer. the exit is the pattern itself, said flatly: name the one thing that drifted, say what it should be, keep the rest, make it a standing rule. flat is not rude here; flat is legible.
+
 next: [pushback by default](/projects/how-i-talk-to-the-machine/prose/08-pushback-by-default.md).

@@ -22,4 +22,8 @@ the habit to build is small: before you act on a report, ask "how do you know th
 
 acting on a confident report about a world that has moved, or never existed. in the job hunt it prevents applying twice to the same posting, or believing an application sent when it died in a portal. in the inbox it prevents deleting the pile that contained the one legal message that mattered. the stakes differ; the check is the same.
 
+## the shadow pattern
+
+verification's shadow is asking the suspect to confirm the alibi. "are you sure?" — "yes, I'm sure" — checked, apparently. or verifying the summary against the summary, admiring a screenshot of the wrong surface, confirming the label exists without opening Gmail to see what is in it. it mimics the check while consulting only sources that cannot disagree, which is not verification; it is reassurance with extra steps. the tell: your check could not possibly have failed. a real check can come back no. the exit: re-pull the live source, look at the actual surface where the result lives, and label whatever you did not check as unchecked, out loud. an honest unchecked beats a performed verified every time.
+
 next: [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md). the machinery that runs scheduled checks like these is [bidipoqo](/projects/bidipoqo/).

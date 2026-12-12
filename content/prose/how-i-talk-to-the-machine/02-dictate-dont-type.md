@@ -24,4 +24,8 @@ exercise: dictate a two-minute ramble about the inbox or the job hunt. ask for a
 
 the self-censored instruction: three tidy sentences leaving out the embarrassing constraint, the forgotten deadline, the real reason you want the thing. also the opposite failure, dictation trusted blindly — transcription garbles names and numbers with total confidence, and other voices in the room can land in your message, so verify load-bearing details ([verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md) applies to your own transcript). and if you catch yourself performing clarity for the transcriber, neat bullet points like a press release, stop. that is thinking again, just worse and slower.
 
+## the shadow pattern
+
+dictation's shadow is performing clarity for the transcriber. you dictate, but only finished thoughts, in neat sentences, pausing to compose like a press release with a microphone. or worse: you dictate the ramble, then quietly clean the transcript before sending, deleting the contradictions and the embarrassing constraint. it looks like dictation and feels disciplined, but you have reinstalled the editor dictation was supposed to fire — the machine gets the tidy problem again, just delivered by voice. the tell: your transcripts read like essays and the results still feel off in a way you cannot name. the exit: send the messy version on purpose, say "restate what you heard," and save typing for the surgical edits after.
+
 next: [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md) — the parser check that makes the ramble safe.

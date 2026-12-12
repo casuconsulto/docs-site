@@ -22,4 +22,8 @@ systems thinking is mostly this: find the level where one decision covers a thou
 
 quota death, attention death, and the rollout of an untested rule across your whole inbox or job hunt at machine speed. machinery amplifies whatever it touches, including mistakes, which is why [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md) comes next and why the inbox example in [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md) is staged the way it is.
 
+## the shadow pattern
+
+batching's shadow is earnestness at scale: reading ten thousand emails one by one, carefully, because thoroughness feels like virtue — right up until Gmail's access limit ends the experiment. its cousin is automation before understanding, building the watcher, the scorer, and the sender before one aggregate has told you what the piles even are. and the quiet third: the pilot that never ends, eternally testing one category because graduating would require a decision. all three mimic systems thinking while spending the scarcest resource — attention, quota, nerve — at the wrong level. the tell: lots of motion, no counts. the exit: aggregate first, sample the big piles, and give the pilot a graduation condition before it starts.
+
 next: [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
