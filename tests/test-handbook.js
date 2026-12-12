@@ -75,9 +75,9 @@ for (const f of chapters) {
 }
 
 // Shadow patterns: every pattern + worked-example chapter (01-13) carries
-// a counter-example section; the definition lives in the index and ch 01;
+// a counter-example section; the definition lives in the index only;
 // the starter kit carries the compact one-line shadow list.
-const SHADOW_DEF = 'looks like the pattern and feels like doing the work, but quietly inverts it';
+const SHADOW_DEF = 'looks like the pattern and feels like the work but quietly inverts it';
 assert(index.includes(SHADOW_DEF), 'index defines shadow pattern');
 for (const f of chapters.slice(0, 13)) {
   const md = fs.readFileSync(path.join(dir, f), 'utf8');
@@ -86,7 +86,7 @@ for (const f of chapters.slice(0, 13)) {
   assert(/the exit/i.test(md), `${f}: shadow names the exit`);
 }
 const ch01 = fs.readFileSync(path.join(dir, chapters[0]), 'utf8');
-assert(ch01.includes(SHADOW_DEF), 'chapter 01 defines shadow pattern');
+assert(!ch01.includes(SHADOW_DEF), 'chapter 01 uses shadow pattern without re-defining it (README defines it)');
 assert(index.includes('not authoritative or canonical'), 'index non-canonical framing');
 const fieldNotes = fs.readFileSync(path.join(dir, chapters[14]), 'utf8');
 for (const needle of ['one experiment, unproven: tallies', 'explicitly not as a recommendation', 'side chats are rooms', 'quiet when nothing',
