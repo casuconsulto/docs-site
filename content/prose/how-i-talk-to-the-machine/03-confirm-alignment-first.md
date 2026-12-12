@@ -2,7 +2,7 @@
 
 ## what actually happens
 
-audit, nov 5 – dec 11, 2026: fit 7/10. provenance oz-enforced, roughly 80% — oz demanded it, in so many words, and re-demanded it after violations; tacitus performs it. verdict: enforced-after-failure. this is a rule oz imposed on the machine, not a ritual oz performs per task.
+oz demanded this, in so many words, and re-demanded it after violations; tacitus performs it. this is a rule oz imposed on the machine, not a ritual oz performs per task.
 
 it was born in three steps, each from a named failure. nov 14: do not convert a comment into an action — a compliment, joke, or thought is not a request; talk first and figure out whether oz wants action. nov 15: confirm before writing, because tacitus had a tendency to take his input and immediately act on it; state the understanding, ask if it is correct, ask if it is okay to go ahead. nov 18, oz verbatim, the sentence this chapter is named after, a month before the chapter existed: "confirm your understanding of what i'm asking you before you start working. and please, do this with everything going forward. i want to confirm alignment before wasting cycles on extra work." recorded as a standing rule extending the nov 15 version to all work.
 
@@ -14,7 +14,7 @@ by dec 11 the rule operates as infrastructure: directions left at discussion sta
 
 a restatement is cheap and it is diagnostic. if the machine restates your request and it sounds wrong, you just saved the whole run. if it sounds right but thinner than you meant, you learn where your own thinking was thin. half the time the restatement reveals that you had not decided something yet. that is not a detour. that is the work, arriving early while it is still inexpensive. it also changes the relationship: an agent that restates before acting is a coworker; an agent that silently produces output is a vending machine with confidence issues.
 
-the costs are real and were missing from the old chapter. first, the checkpoint often passes unexamined: no note in the window shows oz catching a wrong restatement and correcting one specific thing at the restatement step. corrections happen after builds and drafts. either restatements are too thin to catch anything, or they get skimmed — absence of evidence, flagged as such, but it means the checkpoint's value in practice is mostly the discussion it forces, not the reading. second, maintaining it costs enforcement turns, forever, because the agent drifts back toward helpful building. third, a checkpoint on everything would tax exactly the fast, sole-user, reversible work where oz deliberately waives it. which brings us to the waivers.
+the costs are real and were missing from the old chapter. first, the checkpoint often passes unexamined: no note shows oz catching a wrong restatement and correcting one specific thing at the restatement step. corrections happen after builds and drafts. either restatements are too thin to catch anything, or they get skimmed — absence of evidence, flagged as such, but it means the checkpoint's value in practice is mostly the discussion it forces, not the reading. second, maintaining it costs enforcement turns, forever, because the agent drifts back toward helpful building. third, a checkpoint on everything would tax exactly the fast, sole-user, reversible work where oz deliberately waives it. which brings us to the waivers.
 
 ## steal this part
 
