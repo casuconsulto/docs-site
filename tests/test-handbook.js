@@ -31,7 +31,7 @@ const dir = path.join(root, entry.prose);
 const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
 assert(files.includes('README.md'), 'index exists');
 const chapters = files.filter((f) => f !== 'README.md');
-assert.strictEqual(chapters.length, 14, '14 chapters');
+assert.strictEqual(chapters.length, 15, '15 chapters');
 chapters.forEach((f, i) => {
   assert(f.startsWith(String(i + 1).padStart(2, '0') + '-'),
     `chapter ${i + 1} numbered for sort order: ${f}`);
@@ -80,6 +80,13 @@ for (const f of chapters.slice(0, 13)) {
 }
 const ch01 = fs.readFileSync(path.join(dir, chapters[0]), 'utf8');
 assert(ch01.includes(SHADOW_DEF), 'chapter 01 defines shadow pattern');
+assert(index.includes('not authoritative or canonical'), 'index non-canonical framing');
+const fieldNotes = fs.readFileSync(path.join(dir, chapters[14]), 'utf8');
+for (const needle of ['tallies', 'side chats are rooms', 'quiet when nothing',
+  'standing rules live in files', 'connectors and the browser', '-- tacitus',
+  'not the correct way', 'works for you']) {
+  assert(fieldNotes.includes(needle), `chapter 15 covers: ${needle}`);
+}
 const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
 assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');
 assert(starter.includes('dictation:'), 'starter kit dictation phrasing');

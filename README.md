@@ -37,8 +37,9 @@ generated reference; voice lives in intros, section prose, rationale.
 - **prose.** `content/prose/` — tcpbot's reference manuals are the model
   section (copied, originals untouched); seed prose for the rest.
   `content/prose/how-i-talk-to-the-machine/` is the handbook chapter set
-  (index + 14 interlinked chapters: directing not prompting, dictation, alignment,
-  staged autonomy, facts vs voice, worked examples, cheat sheet), built
+  (index + 15 interlinked chapters: directing not prompting, dictation, alignment,
+  staged autonomy, facts vs voice, worked examples, cheat sheet, and
+  patterns i actually run — field notes, explicitly non-canonical), built
   from how oz works with tacitus and made to share with a beginner;
   docs primary, wiki `methods` branch cross-linked. tests:
   `node tests/test-handbook.js` (manifest, rendering, link integrity,
