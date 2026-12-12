@@ -1,29 +1,31 @@
-# 04 specify done and proof
+# 04 proof at the end, spec discovered by building
 
-## the pattern
+## what actually happens
 
-every task gets four things up front: the outcome, the constraints, what must not change, and what counts as proof. "sort my inbox" has none of them. "propose categories with counts, move nothing until i approve, and show me three sample messages per category so i can check the sorting is sane" has all of them.
+the honest version first: oz almost never opens a task by specifying done. the audit of nov 5 – dec 11, 2026 scores this chapter 5/10 overall, and the average hides a split — specifying done up front is about 3/10, demanding proof at report time is about 8/10. provenance is mixed: roughly half oz-enforced, a third tacitus-or-system default, the rest oz-spontaneous. the chapter used to describe the first behavior. his actual pattern is the second one.
 
-proof gets a label, always. there are three levels and they are not interchangeable: claimed (the agent says it did the thing), checked (someone or something verified it against a source), and checked on the actual surface (verified where it will really be used: the real inbox, the real phone, the real application form). most agent failures live in the gap between level one and level three, wearing a confident tone.
+launches are exploratory dictation, not specs. the daw engine started as "idk, i kinda just want to tell it to go all out and do the whole thing as far as it feasibly can" — the anti-spec, which duly produced a completeness overclaim he later corrected. dec 7, a whole instruction was "just make a builder thing for it." the shape gets filled in by tacitus, and oz verdicts what comes back.
 
-## why it works
+what he does specify, hard, is proof — usually after a plausible fake has burned him once, converted into a standing rule. nov 19: Suno generations require the full settings list shown and confirmed before anything generates, never on a bare go-ahead. nov 23–25: ports must be faithful recreations of the original, verified in a real browser before being called live. dec 11: tests run on code get published in the repo, and a failing test from oz is the spec, not to be weakened to green. by december the reports carry proof labels — curl, jsdom, headless, cloud browser, oz's actual phone — with "phone check still owed" carried as an open item instead of rounded up to done. note whose hands those are: tacitus performs the labeling. oz's part is enforcing it, correcting overclaims, and being the decisive check himself, because he keeps finding the gap between checked and checked-on-the-actual-surface.
 
-acceptance criteria turn "looks good" into a testable claim. without them, both you and the machine grade on vibes, and the machine's vibes are relentlessly positive. with them, a result can fail clearly and early, which is a gift. a clear failure at minute two beats a fuzzy success you discover was hollow at week two.
+the tidy version — every task gets outcome, constraints, what must not change, and what counts as proof, all up front — is good advice that his record does not show him following. it now lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for Thomas and for oz, not as a description of either.
 
-naming what must not change is the quiet half of the skill. agents optimize for the stated goal and will happily bulldoze an unstated one. if the old emails must survive, if your voice must stay yours, if nothing may send without approval, that is not obvious to anything that was not told.
+## why it works / what it costs
 
-## phrasing you can copy
+proof-at-the-end works because oz's judgment is strongest at verdict time. he may not know what done looks like before the thing exists, but he knows a fake when he uses the surface, and a labeled proof level tells him exactly how much of the claim is still load-bearing on trust. claimed, checked, and checked on the actual surface are three different epistemic objects wearing one confident tone, and forcing the label separates them.
 
-- "done looks like: categories proposed, counts per category, three samples each. not done: anything moved, deleted, or sent."
-- "when you report back, label the proof: what you claimed, what you checked, and what still needs my eyes on the actual thing."
-- "what would prove this worked, and what would prove it only looks like it worked?"
+the cost is real: spec discovered by building means building the wrong thing sometimes, and the completeness overclaim, the port shortcut, and the hollow success all get discovered late — after the fluent report, not before the run. november oz specified constraints mainly where something irreversible was near; the december proof discipline accreted failure by failure. he was burned into it, and the burning was the tuition.
 
-## the failure it prevents
+## steal this part
 
-the plausible fake: output that has the shape of success and none of the substance, accepted because nobody defined success before the run. it also prevents the slow drift where each step is locally fine and the whole is quietly wrong. this chapter pairs with [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md), which is the same discipline pointed at the agent's reports instead of your instructions.
+you do not need oz's launch style to steal his report discipline. when the agent reports back, make it label the proof: what it claimed, what it checked against a source, and what still needs your eyes on the actual thing — the real inbox, the real phone, the real form. ask "what is still unverified?" and treat a report that names its own thin spots as worth more than one claiming completeness. and when a fake slips through, do what he does: convert that specific failure into a standing check, so that class of fake dies earlier next time. see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md) for the same discipline pointed at reports.
+
+## where oz breaks it
+
+acceptance by adjective is common at his review time: "looks good enough" (dec 6), and a dec 4 list approved with "looks good to me" after which all six proposed settings were built without each being justified. "or whatever" clusters exactly on technical specification and edge-case handoffs — the places done-definitions live are the places he delegates. and dec 10, the proof bar gets lowered on purpose: "just deploy it as it is. i'm the only person who uses any of these things so it's not like we're impacting anyone besides me if it's broken." sole-user stakes, sole-user standard. that is a choice, not a lapse, but it means the proof discipline has a stakes-shaped hole in it, which is the next chapter's whole subject.
 
 ## the shadow pattern
 
-the shadow here is acceptance criteria as decoration. the instruction says "make it good, professional, in my voice, high quality" and maybe even carries a checklist — that nobody, including you, ever checks the result against. it mimics specifying done while specifying only adjectives, and adjectives cannot fail, so everything passes. the machine grades its own homework against vibes and, shockingly, awards itself full marks. the tell: you cannot describe what a failing result would look like. if failure is unimaginable, done was never defined. the exit: name one observable check per claim — counts, samples, the actual surface — and ask what would prove it only looks like it worked. adjectives are seasoning, not criteria.
+the shadow is acceptance criteria as decoration: "make it good, professional, in my voice, high quality," maybe with a checklist nobody checks the result against. it mimics specifying done while specifying only adjectives, and adjectives cannot fail, so everything passes and the machine awards itself full marks. oz's version is subtler — real proof labels on the report, adjective acceptance at the verdict — but the shape is the same: the check exists and the judgment skips it. the tell: you cannot describe what a failing result would look like, or you can and you waved it through anyway because it looked fine. the exit: name one observable check per claim — counts, samples, the actual surface — and run that check before the adjective. if failure is unimaginable, done was never defined, no matter how good the report sounded.
 
-next: [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
+next: [the stakes dial](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
