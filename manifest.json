@@ -121,6 +121,29 @@
    "docs_slug": "docs-site"
   },
   {
+   "description": "a field manual for working with an ai agent, built from how oz actually works with tacitus: directing not prompting, alignment before work, staged autonomy, facts bank vs voice, one-line repair, pushback, verification. interlinked chapters plus worked examples (the inbox, job applications) and a cheat sheet. made to share with a beginner; the personal side lives on the wiki.",
+   "docs_slug": "how-i-talk-to-the-machine",
+   "endpoints": [
+    {
+     "label": "handbook index",
+     "url": "https://docs.casuconsulto.click/projects/how-i-talk-to-the-machine/"
+    },
+    {
+     "label": "wiki methods branch",
+     "url": "https://wiki.casuconsulto.click/methods/"
+    }
+   ],
+   "generated": null,
+   "live": "https://docs.casuconsulto.click/projects/how-i-talk-to-the-machine/",
+   "name": "how i talk to the machine",
+   "prose": "content/prose/how-i-talk-to-the-machine/",
+   "proseIndex": "README.md",
+   "repo": "local: ~/workspace/docs-site (this repo; chapter prose in content/prose/how-i-talk-to-the-machine/)",
+   "slug": "how-i-talk-to-the-machine",
+   "status": "documented",
+   "wiki_slug": "methods"
+  },
+  {
    "description": "the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.",
    "endpoints": [
     {
