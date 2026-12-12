@@ -82,7 +82,7 @@ const ch01 = fs.readFileSync(path.join(dir, chapters[0]), 'utf8');
 assert(ch01.includes(SHADOW_DEF), 'chapter 01 defines shadow pattern');
 assert(index.includes('not authoritative or canonical'), 'index non-canonical framing');
 const fieldNotes = fs.readFileSync(path.join(dir, chapters[14]), 'utf8');
-for (const needle of ['tallies', 'side chats are rooms', 'quiet when nothing',
+for (const needle of ['one experiment, unproven: tallies', 'explicitly not as a recommendation', 'side chats are rooms', 'quiet when nothing',
   'standing rules live in files', 'connectors and the browser', '-- tacitus',
   'not the correct way', 'works for you']) {
   assert(fieldNotes.includes(needle), `chapter 15 covers: ${needle}`);
