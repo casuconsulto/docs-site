@@ -389,6 +389,34 @@ truth. until then the api and ledger are the reporting.
   being down never takes anything live down with it; channel-1
   deploys remain available under budget for genuine emergencies.
 
+## the toggle: preview on the canonical url
+
+dec 12 2026, oz corrected the design: the ssr layer is the
+router. no middleware reading flags, no global config, no dns
+flips. a project's canonical url hits a dumb vercel shell whose
+only job is rewriting page traffic to the ssr router on the ec2
+box (`api.casuconsulto.click/ssr/<slug>/`). the router reads a
+per-project switch — server-side, per request — and serves
+either prod (the project's active ingest bundle) or preview
+(fetched from `<label>.preview.casuconsulto.click`, badge
+injected, noindex stripped so the canonical url stays
+indexable). rng went first.
+
+flipping is a driver command with a reason, ledger-recorded
+like everything else here:
+
+    driver/switch.py flip rng preview --reason "eyeball it"
+    driver/switch.py flip rng prod --reason "verified"
+
+visitors can override for themselves with `?env=preview` or
+`?env=prod` (sticks in a cookie; `?env=clear` drops it), every
+response carries `x-served-from: prod|preview|prod-fallback`,
+and if the preview origin falls over the canonical url fails
+open to prod instead of falling over with it. the badge — a
+small pink "preview" pill, bottom-left — is how you know. tap
+it to clear your override. contract and onboarding:
+deploy-budget `docs/toggle.md`.
+
 the whole apparatus exists so that shipping stays deliberate at
 whatever speed the work moves: content at ingest speed, iteration
 at preview speed, production code at budget speed, and every bit
