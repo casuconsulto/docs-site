@@ -31,7 +31,7 @@ const dir = path.join(root, entry.prose);
 const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
 assert(files.includes('README.md'), 'index exists');
 const chapters = files.filter((f) => f !== 'README.md');
-assert.strictEqual(chapters.length, 13, '13 chapters');
+assert.strictEqual(chapters.length, 14, '14 chapters');
 chapters.forEach((f, i) => {
   assert(f.startsWith(String(i + 1).padStart(2, '0') + '-'),
     `chapter ${i + 1} numbered for sort order: ${f}`);
@@ -88,7 +88,7 @@ const get = (port, p) => new Promise((resolve, reject) => {
       'wiki cross-link href rendered');
     assert(section.body.includes('property="og:title"'), 'og tags present');
 
-    const chapter = await get(port, `/projects/${SLUG}/prose/04-staged-autonomy.md`);
+    const chapter = await get(port, `/projects/${SLUG}/prose/05-staged-autonomy.md`);
     assert.strictEqual(chapter.status, 200);
     assert(chapter.body.includes('autopsy, not a control'));
 
