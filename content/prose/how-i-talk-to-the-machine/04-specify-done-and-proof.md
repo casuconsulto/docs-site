@@ -2,7 +2,7 @@
 
 ## what actually happens
 
-the honest version first: oz almost never opens a task by specifying done. the audit of nov 5 – dec 11, 2026 scores this chapter 5/10 overall, and the average hides a split — specifying done up front is about 3/10, demanding proof at report time is about 8/10. provenance is mixed: roughly half oz-enforced, a third tacitus-or-system default, the rest oz-spontaneous. the chapter used to describe the first behavior. his actual pattern is the second one.
+the honest version first: oz almost never opens a task by specifying done. the split is the whole story — specifying done up front is rare, demanding proof at report time is reliable. this chapter describes the second behavior, because that is the one that actually happens.
 
 launches are exploratory dictation, not specs. the daw engine started as "idk, i kinda just want to tell it to go all out and do the whole thing as far as it feasibly can" — the anti-spec, which duly produced a completeness overclaim he later corrected. dec 7, a whole instruction was "just make a builder thing for it." the shape gets filled in by tacitus, and oz verdicts what comes back.
 
