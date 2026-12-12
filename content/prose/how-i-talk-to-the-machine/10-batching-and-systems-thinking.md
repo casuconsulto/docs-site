@@ -16,7 +16,7 @@ the honest shape, though, is conditional. the aggregate instinct is there from m
 
 it works because most big piles are not thousands of decisions. they are one decision repeated thousands of times, wearing different subject lines. a sender count teaches in one pass what reading messages individually burns quota, time, and attention to learn: four hundred of these are the same newsletter, so the category call is one call, not four hundred. find the level where one decision covers a thousand cases, make that decision carefully with samples in front of you, then let machinery apply it. individual attention is the scarcest resource in the system, yours and the machine's, so spend it where the aggregates say it matters — the mixed pile, the ambiguous 99, the borderline sample.
 
-Thomas hit Gmail's access limit sorting his inbox, and the limit was doing him a favor: it was the system announcing the approach did not scale. the staged version built for him is [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md), labeled there as a construction, because it is one.
+Thomas hit Gmail's access limit sorting his inbox, and the limit was doing him a favor: it was the system announcing the approach did not scale. the staged version, first worked through for him, is [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md), labeled there as a construction, because it is one.
 
 what it costs: the survey pass is real work before any visible progress, and it can feel like stalling while the mess sits there. samples can lie if the pile is mixed, which is why the updates pile got held instead of trusted. and batching amplifies whatever it touches, including a wrong rule, at machine speed — which is why [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md) comes next. one more cost, specific to oz: the discipline is confidence-dependent, so it evaporates exactly when he is most certain, and certainty is not evidence.
 
@@ -29,7 +29,7 @@ phrasing you can copy, written by tacitus as a compression, not quoted from oz:
 - "do not read these one at a time. counts first, by sender and type, then three samples from each big pile. hold anything mixed. propose rules, pilot on a small batch, report with proof before bulk."
 - "park that idea. write it down as parked, with what would unpark it. today is read-only."
 
-one suggestion that used to sit in this chapter dressed as oz's method — pulling all the metadata in one batch and processing it with a local script, quota math included — is not borne out by his record. it moved to the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as a trial worth running, for Thomas and for oz.
+one suggestion that used to sit in this chapter dressed as oz's method — pulling all the metadata in one batch and processing it with a local script, quota math included — is not borne out by his record. it moved to the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as a trial worth running, for a new reader and for oz.
 
 ## where oz breaks it
 

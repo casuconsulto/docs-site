@@ -115,6 +115,9 @@ for (const needle of ['provenance: where this manual came from', 'how the audit 
   'where oz\'s voice is verbatim', 'evidence first, manual second']) {
   assert(provenance.includes(needle), `provenance chapter covers: ${needle}`);
 }
+assert(index.includes('first intended reader is Thomas'), 'index: Thomas is first reader, not only reader');
+assert(index.includes('YouTube'), 'index: series derivation noted');
+assert(provenance.includes('wider dissemination'), 'provenance: wider dissemination noted');
 const starter = fs.readFileSync(path.join(dir, chapters[13]), 'utf8');
 assert(starter.includes('## the shadows, one line each'), 'starter kit shadow list');
 assert(starter.includes('dictation:'), 'starter kit dictation phrasing');

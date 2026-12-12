@@ -4,7 +4,7 @@
 
 this chapter used to present a tidy set of copy-paste phrasings and a first-week curriculum as if that were how oz got here. it is not. the actual record (nov 5 – dec 11, 2026) shows the patterns accreted over five weeks of failures, corrections, and rules written down after the fact. oz never ran a day-one-to-weekend curriculum, and most of the aphoristic phrasings below are tacitus compressions, not oz quotes. where a line is oz's actual words, it says so.
 
-so the cheat sheet now comes in two labeled piles. lived: moves the record shows oz actually making. suggested: moves that sound good, are not borne out by his experience, and now live in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as actionable trials — for Thomas, and for oz too. stealing from the lived pile is stealing a working habit. stealing from the suggested pile is running an experiment. both are fine; confusing them is how a manual starts lying.
+so the cheat sheet now comes in two labeled piles. lived: moves the record shows oz actually making. suggested: moves that sound good, are not borne out by his experience, and now live in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as actionable trials — for a new reader, and for oz too. stealing from the lived pile is stealing a working habit. stealing from the suggested pile is running an experiment. both are fine; confusing them is how a manual starts lying.
 
 ## the lived moves, in the order oz actually makes them
 
@@ -24,7 +24,7 @@ the honest sequence is back-end heavy: riff, verdict, correct, record, enforce. 
 
 ## the suggested moves, exiled to the appendix
 
-these were the old cheat sheet's copy-paste lines. they are not oz quotes, not his path, and several describe a front end he mostly skips. they moved to the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), each rewritten as a trial with a trigger, a way to tell it worked, and a cost — suggestions for Thomas, and honestly for oz too:
+these were the old cheat sheet's copy-paste lines. they are not oz quotes, not his path, and several describe a front end he mostly skips. they moved to the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), each rewritten as a trial with a trigger, a way to tell it worked, and a cost — suggestions for a new reader, and honestly for oz too:
 
 - the directing grammar as a spoken brief: state, goal, constraints, done, proof, up front every task.
 - four things specified before work starts, instead of proof demanded at the end.

@@ -1,8 +1,8 @@
-# 12 worked example: the inbox, a construction for Thomas
+# 12 worked example: the inbox, a construction
 
 ## what this is
 
-this chapter is a construction, built for Thomas from real patterns, not a record of oz's own project. Thomas's goal, in his terms: sort an overflowing Gmail inbox into categories he can actually use — money, legal, jobs, and the rest. the constraint he learned the hard way, in his words: "it might be because i had it reading a lot of the email content instead of just subjects and senders." exactly right, and that diagnosis is his, not borrowed.
+this chapter is a construction, first worked through for Thomas — the manual's first intended reader — from real patterns, not a record of oz's own project. read it with your own inbox in the Thomas role. Thomas's goal, in his terms: sort an overflowing Gmail inbox into categories he can actually use — money, legal, jobs, and the rest. the constraint he learned the hard way, in his words: "it might be because i had it reading a lot of the email content instead of just subjects and senders." exactly right, and that diagnosis is his, not borrowed.
 
 an earlier version of this chapter claimed oz's own cleanup ran "exactly this way." checked against the record, that claim does not hold. the numbers and staging below are lived. the clean method — one batch metadata pull, a local processing script, quota math — is a suggestion, labeled as one, with the details in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md). this chapter keeps the two piles separate, because mixing them is how a manual starts lying.
 
@@ -12,7 +12,7 @@ dec 1, 2026, two Gmail accounts, directed in plain language through the connecto
 
 what the record does not show: a metadata dump, a local script processing it, or any unit-cost quota reasoning. the run used category counters and samples through the Gmail connector. no access limit was hit, but it was also never at risk the way Thomas's body-first reading was. so the lived proof supports the staging — counts, samples, hold the mixed pile, test batch, bulk with verification, approval before part 2 — and not the tidier method the first draft retrofitted onto it. see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md) for the pattern with its conditions attached.
 
-## the suggested staging for Thomas
+## the suggested staging
 
 what follows is advice assembled from the lived staging above plus suggestions that are not borne out by oz's record. each stage is cheap, reversible, and produces evidence for the next. that design goal is the point; the specific machinery in stage one is the unproven part.
 
@@ -34,7 +34,7 @@ written by tacitus as a compression, not quoted from oz, and note that stage one
 
 quota death on day one, a confident sort that buries the one message that mattered, and the irreversible cleanup performed at demo-level trust. [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md) is doing the work; the inbox is just where you practice it cheaply before the job hunt raises the stakes. Thomas already paid the tuition on the first failure; the staging exists so he does not pay it twice.
 
-mechanically, this is a connector doing what connectors are for: Gmail connected to Muse once, with approval, then directed in plain language. one honest correction to the usual advice, from oz's record: he connected broadly and pruned later, so "connect only what the project needs" is counsel for Thomas, not a description of oz. it lives with the other unproven suggestions in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md).
+mechanically, this is a connector doing what connectors are for: Gmail connected to Muse once, with approval, then directed in plain language. one honest correction to the usual advice, from oz's record: he connected broadly and pruned later, so "connect only what the project needs" is counsel for a new reader, not a description of oz. it lives with the other unproven suggestions in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md).
 
 ## the shadow pattern
 

@@ -20,7 +20,7 @@ the machine is very good at filling gaps and very bad at knowing which gaps matt
 
 the cost is exactly the gap-filling. a riff with no constraints invites average-plausible choices, and some of them ship before the verdict catches them. the loop also depends on the repair half being honest — see [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md) — and on standing rules existing, which took five weeks of failures to accumulate. a beginner copying the riff without the rules or the verdict discipline is not copying the method. they are copying the first turn of it.
 
-the old chapter taught a five-part grammar — state, constraints, edge cases, acceptance criteria, proof — as if oz spoke it per task. he does not; that frame appears nowhere in the record before this handbook. it is a decent suggestion anyway, so it now lives where suggestions live: the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for Thomas and for oz.
+the old chapter taught a five-part grammar — state, constraints, edge cases, acceptance criteria, proof — as if oz spoke it per task. he does not; that frame appears nowhere in the record before this handbook. it is a decent suggestion anyway, so it now lives where suggestions live: the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for a new reader and for oz.
 
 ## steal this part
 

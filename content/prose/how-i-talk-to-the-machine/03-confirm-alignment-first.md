@@ -22,7 +22,7 @@ steal the move oz actually made, which is stronger than the ritual the old chapt
 
 the companion rule is also oz's, dec 4: discussion before implementation when you are uncertain. phrasing tacitus suggests, labeled as such: "i am not sure about this yet. discussion first, no implementation. restate the idea back, then argue with it." if you ask "does this make sense?" without fencing off implementation, a helpful agent will treat your uncertainty as a work order. that fence is the whole trick.
 
-what moved out: asking for a fresh restatement before every task, as a personal ritual, is not what oz does — after nov 18 he essentially never asks per task again. it might still be worth trying, especially early, before shared context exists. it lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as a trial, for Thomas and for oz.
+what moved out: asking for a fresh restatement before every task, as a personal ritual, is not what oz does — after nov 18 he essentially never asks per task again. it might still be worth trying, especially early, before shared context exists. it lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md) as a trial, for a new reader and for oz.
 
 ## where oz breaks it
 

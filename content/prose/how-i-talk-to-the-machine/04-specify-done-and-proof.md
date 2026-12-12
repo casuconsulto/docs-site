@@ -8,7 +8,7 @@ launches are exploratory dictation, not specs. the daw engine started as "idk, i
 
 what he does specify, hard, is proof — usually after a plausible fake has burned him once, converted into a standing rule. nov 19: Suno generations require the full settings list shown and confirmed before anything generates, never on a bare go-ahead. nov 23–25: ports must be faithful recreations of the original, verified in a real browser before being called live. dec 11: tests run on code get published in the repo, and a failing test from oz is the spec, not to be weakened to green. by december the reports carry proof labels — curl, jsdom, headless, cloud browser, oz's actual phone — with "phone check still owed" carried as an open item instead of rounded up to done. note whose hands those are: tacitus performs the labeling. oz's part is enforcing it, correcting overclaims, and being the decisive check himself, because he keeps finding the gap between checked and checked-on-the-actual-surface.
 
-the tidy version — every task gets outcome, constraints, what must not change, and what counts as proof, all up front — is good advice that his record does not show him following. it now lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for Thomas and for oz, not as a description of either.
+the tidy version — every task gets outcome, constraints, what must not change, and what counts as proof, all up front — is good advice that his record does not show him following. it now lives in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md), as a trial for a new reader and for oz, not as a description of either.
 
 ## why it works / what it costs
 
