@@ -12,9 +12,11 @@ Thomas hit Gmail's access limit sorting his inbox, and that limit was doing him 
 
 systems thinking is mostly this: find the level where one decision covers a thousand cases, make that decision carefully with samples in front of you, then let machinery apply it. the agent is the machinery and also, if you direct it well, the thing that finds the level.
 
+concretely, with Gmail: one batch pull-down of metadata for everything — sender, subject, date, labels, ids — then have Muse write a script to process all of it locally, instead of the model reading bodies one by one through the api. the quota is shared per-minute and rolling 24-hour unit budgets, scaling per message, and a full read costs roughly three times a metadata read (~60 units vs ~20), so body-first reading burns budget about 3x faster on text sender plus subject already decided. bodies are for the ambiguous remainder and the samples. the full staged version is [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md).
+
 ## phrasing you can copy
 
-- "do not read messages one at a time. first: counts by sender and domain, oldest and newest per pile, and three samples from each big pile. then propose rules."
+- "do not read messages one at a time. one batch pull of metadata — sender, subject, date, labels, ids — then write a script to process it locally: counts by sender and domain, oldest and newest per pile, three samples from each big pile. bodies only where metadata cannot decide. then propose rules."
 - "pilot this on one category. report what happened, with proof, before we roll it to the rest."
 - "park the auto-send idea. write it down as parked, with what would unpark it. today is read-only."
 
