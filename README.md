@@ -36,6 +36,13 @@ generated reference; voice lives in intros, section prose, rationale.
   project) and this site's own code (born documented, 46/46).
 - **prose.** `content/prose/` — tcpbot's reference manuals are the model
   section (copied, originals untouched); seed prose for the rest.
+  `content/prose/how-i-talk-to-the-machine/` is the handbook chapter set
+  (index + 13 interlinked chapters: directing not prompting, alignment,
+  staged autonomy, facts vs voice, worked examples, cheat sheet), built
+  from how oz works with tacitus and made to share with a beginner;
+  docs primary, wiki `methods` branch cross-linked. tests:
+  `node tests/test-handbook.js` (manifest, rendering, link integrity,
+  router smoke) and `python3 tests/test_preview.py` (preview shim).
 - **living wiki.** `content/wiki.json` migrated by `tools/migrate_wiki.py`
   from the living-wiki-explorer dataset (copy, never a move): 19 branches,
   208 entries with full bodies. the explorer's static entry pages + plates
@@ -53,6 +60,29 @@ python3 tools/make_og.py        # og image + touch icon (deterministic)
 new generated project: run the extractor, add the manifest `generated`
 path, add one static `require` line in `api/_store.js` (dynamic requires
 don't bundle — see the comment there).
+
+## preview
+
+preview-first (oz, Dec 11 2026): iterate on the cloudzy preview
+environment, production is a deliberate batched release. one command:
+
+```bash
+tools/deploy-preview.sh
+```
+
+stages the production file set (`api/ assets/ content/ manifest.json
+site.json vercel.json`), rsyncs to `/srv/preview/docs/dist/` on the box,
+restarts `preview-docs.service`, ensures the caddy handles, and
+curl-verifies the handbook chapter. the box has no node, so
+`tools/preview-server.py` (stdlib python, port 8011; trackist holds
+8010) ports the docs face of `api/router.js` — home, sections, prose
+manuals, code reference, wiki signpost, `/api/*` json, txt/json twins,
+static assets — prefix-aware (`/docs` canonical on
+preview.casuconsulto.click, `/preview/docs` legacy on
+cloud.casuconsulto.click), root-relative links rewritten under the
+prefix, og:url canonical production, `x-robots-tag: noindex` on every
+response. the shim is preview-only scaffolding, never in the production
+deploy set. shape formalized in trackist `docs/preview-environment.md`.
 
 ## deploy
 
