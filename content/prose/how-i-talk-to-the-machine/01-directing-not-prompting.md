@@ -22,4 +22,10 @@ that paragraph took thirty seconds to write and it prevents about four separate 
 
 the vague instruction that produces confident garbage, followed by the beginner conclusion that the tool is useless or that they are bad at this. neither is true. the instruction had no grammar in it. grammar can be taught, which is the entire premise of this manual.
 
+## the shadow pattern
+
+every chapter in this manual has a shadow pattern, so learn the shape once: a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it. same motions, opposite effect. not just bad prompting — the seductive near-miss.
+
+directing's shadow is the prompt-template cargo cult: "act as a world-class email expert, think step by step, here is my inbox, do your best." it has the costume of direction — a role, a ritual phrase, a confident tone — and none of the grammar. no state, no constraints, no done, no proof. the magic words are doing the work your judgment was supposed to do, which means nobody is directing; the template is. the tell: you are copying phrasing you cannot explain, hoping the incantation is load-bearing. the exit is one line: delete the costume, state the situation, the constraints, and what done looks like, in your own boring words.
+
 next: [dictate, don't type](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md) — how the direction gets out of your head in the first place. the wiki-side version of the method lives in [methods](https://wiki.casuconsulto.click/methods/).

@@ -6,7 +6,7 @@ the short version: this is not a list of magic prompts. there are no magic promp
 
 ## how to read this
 
-read it in order once, then come back to single chapters when something goes sideways. each chapter is one pattern: what it is, why it works, phrasing you can copy, and the failure it prevents. the two worked examples near the end run the patterns through the inbox and the job hunt, in that order, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
+read it in order once, then come back to single chapters when something goes sideways. each chapter is one pattern: what it is, why it works, phrasing you can copy, the failure it prevents, and its shadow pattern. a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it — same motions, opposite effect. not just bad prompting; the seductive near-miss. learn to spot the shadows and you have learned most of the manual, because the shadows are where beginners actually live. the two worked examples near the end run the patterns through the inbox and the job hunt, in that order, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
 
 - [01 directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md)
 - [02 dictate, don't type](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md)
