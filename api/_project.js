@@ -25,6 +25,19 @@ const endpointsHtml = (p) => {
   return `<h2>endpoints &amp; surfaces</h2><ul>${items}</ul>`;
 };
 
+
+/**
+ * Render a manifest repo field with github links: every owner/repo
+ * reference (oz, Dec 11 2026: repo listings link to github, local paths
+ * are useless to a public reader) becomes an anchor; trailing notes in
+ * parentheses stay as text.
+ * @param {string} repo - manifest repo field, e.g. "ozmos343/taskitus (dashboard/)".
+ * @returns {string} html.
+ */
+const repoHtml = (repo) => esc(repo).replace(
+  /\b([a-z0-9-]+\/[a-z0-9._-]+)/gi,
+  '<a href="https://github.com/$1"><code>$1</code></a>');
+
 /**
  * Render the sibling-manuals nav for a prose directory (tcpbot's model
  * section: index + architecture + plugin development + …).
@@ -57,7 +70,7 @@ const projectPage = (slug, proseFile) => {
   const generated = store.generatedDocs(slug);
   const pending = p.status !== 'documented';
   const meta = [
-    p.repo ? `<li>repo: <code>${esc(p.repo)}</code></li>` : '',
+    p.repo ? `<li>repo: ${repoHtml(p.repo)}</li>` : '',
     p.live ? `<li>live: <a href="${esc(p.live)}">${esc(p.live)}</a></li>` : '',
     p.prose ? `<li>prose: <code>${esc(p.prose)}</code></li>` : '',
     p.generated ? `<li>generated docs: <code>${esc(p.generated)}</code> — <a href="/projects/${esc(slug)}/code/">browse</a> · <a href="/api/generated/${esc(slug)}.json">json</a></li>` : '',

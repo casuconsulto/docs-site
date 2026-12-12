@@ -305,6 +305,13 @@ because dumb clients are clients too.</p>""" % (
                      "wiki": {"branches": len(branches), "readableEntries": readable}}}
 
 
+
+def repo_html(repo):
+    """Mirror of api/_project repoHtml: owner/repo refs link to github."""
+    return re.sub(r"\b([a-z0-9-]+/[a-z0-9._-]+)",
+                  r'<a href="https://github.com/\1"><code>\1</code></a>',
+                  esc(repo), flags=re.I)
+
 def project_page(store, slug, prose_file=None):
     """Port of api/_project projectPage."""
     p = store.project(slug)
@@ -315,7 +322,7 @@ def project_page(store, slug, prose_file=None):
     pending = p["status"] != "documented"
     meta = []
     if p.get("repo"):
-        meta.append("<li>repo: <code>%s</code></li>" % esc(p["repo"]))
+        meta.append("<li>repo: %s</li>" % repo_html(p["repo"]))
     if p.get("live"):
         meta.append('<li>live: <a href="%s">%s</a></li>' % (esc(p["live"]), esc(p["live"])))
     if p.get("prose"):
