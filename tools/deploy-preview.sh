@@ -10,14 +10,14 @@ cd "$(dirname "$0")/.."
 SSH=(ssh -i /home/hatch/.ssh/id_ed25519 -o IdentitiesOnly=yes
      -o StrictHostKeyChecking=accept-new -o ProxyCommand=none -p 22
      tacitus@cloud.casuconsulto.click)
-RSYNC=(rsync -az --delete
+RSYNC=(rsync -az
        -e "ssh -i /home/hatch/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ProxyCommand=none -p 22")
 STAGE="$(mktemp -d)/dist"; mkdir -p "$STAGE"
 cp -r api assets content "$STAGE/"
 cp manifest.json site.json vercel.json "$STAGE/"
 "${SSH[@]}" 'mkdir -p /srv/preview/docs/dist'
-"${RSYNC[@]}" "$STAGE/" tacitus@cloud.casuconsulto.click:/srv/preview/docs/dist/
-"${RSYNC[@]//--delete/}" tools/preview-server.py \
+"${RSYNC[@]}" --delete "$STAGE/" tacitus@cloud.casuconsulto.click:/srv/preview/docs/dist/
+"${RSYNC[@]}" tools/preview-server.py \
   tacitus@cloud.casuconsulto.click:/srv/preview/docs/
 # unit carries both prefixes: canonical /docs on
 # preview.casuconsulto.click, legacy /preview/docs on cloud.
