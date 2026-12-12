@@ -2,9 +2,9 @@
 
 ## the pattern
 
-talk to it. out loud, at the speed thoughts actually arrive, including the parts that do not make sense yet. oz can type fast and still dictates most of what he sends tacitus, because typing is where thoughts get edited before they have finished being thoughts. dictation skips the editor and keeps the raw stream: the goal, the half-formed constraint, the thing you almost did not say because it sounded dumb. that thing is frequently the actual problem in a fake mustache.
+talk to it, out loud, at the speed thoughts arrive, including the parts that do not make sense yet. oz can type fast and still dictates most of what he sends tacitus: typing edits thoughts before they finish being thoughts. dictation skips the editor and keeps the raw stream — goal, half-formed constraint, the thing you almost did not say because it sounded dumb. that thing is frequently the actual problem in a fake mustache.
 
-typing is not banned — modality split, not absolutism. dictate the thinking; type precision work: exact names, numbers, code, final wording. character-perfect, fingers. *true*, voice.
+the thesis, in oz's words: dictation first, typing as a surgical tool. there are a lot of times he goes back after dictating and edits small things — a name the transcriber mangled, a number, the exact wording — so never get rid of typing entirely. dictate the thought, then type-edit the small things after. character-perfect, fingers. *true*, voice.
 
 ## why it works
 
@@ -18,7 +18,7 @@ comfort with incoherence is a trainable skill. ramble, contradict yourself mid-s
 - "scratch that last part, actually it's the opposite. keep the rest."
 - "here's the messy version. structure it, then argue with the structure before we build anything."
 
-exercise: dictate a two-minute ramble about the inbox, or the job hunt, or whatever is actually on your mind. ask for a restatement plus a plan, then correct the parse in one line. ramble, restate, repair — most of this manual in miniature.
+exercise: dictate a two-minute ramble about the inbox or the job hunt. ask for a restatement plus a plan, correct the parse in one line. ramble, restate, repair — most of this manual in miniature.
 
 ## the failure it prevents
 
