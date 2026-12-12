@@ -111,6 +111,14 @@ const get = (port, p) => new Promise((resolve, reject) => {
     assert(section.body.includes('https://wiki.casuconsulto.click/methods/'),
       'wiki cross-link href rendered');
     assert(section.body.includes('property="og:title"'), 'og tags present');
+    // repo listings link to github; no local paths in the manifest
+    // (oz, Dec 11 2026: only tacitus has access to the local repo).
+    const manifestRaw = fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8');
+    assert(!manifestRaw.includes('local:') && !manifestRaw.includes('~/workspace')
+      && !manifestRaw.includes('vercel-apps/'), 'no local paths in manifest');
+    assert(section.body.includes('href="https://github.com/ozmos343/docs-site"'),
+      'handbook repo links to github');
+    assert(!section.body.includes('~/workspace'), 'no local path rendered');
 
     const chapter = await get(port, `/projects/${SLUG}/prose/05-staged-autonomy.md`);
     assert.strictEqual(chapter.status, 200);

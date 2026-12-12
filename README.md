@@ -2,7 +2,9 @@
 
 an interactive hitchhiker's guide to oz's life and cognitive/operational
 ecosystem, a living documentation system, the living wiki all grown up.
-foundation built overnight Dec 11, 2026.
+foundation built overnight Dec 11, 2026. repo: https://github.com/ozmos343/docs-site
+(public; manifest repo fields link to github the same way — local paths
+are useless to a public reader, oz Dec 11 2026).
 
 **two faces (oz, Dec 11 2026):** docs.casuconsulto.click = technical /
 operational documentation (the operators manual). wiki.casuconsulto.click
@@ -49,7 +51,7 @@ generated reference; voice lives in intros, section prose, rationale.
   208 entries with full bodies. the explorer's static entry pages + plates
   did not migrate in this pass.
 
-## regenerate
+## regenerate (internal: runs against oz's local checkouts)
 
 ```bash
 python3 tools/extract_docs.py gigglebitch-core ~/workspace/gigglebitch-core/gigglebitch --ext py
@@ -108,8 +110,5 @@ call, not done tonight.
 
 ## waiting on oz
 
-- porkbun 2fa code to wire the `docs` and `wiki` dns records — og urls already point
-  at https://docs.casuconsulto.click/ as final.
-- github remote (gh unauthenticated on the vm; local repo only for now).
 - documentation pass for player/dashboard/music/rng/hub (manifest
   placeholders are in), and prose expansion for the seed sections.
