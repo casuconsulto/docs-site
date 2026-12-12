@@ -73,8 +73,10 @@ for i in 1 2 3 4 5; do
 done
 grep -q 'how i talk to the machine' /tmp/docs-preview-check.html
 grep -q 'https://wiki.casuconsulto.click/methods/' /tmp/docs-preview-check.html
-curl -sf "${URL}prose/04-staged-autonomy.md" -o /tmp/docs-preview-chapter.html
-grep -q 'autopsy, not a control' /tmp/docs-preview-chapter.html
+curl -sf "${URL}prose/02-dictate-dont-type.md" -o /tmp/docs-preview-chapter.html
+grep -q 'typing as a surgical tool' /tmp/docs-preview-chapter.html
+curl -sf "${URL}prose/05-staged-autonomy.md" -o /tmp/docs-preview-renumbered.html
+grep -q 'autopsy, not a control' /tmp/docs-preview-renumbered.html
 curl -sf "${URL}?format=txt" -o /tmp/docs-preview.txt
 grep -q 'field manual' /tmp/docs-preview.txt
 curl -sf https://cloud.casuconsulto.click/preview/docs/projects/how-i-talk-to-the-machine/ \
