@@ -39,7 +39,9 @@ def esc(value):
 
 
 def inline(text):
-    """Inline markdown on escaped text: code, links, bold, italic."""
+    """Inline markdown on escaped text: code, evidence footnotes
+    ([[01.2]](/path#anchor) -> superscript marker, mirroring api/_lib),
+    links, bold, italic."""
     stash = []
 
     def keep(m):
@@ -47,6 +49,8 @@ def inline(text):
         return "\x00%d\x00" % (len(stash) - 1)
 
     out = re.sub(r"`([^`]+)`", keep, text)
+    out = re.sub(r"\[\[([0-9]+\.[0-9]+)\]\]\((/[^)\s]*)\)",
+                 r'<sup class="fn"><a href="\2">[\1]</a></sup>', out)
     out = re.sub(r"\[([^\]]+)\]\((https?:[^)\s]+|/[^)\s]*|#[^)\s]*)\)",
                  r'<a href="\2">\1</a>', out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
@@ -114,7 +118,8 @@ def render_markdown(md):
 
 def markdown_to_text(md):
     """Port of api/_lib markdownToText for the txt twin."""
-    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", str(md or ""))
+    out = re.sub(r"\[\[([0-9]+\.[0-9]+)\]\]\(([^)]+)\)", r"[\1] (\2)", str(md or ""))
+    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"\1", out)
     return re.sub(r"`([^`]+)`", r"\1", out)
 

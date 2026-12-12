@@ -79,6 +79,11 @@ def main():
         slugs = [p["slug"] for p in json.loads(body)["projects"]]
         assert "how-i-talk-to-the-machine" in slugs
 
+
+        status, _, body = get(port, "/docs/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md")
+        assert status == 200 and '<sup class="fn">' in body and "[01.2]" in body, "evidence footnote renders"
+        assert "nov 15" not in body.lower(), "dated evidence lives in chapter 17, not prose"
+
         print("test_preview: ok (section, chapter, txt/json, prefixes, og, noindex, assets, manifest)")
     finally:
         proc.terminate()
