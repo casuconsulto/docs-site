@@ -10,7 +10,7 @@ the first version described a tidier oz than the record supports, so oz had it c
 
 ## how to read this
 
-read it in order once, then come back to single chapters when something goes sideways. each main chapter is one pattern: what actually happens, why it works and what it costs, the part you can steal, where oz breaks it, and its shadow pattern. a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it — same motions, opposite effect. not just bad prompting; the seductive near-miss. learn to spot the shadows and you have learned most of the manual, because the shadows are where beginners actually live — and where oz lives a fair amount of the time too. the two worked examples are constructions, first worked through for Thomas and labeled as such, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
+read it in order once, then come back to single chapters when something goes sideways. each main chapter is one pattern: what actually happens, why it works and what it costs, the part you can steal, where oz breaks it, and its shadow pattern. a shadow pattern looks like the pattern and feels like doing the work, but quietly inverts it — same motions, opposite effect. not just bad prompting; the seductive near-miss. learn to spot the shadows and you have learned most of the manual, because the shadows are where beginners actually live — and where oz lives a fair amount of the time too. the prose talks about specific instances in general terms and footnotes the actual evidence — dated instances, verbatim quotes, counts — into chapter 17, numbered by chapter, so a claim and its receipts are one tap apart without the receipts interrupting the reading. the two worked examples are constructions, first worked through for Thomas and labeled as such, because the inbox is where you learn the moves cheaply before the stakes involve an employer.
 
 - [01 riff, verdict, repair](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md)
 - [02 dictate first, typing as a surgical tool](/projects/how-i-talk-to-the-machine/prose/02-dictate-dont-type.md)
@@ -28,7 +28,7 @@ read it in order once, then come back to single chapters when something goes sid
 - [14 starter kit and cheat sheet](/projects/how-i-talk-to-the-machine/prose/14-starter-kit-and-cheat-sheet.md)
 - [15 patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md)
 - [16 appendix: aspirational, actionable, unproven](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md)
-- [17 provenance: where this manual came from, and how much of it is true](/projects/how-i-talk-to-the-machine/prose/17-provenance.md)
+- [17 provenance and evidence: where this manual came from, and how much of it is true](/projects/how-i-talk-to-the-machine/prose/17-provenance.md)
 
 ## where this goes next
 
