@@ -4,7 +4,7 @@
 
 this chapter is a construction, built for Thomas from real patterns, not a record of oz's own project. Thomas's goal, in his terms: sort an overflowing Gmail inbox into categories he can actually use — money, legal, jobs, and the rest. the constraint he learned the hard way, in his words: "it might be because i had it reading a lot of the email content instead of just subjects and senders." exactly right, and that diagnosis is his, not borrowed.
 
-an earlier version of this chapter claimed oz's own cleanup ran "exactly this way." the dec 11, 2026 audit checked that claim against the record and it does not hold. the numbers and staging below are lived. the clean method — one batch metadata pull, a local processing script, quota math — is a suggestion, labeled as one, with the details in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md). this chapter keeps the two piles separate, because mixing them is how a manual starts lying.
+an earlier version of this chapter claimed oz's own cleanup ran "exactly this way." checked against the record, that claim does not hold. the numbers and staging below are lived. the clean method — one batch metadata pull, a local processing script, quota math — is a suggestion, labeled as one, with the details in the [aspirational appendix](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md). this chapter keeps the two piles separate, because mixing them is how a manual starts lying.
 
 ## what oz actually did
 

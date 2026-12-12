@@ -2,7 +2,7 @@
 
 ## what actually happens
 
-audit score, from the dec 11, 2026 survey of nov 5 – dec 11: fit 7/10, provenance mixed — oz's systems instinct about 60%, tacitus executing the aggregates and inventing the copyable phrasing about 40%. nobody has evidence oz ever said "aggregate first, samples second, rules third." that sentence is a compression of what he does, not a quote.
+the systems instinct is oz's; tacitus executes the aggregates and invents the copyable phrasing. there is no record of oz ever saying "aggregate first, samples second, rules third." that sentence is a compression of what he does, not a quote.
 
 what he does, dated. dec 1, 2026, cleaning up two Gmail accounts: survey counts first (one account 64,422 messages, promotions 24,300, social 13,381, updates 25,294; the other 78,533), samples to confirm promotions and social were pure bulk, updates flagged as mixed and held back for sender-level sorting instead of being swept along. then a test-first batch of 5 messages, verified, before the bulk run trashed 75,903. part 2 was a read-only sender survey — trash 27,599, keep 6,405, ambiguous 99 — left awaiting his approval rather than executed. counts, samples, pilot, rule, approval gate. that run is this chapter, almost line for line, and it is the strongest evidence in it.
 
