@@ -38,6 +38,10 @@ generated reference; voice lives in intros, section prose, rationale.
   project) and this site's own code (born documented, 46/46).
 - **prose.** `content/prose/` — tcpbot's reference manuals are the model
   section (copied, originals untouched); seed prose for the rest.
+  `content/prose/deployment-budget.md` is the mechanism chapter for the
+  deployment budget + ingest systems (three channels, allotments and
+  borrowing, the driver, shadow mode, bundles, runbook), linking the
+  specs in ozmos343/deploy-budget rather than forking them.
   `content/prose/how-i-talk-to-the-machine/` is the handbook chapter set
   (index + 15 interlinked chapters: directing not prompting, dictation, alignment,
   staged autonomy, facts vs voice, worked examples, cheat sheet, and

@@ -63,6 +63,40 @@
    "docs_slug": "bidipoqo"
   },
   {
+   "description": "how shipping works without eating vercel's 100-per-rolling-24h quota: three channels (vercel budgeted, ingest unbudgeted, preview on the cloudzy box), per-project allotments with borrowing argued out loud, one driver as the only sanctioned deploy path, shadow mode before the gate, and content/data/templates publishing as provenance-carrying bundles to our own infrastructure instead of whole-site uploads.",
+   "endpoints": [
+    {
+     "label": "budget api",
+     "url": "https://api.casuconsulto.click/budget"
+    },
+    {
+     "label": "ingest api",
+     "url": "https://api.casuconsulto.click/ingest"
+    },
+    {
+     "label": "budget spec",
+     "url": "https://github.com/ozmos343/deploy-budget/blob/main/SPEC.md"
+    },
+    {
+     "label": "ingest spec",
+     "url": "https://github.com/ozmos343/deploy-budget/blob/main/INGEST-SPEC.md"
+    },
+    {
+     "label": "specs archive",
+     "url": "https://github.com/ozmos343/specs"
+    }
+   ],
+   "generated": null,
+   "live": null,
+   "name": "deployment budget + ingest",
+   "prose": "content/prose/deployment-budget.md",
+   "repo": "ozmos343/deploy-budget",
+   "slug": "deployment-budget",
+   "status": "documented",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "deployment-budget"
+  },
+  {
    "description": "upload a track, get a kinetic-typography lyric video back. upload prepares the job (transcribe -> align -> stage); nothing renders until the playground's render button is hit.",
    "endpoints": [
     {
