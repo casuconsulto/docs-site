@@ -29,7 +29,7 @@ the suggestion: open every substantial task with state, constraints, edge cases,
 
 ## 2. per-task alignment restatement
 
-the suggestion: before work that matters, the agent restates the task and waits for a yes. oz imposed this rule verbatim and then essentially never asked for a restatement again, auditing by exception instead [[16.1]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-1). see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
+the suggestion: before work that matters, the agent restates the task and waits for a yes. oz imposed this rule verbatim and then essentially never asked for a restatement again — restatements still happen, but tacitus initiates them under the discussion-first rule and oz verdicts them, auditing by exception rather than requesting the ritual per task [[16.1]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-1). see [03 confirm alignment first, imposed once and re-demanded](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
 
 - who: a new reader first, oz second. a beginner cannot yet tell a wrong restatement from a right one, which is the argument for practicing on cheap tasks.
 - trial: ten tasks. ask for the restatement, correct it if needed, then release the work. log how many restatements were wrong in a way that would have wasted real effort.
@@ -38,7 +38,7 @@ the suggestion: before work that matters, the agent restates the task and waits 
 
 ## 3. four things up front, every task
 
-the suggestion: outcome, constraints, what must not change, and what counts as proof, stated before the run. oz's lived version is a spec drafted by the agent from his riff and iterated by verdict, with proof demanded at the end; oz specifying it all himself up front is the rare half. see [04 proof at the end, spec discovered by building](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
+the suggestion: outcome, constraints, what must not change, and what counts as proof, stated before the run. oz's lived version is a spec drafted by the agent from his riff and iterated by verdict, with proof demanded at the end; oz specifying it all himself up front is the rare half. see [04 proof at the end, spec drafted from the riff](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
 
 - who: both, with different failure modes. a new reader underspecifies because they do not know what can go wrong. oz underspecifies on purpose — "just make a builder thing for it" — because specifying feels slower than repairing, and sometimes it is.
 - trial: pick the next three tasks where a wrong result would be expensive to unbuild. write the four things. leave cheap tasks alone.
@@ -47,7 +47,7 @@ the suggestion: outcome, constraints, what must not change, and what counts as p
 
 ## 4. the staged-autonomy ladder
 
-the suggestion: read-only, then draft-only, then approve-and-send, then limited auto-send with an auditable log, promoting a category only on evidence. oz's lived dial is stakes times reversibility: sends and spending gated hard, sole-user reversible work at full send immediately [[16.2]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-2). see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
+the suggestion: read-only, then draft-only, then approve-and-send, then limited auto-send with an auditable log, promoting a category only on evidence. oz stages gates constantly — read-only before write access, draft-and-approve before sends, preview before production — but by stakes times reversibility, category by category, not by promoting anything up a formal ladder: sends and spending gated hard, sole-user reversible work at full send immediately. the ladder as a system, with promotion on evidence, is the unproven part [[16.2]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-2). see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
 
 - who: a new reader, mainly. the ladder is training wheels for judgment about stakes, and training wheels are for people who have not crashed yet. oz's version works because he has crashed in most of the relevant directions.
 - trial: run the inbox sort and the job watcher on the ladder exactly as written in the worked examples — [the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md) and [job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md) — and do not skip a rung because a demo went well.
@@ -56,7 +56,7 @@ the suggestion: read-only, then draft-only, then approve-and-send, then limited 
 
 ## 5. the clean two-pile context split
 
-the suggestion: a facts bank (verified claims only) and voice examples (style only), kept separate, with the agent drawing claims from the first pile and cadence from the second, flagging missing facts instead of inventing them. oz already has exactly these piles, pointed at himself: Markus, his self-dossier — a record of claims about him, the evidence for each, and verdicts on which hold up — plus a voice fingerprint, a profile of how he writes built from his own messages. what does not exist is the job-specific version of the bank, or a clean quarantine between the piles when drafting for an employer; and his memory files, the notes and standing rules tacitus re-reads every session, are never pruned. see [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).
+the suggestion: a facts bank (verified claims only) and voice examples (style only), kept separate, with the agent drawing claims from the first pile and cadence from the second, flagging missing facts instead of inventing them. oz already has exactly these piles, pointed at himself: Markus, his self-dossier — a record of claims about him, the evidence for each, and verdicts on which hold up — plus a voice fingerprint, a profile of how he writes built from his own messages. what does not exist is the job-specific version of the bank, or a clean quarantine between the piles when drafting for an employer; and his rule and memory files, the notes and standing rules tacitus re-reads every session, are rarely pruned — consolidations happen elsewhere in his setup, but those files mostly only grow. see [06 context he commissions, tacitus maintains, unpruned where it counts](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).
 
 - who: anyone running the job-applications project, where an invented fact is a lie told to an employer. oz, for the pruning half: a context store that only grows eventually argues with itself.
 - trial: new reader: build the job version of the facts bank before the first application draft, and reject any draft containing a claim not in it — claims from the facts pile, cadence from the voice pile, nothing leaking across. oz: one pruning pass a month, deleting or demoting stale rules, with the deletions logged.
@@ -65,7 +65,7 @@ the suggestion: a facts bank (verified claims only) and voice examples (style on
 
 ## 6. say "keep the rest" out loud
 
-the suggestion: every correction names what drifted, what it should be, and explicitly what to keep. the record has zero instances of oz saying the keep clause; his keep is implicit, and tacitus usually infers it correctly. usually. see [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md).
+the suggestion: every correction names what drifted, what it should be, and explicitly what to keep. the record has zero instances of oz saying the keep clause; his keep is implicit, and tacitus infers it — how often correctly is uncounted. usually, presumably. see [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md).
 
 - who: both, cheaply. this is the smallest trial in the appendix.
 - trial: one week of corrections with the keep clause spoken. count how many times the agent changes something outside the named drift anyway.
@@ -92,7 +92,7 @@ the suggestion: say which decisions are yours and which are "or whatever" slots,
 
 ## 9. pilots before rollouts, even for design
 
-the suggestion: small real run, evidence, then rollout — for everything, not just data you distrust. oz pilots data work beautifully and rolls design decisions out site-wide on fiat, which is how one day produced over a hundred production deploys — publishing website updates to the live sites — and forced a deployment budget, a rationing system for how often sites may be republished, into existence that evening [[16.3]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-3). see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
+the suggestion: small real run, evidence, then rollout — for everything, not just data you distrust. oz pilots data work beautifully, and previews and pilots exist elsewhere in his practice too — but the documented counterexamples are design decisions rolled out site-wide on fiat, which is how one day produced over a hundred production deploys — publishing website updates to the live sites — and forced a deployment budget, a rationing system for how often sites may be republished, into existence that evening [[16.3]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-3). see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
 
 - who: oz, and anyone whose changes reach more than one place. you do not need websites for this: a new template, prompt, or workflow rolled out to every project you have is the same shape.
 - trial: oz's version: the next site-wide change ships to one property — one of his websites — first, sits for a day, then spreads. your version: the next change you would apply everywhere — a template, a standing instruction, a new tool setting — goes to one project or one document first, sits for a day of real use, then spreads. log anything the pilot catches.
@@ -101,7 +101,7 @@ the suggestion: small real run, evidence, then rollout — for everything, not j
 
 ## 10. preview before production, always
 
-the suggestion: nothing reaches the real surface without a preview deployment — publishing to a test copy of the site first — and a check there, before production, the live site readers actually see. as a habit this is younger than this manual: oz questioned a preview deployment, then made preview-first a rule the day the manual was written [[16.4]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-4). see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
+the suggestion: nothing reaches the real surface without a preview deployment — publishing to a test copy of the site first — and a check there, before production, the live site readers actually see. as a habit this is younger than the practice around it: oz questioned a preview deployment, then made preview-first a rule the same day the manual was written [[16.4]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-4). see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
 
 - who: oz, as a rule still being installed; you, as a habit to start before there is a production anything to break.
 - trial: thirty days with no exceptions that are not named as exceptions in the report. defect fixes to shipped work may go immediately, labeled as such. no websites? the same rule in miniature: nothing goes to a real recipient, a shared folder, or a live account without a draft copy you have looked at first — a preview is just a rehearsal surface, whatever yours is.
@@ -110,7 +110,7 @@ the suggestion: nothing reaches the real surface without a preview deployment �
 
 ## 11. the metadata-dump inbox method
 
-the suggestion: pull the metadata — sender, subject, date, and labels, the envelope information rather than the message body — for everything in bulk, process it locally with a script, and read bodies only for the ambiguous remainder, with quota math (the arithmetic of the mail service's access limits) showing why body-by-body reading burns budget roughly three times faster. oz's actual cleanup hit the same numbers and staging without this exact method in the record. see [the inbox worked example](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md).
+the suggestion: pull the metadata — sender, subject, date, and labels, the envelope information rather than the message body — for everything in bulk, process it locally with a script, and read bodies only for the ambiguous remainder, with quota math (the arithmetic of the mail service's access limits) estimating why body-by-body reading burns budget roughly three times faster — estimated, not measured. oz's actual cleanup ran the same staging without this exact method in the record, and hit no access limit doing it. see [the inbox worked example](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md).
 
 - who: anyone sorting a big inbox — Thomas, the first reader, hit a Gmail access limit reading content on his first attempt, and this is the fix aimed at that exact failure.
 - trial: metadata first, counts by sender and domain, samples from the big piles, rules for whole piles, bodies last. report the counts before anything moves.
@@ -119,7 +119,7 @@ the suggestion: pull the metadata — sender, subject, date, and labels, the env
 
 ## 12. connect one account at a time
 
-the suggestion: connect the one account the current project needs — a connector is an account, like Gmail or a calendar, that you have authorized the agent to act through — direct one real task across it, add the next when a project asks. oz connected several services in one evening and dropped at least one within the week for non-use [[16.5]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-5). see [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
+the suggestion: connect the one account the current project needs — a connector is an account, like Gmail or a calendar, that you have authorized the agent to act through — direct one real task across it, add the next when a project asks. oz connected several services in one evening and dropped at least one eight days later for non-use [[16.5]](/projects/how-i-talk-to-the-machine/prose/17-provenance.md#evidence-16-5). see [patterns i actually run](/projects/how-i-talk-to-the-machine/prose/15-patterns-i-actually-run.md).
 
 - who: a new reader. oz's connect-everything approach cost him little because he directs work across all of it daily; a beginner connecting everything directs none of it.
 - trial: Gmail first, because the inbox is the project. calendar and the rest wait until a named task needs them.

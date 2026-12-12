@@ -196,5 +196,28 @@ const get = (port, p) => new Promise((resolve, reject) => {
   } finally {
     server.close();
   }
-  console.log(`test-handbook: ok (${files.length} files, ${linkCount} links, router smoke green)`);
+  
+// history test (oz, dec 12 2026): framings the record punctured must not
+// return. each was caught by oz or the phrasing audit against the record;
+// a hit means the tidy version ate the true one again.
+const BANNED_FRAMINGS = [
+  'instead of by specification',
+  'no facts bank',
+  'no voice-sample pile',
+  'gate never relaxed',
+  'nobody prunes',
+  'oz never says what to keep',
+  'spec discovered by building',
+  'imposed once]',
+  'chapters 01 to 15 are the realistic method',
+  'two-word verdict',
+];
+for (const f of ['README.md', ...chapters]) {
+  const md = fs.readFileSync(path.join(dir, f), 'utf8');
+  for (const banned of BANNED_FRAMINGS) {
+    assert(!md.includes(banned), `${f} revives banned framing: ${banned}`);
+  }
+}
+
+console.log(`test-handbook: ok (${files.length} files, ${linkCount} links, router smoke green)`);
 })().catch((err) => { console.error(err); process.exit(1); });
