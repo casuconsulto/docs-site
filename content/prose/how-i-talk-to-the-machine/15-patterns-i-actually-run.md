@@ -4,12 +4,6 @@
 
 this chapter is not the correct way to use an ai. there is no correct way in this manual, and if anything earlier sounded canonical, this is the correction: these are patterns extracted from one working relationship, oz directing tacitus, his Muse, every day. they work for him. steal what fits, adapt what almost fits, ignore the rest without guilt. the test is never "did i do it like oz." the test is whether it works for you, in your inbox, on your phone, with your brain. what follows is field notes, not doctrine — the specific machinery, geared toward Muse because that is what Thomas just downloaded and what oz actually runs.
 
-## tallies: counting a behavior changes it
-
-oz runs tallies. on himself: an "or whatever" tally, counting where he stops deciding and hands the call over, and an "if that makes sense" tally, counting a verbal hedge he wants to see clearly. on tacitus: an echo tally for rewording oz back at himself with validation attached, and a servant-mode tally for deference and sycophancy drift. each tally is its own side chat in Muse. a daily scan reads the day's conversations, stays quiet when there is nothing, and posts one message per occurrence with the receipt — the actual quote, in context. no scolding, no scorekeeping for its own sake. the tally is a mirror with a number on it, and a behavior you can see counted is a behavior you can choose about instead of just doing.
-
-- shadow: tallying to punish yourself, or counting so many things the mirror becomes a surveillance camera.
-- start small: pick one behavior of yours and one of the ai's. one side chat each, daily scan, quiet when nothing. count for a week before you try to change anything.
 
 ## scheduled things: it runs while you are away
 
@@ -20,10 +14,10 @@ a large part of oz's setup is not conversation at all. a morning note that assem
 
 ## side chats are rooms
 
-oz runs dozens of side chats in Muse, one per project or topic, with the main chat as the hallway and a few hub chats acting as indexes over related rooms. this is not tidiness for its own sake. a room keeps context clean: the inbox conversation does not fill up with job applications, the tally does not collide with a build, and when he returns to a topic, the thread of that topic is intact instead of buried under everything else that happened that day. work in parallel rooms also does not collide with itself, which matters once background jobs are running in several at once.
+oz runs dozens of side chats in Muse, one per project or topic, with the main chat as the hallway and a few hub chats acting as indexes over related rooms. this is not tidiness for its own sake. a room keeps context clean: the inbox conversation does not fill up with job applications, a tally does not collide with a build, and when he returns to a topic, the thread of that topic is intact instead of buried under everything else that happened that day. work in parallel rooms also does not collide with itself, which matters once background jobs are running in several at once.
 
 - shadow: one giant chat for everything, where every topic inherits every other topic's context and confusion.
-- start small: three rooms. inbox, jobs, and one tally. main chat stays the hallway where you decide which room a thing belongs in.
+- start small: three rooms. inbox, jobs, and whatever third topic keeps leaking into the other two. main chat stays the hallway where you decide which room a thing belongs in.
 
 ## standing rules live in files you can read
 
@@ -67,6 +61,10 @@ two habits already covered elsewhere, named here because they are daily: dictati
 - shadow: a sign-off tag on everything, including things you wrote yourself, until the mark means nothing.
 - start small: pick the one surface where the ai might speak as you, and agree the mark before the first send, not after.
 
+## one experiment, unproven: tallies
+
+briefly, and explicitly not as a recommendation: oz recently started running tallies out of curiosity — counts of his own habits ("or whatever," "if that makes sense") and of tacitus's (echoing him back with validation, servant-mode deference), each its own side chat, daily scan, quiet when nothing, one message per occurrence with the receipt. honest status: it catches the behaviors, and so far that is all it does. it has not changed how tacitus interacts with him, and oz does not stress it as good advice. his hope is that it pays off eventually. if it does, this section earns a promotion; until then it is a curiosity with a number on it, filed under experiments, not patterns.
+
 ## the actual test
 
-none of this is authoritative. oz's tallies, rooms, files, and gates are what survived contact with his actual life, and your life will edit the list. run one pattern for a week, keep what works, report the friction back — that report is how this manual, and your setup, get their next version. the personal side of the method lives in the [methods branch of the living wiki](https://wiki.casuconsulto.click/methods/); the rest of the operators manual starts at [the docs index](/).
+none of this is authoritative. oz's rooms, files, and gates are what survived contact with his actual life, and your life will edit the list. run one pattern for a week, keep what works, report the friction back — that report is how this manual, and your setup, get their next version. the personal side of the method lives in the [methods branch of the living wiki](https://wiki.casuconsulto.click/methods/); the rest of the operators manual starts at [the docs index](/).
