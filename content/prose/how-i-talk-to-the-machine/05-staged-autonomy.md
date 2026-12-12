@@ -1,4 +1,4 @@
-# 04 staged autonomy
+# 05 staged autonomy
 
 ## the pattern
 
@@ -22,6 +22,6 @@ and the hard rule under all of it: stop means stop. when you say stop, the work 
 
 ## the failure it prevents
 
-the irreversible action taken at demo-level trust: applications sent in a voice that is almost yours claiming experience that is almost true, to employers who do not offer undo. see the full staging in [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/12-worked-example-job-applications.md). the wake-up machinery that lets an agent act on a schedule at all is documented in [bidipoqo](/projects/bidipoqo/), and it is powerful precisely because stages like these fence it.
+the irreversible action taken at demo-level trust: applications sent in a voice that is almost yours claiming experience that is almost true, to employers who do not offer undo. see the full staging in [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md). the wake-up machinery that lets an agent act on a schedule at all is documented in [bidipoqo](/projects/bidipoqo/), and it is powerful precisely because stages like these fence it.
 
-next: [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/05-context-as-infrastructure.md).
+next: [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).

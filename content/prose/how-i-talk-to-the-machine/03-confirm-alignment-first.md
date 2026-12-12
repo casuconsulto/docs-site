@@ -1,4 +1,4 @@
-# 02 confirm alignment first
+# 03 confirm alignment first
 
 ## the pattern
 
@@ -22,6 +22,6 @@ that last one matters more than it looks. "does this make sense" is a request fo
 
 ## the failure it prevents
 
-the long, competent, well-executed run in the wrong direction. also its cousin: you thinking out loud, the machine building the thought, and you now owning a project you never actually chose. alignment first keeps authorship where it belongs, which connects to [delegated discretion](/projects/how-i-talk-to-the-machine/prose/08-delegated-discretion.md): knowing which decisions are yours starts with noticing when a decision is happening.
+the long, competent, well-executed run in the wrong direction. also its cousin: you thinking out loud, the machine building the thought, and you now owning a project you never actually chose. alignment first keeps authorship where it belongs, which connects to [delegated discretion](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md): knowing which decisions are yours starts with noticing when a decision is happening.
 
-next: [specify done and proof](/projects/how-i-talk-to-the-machine/prose/03-specify-done-and-proof.md).
+next: [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).

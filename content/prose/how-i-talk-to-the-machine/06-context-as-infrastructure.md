@@ -1,4 +1,4 @@
-# 05 context as infrastructure
+# 06 context as infrastructure
 
 ## the pattern
 
@@ -20,6 +20,6 @@ provenance is the other half: mine versus its, kept explicit. which words are yo
 
 ## the failure it prevents
 
-starting from zero every session, re-teaching the same lessons, and the slow invention of a fictional you. it also prevents the opposite rot: context so stale the agent confidently acts on last year's facts. infrastructure needs maintenance, which is [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/06-correction-as-one-line-repair.md) applied to the files themselves. the manual you are reading is the same idea at site scale; see [docs-site](/projects/docs-site/) for how it is put together, and the [methods branch](https://wiki.casuconsulto.click/methods/) for the personal side.
+starting from zero every session, re-teaching the same lessons, and the slow invention of a fictional you. it also prevents the opposite rot: context so stale the agent confidently acts on last year's facts. infrastructure needs maintenance, which is [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md) applied to the files themselves. the manual you are reading is the same idea at site scale; see [docs-site](/projects/docs-site/) for how it is put together, and the [methods branch](https://wiki.casuconsulto.click/methods/) for the personal side.
 
-next: [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/06-correction-as-one-line-repair.md).
+next: [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md).

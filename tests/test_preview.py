@@ -52,10 +52,10 @@ def main():
         assert headers.get("X-Robots-Tag") == "noindex, nofollow"
         assert 'property="og:url" content="https://docs.casuconsulto.click/projects/how-i-talk-to-the-machine/"' in body, "og canonical production"
         assert 'href="https://wiki.casuconsulto.click/methods/"' in body, "wiki cross-link"
-        assert 'href="/docs/projects/how-i-talk-to-the-machine/prose/04-staged-autonomy.md"' in body, "chapter links prefix-rewritten"
+        assert 'href="/docs/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md"' in body, "chapter links prefix-rewritten"
         assert 'href="/projects/' not in body, "no root-relative links escape the prefix"
 
-        status, _, body = get(port, "/docs/projects/how-i-talk-to-the-machine/prose/12-worked-example-job-applications.md")
+        status, _, body = get(port, "/docs/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md")
         assert status == 200 and "never invent experience" in body
 
         status, headers, body = get(port, "/docs/projects/how-i-talk-to-the-machine/?format=txt")

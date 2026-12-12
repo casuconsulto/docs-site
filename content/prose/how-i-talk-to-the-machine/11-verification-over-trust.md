@@ -1,10 +1,10 @@
-# 10 verification over trust
+# 11 verification over trust
 
 ## the pattern
 
 trust the agent the way you trust a talented coworker with a known blind spot: warmly, and with checks. re-pull the live source before believing a status report. look at the actual surface where the result will live. label what is unverified and what check is still owed, out loud, in the report itself. a result that names its own unverified parts is worth more than a result that claims completeness, because the first one is telling you where the floor is thin.
 
-this is the reporting side of [specify done and proof](/projects/how-i-talk-to-the-machine/prose/03-specify-done-and-proof.md). you defined proof before the run; here you refuse to accept less than it after the run, especially when the summary sounds great.
+this is the reporting side of [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md). you defined proof before the run; here you refuse to accept less than it after the run, especially when the summary sounds great.
 
 ## why it works
 
@@ -22,4 +22,4 @@ the habit to build is small: before you act on a report, ask "how do you know th
 
 acting on a confident report about a world that has moved, or never existed. in the job hunt it prevents applying twice to the same posting, or believing an application sent when it died in a portal. in the inbox it prevents deleting the pile that contained the one legal message that mattered. the stakes differ; the check is the same.
 
-next: [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/11-worked-example-the-inbox.md). the machinery that runs scheduled checks like these is [bidipoqo](/projects/bidipoqo/).
+next: [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md). the machinery that runs scheduled checks like these is [bidipoqo](/projects/bidipoqo/).

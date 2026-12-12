@@ -1,4 +1,4 @@
-# 03 specify done and proof
+# 04 specify done and proof
 
 ## the pattern
 
@@ -20,6 +20,6 @@ naming what must not change is the quiet half of the skill. agents optimize for 
 
 ## the failure it prevents
 
-the plausible fake: output that has the shape of success and none of the substance, accepted because nobody defined success before the run. it also prevents the slow drift where each step is locally fine and the whole is quietly wrong. this chapter pairs with [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md), which is the same discipline pointed at the agent's reports instead of your instructions.
+the plausible fake: output that has the shape of success and none of the substance, accepted because nobody defined success before the run. it also prevents the slow drift where each step is locally fine and the whole is quietly wrong. this chapter pairs with [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md), which is the same discipline pointed at the agent's reports instead of your instructions.
 
-next: [staged autonomy](/projects/how-i-talk-to-the-machine/prose/04-staged-autonomy.md).
+next: [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).

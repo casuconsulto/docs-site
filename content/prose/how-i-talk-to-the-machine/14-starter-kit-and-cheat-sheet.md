@@ -1,23 +1,23 @@
-# 13 starter kit and cheat sheet
+# 14 starter kit and cheat sheet
 
 ## copy-paste phrasings, one per move
 
 - directing: "here is the state, the goal, the constraints, and what done looks like. work inside that frame." see [directing, not prompting](/projects/how-i-talk-to-the-machine/prose/01-directing-not-prompting.md).
-- alignment: "restate what i am asking before you start. discussion first, no implementation until we agree." see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/02-confirm-alignment-first.md).
-- done and proof: "label the proof: claimed, checked, or checked on the actual surface. name what is still unverified." see [specify done and proof](/projects/how-i-talk-to-the-machine/prose/03-specify-done-and-proof.md).
-- autonomy: "read-only until i promote you. drafts wait for my approval. stop means stop." see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/04-staged-autonomy.md).
-- context: "claims only from my facts bank, style only from my voice samples. flag missing facts, never invent them." see [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/05-context-as-infrastructure.md).
-- repair: "that part drifted, fix only that, keep the rest. and make it a standing rule." see [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/06-correction-as-one-line-repair.md).
-- pushback: "steelman it, then attack the weak spots. agreement is earned." see [pushback by default](/projects/how-i-talk-to-the-machine/prose/07-pushback-by-default.md).
-- discretion: "small stuff is yours, tell me what you decided. sending, deleting, spending, and speaking in my name are mine." see [delegated discretion](/projects/how-i-talk-to-the-machine/prose/08-delegated-discretion.md).
-- batching: "aggregate first, samples second, rules third. do not process thousands of things one at a time." see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/09-batching-and-systems-thinking.md).
-- verification: "show me the evidence and re-pull the live source before i act on that status." see [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md).
+- alignment: "restate what i am asking before you start. discussion first, no implementation until we agree." see [confirm alignment first](/projects/how-i-talk-to-the-machine/prose/03-confirm-alignment-first.md).
+- done and proof: "label the proof: claimed, checked, or checked on the actual surface. name what is still unverified." see [specify done and proof](/projects/how-i-talk-to-the-machine/prose/04-specify-done-and-proof.md).
+- autonomy: "read-only until i promote you. drafts wait for my approval. stop means stop." see [staged autonomy](/projects/how-i-talk-to-the-machine/prose/05-staged-autonomy.md).
+- context: "claims only from my facts bank, style only from my voice samples. flag missing facts, never invent them." see [context as infrastructure](/projects/how-i-talk-to-the-machine/prose/06-context-as-infrastructure.md).
+- repair: "that part drifted, fix only that, keep the rest. and make it a standing rule." see [correction as one-line repair](/projects/how-i-talk-to-the-machine/prose/07-correction-as-one-line-repair.md).
+- pushback: "steelman it, then attack the weak spots. agreement is earned." see [pushback by default](/projects/how-i-talk-to-the-machine/prose/08-pushback-by-default.md).
+- discretion: "small stuff is yours, tell me what you decided. sending, deleting, spending, and speaking in my name are mine." see [delegated discretion](/projects/how-i-talk-to-the-machine/prose/09-delegated-discretion.md).
+- batching: "aggregate first, samples second, rules third. do not process thousands of things one at a time." see [batching and systems thinking](/projects/how-i-talk-to-the-machine/prose/10-batching-and-systems-thinking.md).
+- verification: "show me the evidence and re-pull the live source before i act on that status." see [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
 
 ## first-week exercises
 
 day one: pick one real mess, small enough to finish. write the instruction three ways: vague, precise, and precise with constraints and a definition of done. notice which one you would trust.
 
-day two: run the inbox aggregate from [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/11-worked-example-the-inbox.md). counts and samples only. approve nothing yet.
+day two: run the inbox aggregate from [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md). counts and samples only. approve nothing yet.
 
 day three: build the facts bank. one page, only true things, dates and evidence where you have them. this is the highest-leverage hour in the whole manual.
 
@@ -25,7 +25,7 @@ day four: collect voice samples and have it draft one short answer from facts pl
 
 day five: set the standing instructions: pushback on, alignment first, approval gates, stop means stop. confirm where they are recorded and that they persist.
 
-the weekend: one read-only watcher, job postings or anything else, reporting a shortlist with reasons. grade its judgment. that grade decides what stage comes next, per [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/12-worked-example-job-applications.md).
+the weekend: one read-only watcher, job postings or anything else, reporting a shortlist with reasons. grade its judgment. that grade decides what stage comes next, per [worked example: job applications](/projects/how-i-talk-to-the-machine/prose/13-worked-example-job-applications.md).
 
 ## the one-page checklist
 

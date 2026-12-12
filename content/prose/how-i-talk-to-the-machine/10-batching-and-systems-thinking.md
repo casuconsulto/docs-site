@@ -1,4 +1,4 @@
-# 09 batching and systems thinking
+# 10 batching and systems thinking
 
 ## the pattern
 
@@ -20,6 +20,6 @@ systems thinking is mostly this: find the level where one decision covers a thou
 
 ## the failure it prevents
 
-quota death, attention death, and the rollout of an untested rule across your whole inbox or job hunt at machine speed. machinery amplifies whatever it touches, including mistakes, which is why [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md) comes next and why the inbox example in [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/11-worked-example-the-inbox.md) is staged the way it is.
+quota death, attention death, and the rollout of an untested rule across your whole inbox or job hunt at machine speed. machinery amplifies whatever it touches, including mistakes, which is why [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md) comes next and why the inbox example in [worked example: the inbox](/projects/how-i-talk-to-the-machine/prose/12-worked-example-the-inbox.md) is staged the way it is.
 
-next: [verification over trust](/projects/how-i-talk-to-the-machine/prose/10-verification-over-trust.md).
+next: [verification over trust](/projects/how-i-talk-to-the-machine/prose/11-verification-over-trust.md).
