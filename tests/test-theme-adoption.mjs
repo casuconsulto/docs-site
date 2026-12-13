@@ -149,5 +149,8 @@ check('site.css consumes theme vars incl derived',
 check('build script present', fs.existsSync(path.join(ROOT, 'tools/build-themes.py')));
 check('helper vendored with provenance',
   read('assets/theme-selector.js').includes('vendored copy for docs-site'));
+check('cancel reverts and closes panel',
+  read('assets/theme-selector.js')
+    .includes('opts.onCancel = closePanel'));
 console.log(total - failures + '/' + total + ' passed');
 process.exit(failures ? 1 : 0);
