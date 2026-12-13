@@ -24,9 +24,15 @@ def free_port():
     return port
 
 
-def get(port, path):
-    with urllib.request.urlopen("http://127.0.0.1:%d%s" % (port, path), timeout=5) as r:
-        return r.status, r.headers, r.read().decode("utf-8", "replace")
+def get(port, path, host=None):
+    req = urllib.request.Request("http://127.0.0.1:%d%s" % (port, path))
+    if host:
+        req.add_header("Host", host)
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, r.headers, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read().decode("utf-8", "replace")
 
 
 def main():
@@ -34,7 +40,8 @@ def main():
     proc = subprocess.Popen(
         [sys.executable, os.path.join(ROOT, "tools", "preview-server.py"),
          "--root", ROOT, "--port", str(port),
-         "--prefix", "/docs", "--prefix", "/preview/docs"],
+         "--prefix", "/docs", "--prefix", "/preview/docs",
+         "--host-prefix", "docs.preview.casuconsulto.click="],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         for _ in range(50):
@@ -87,7 +94,26 @@ def main():
         assert "01-directing-not-prompting</a>" not in body, "nav label is not the filename slug"
 
 
-        print("test_preview: ok (section, chapter, txt/json, prefixes, og, noindex, assets, manifest)")
+        # preview vhost is root-shaped: docs.preview.../ serves the
+        # manual at / with root-relative links, while the /docs
+        # prefix (ssr preview_origin) keeps working on the same host
+        status, _, body = get(port, "/", host="docs.preview.casuconsulto.click")
+        assert status == 200 and "the operators manual" in body, "preview host root"
+        assert 'href="/projects/' in body, "root host links root-relative"
+        assert 'href="/docs/projects/' not in body, "no /docs prefix on root host"
+        status, _, body = get(port, "/projects/how-i-talk-to-the-machine/",
+                              host="docs.preview.casuconsulto.click")
+        assert status == 200 and "how i talk to the machine" in body, "root host chapter"
+        status, _, body = get(port, "/docs/projects/how-i-talk-to-the-machine/",
+                              host="docs.preview.casuconsulto.click")
+        assert status == 200 and "how i talk to the machine" in body, "ssr origin path on preview host"
+        status, _, _ = get(port, "/assets/site.css",
+                           host="docs.preview.casuconsulto.click")
+        assert status == 200, "root host assets"
+        status, _, _ = get(port, "/", host="preview.casuconsulto.click")
+        assert status == 404, "unknown host root still 404"
+
+        print("test_preview: ok (section, chapter, txt/json, prefixes, host-prefix root, og, noindex, assets, manifest)")
     finally:
         proc.terminate()
         proc.wait(timeout=5)

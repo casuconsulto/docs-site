@@ -10,12 +10,17 @@ is preview-only scaffolding and is not in the production deploy set.
 
 Prefix-aware per docs/preview-environment.md (trackist repo): canonical
 /docs on preview.casuconsulto.click, legacy /preview/docs on
-cloud.casuconsulto.click. Root-relative links are rewritten under the
-prefix; og:url stays canonical production. Every response carries
-x-robots-tag: noindex, nofollow.
+cloud.casuconsulto.click. The docs.preview.casuconsulto.click vhost is
+root-shaped (--host-prefix docs.preview.casuconsulto.click=, empty
+prefix): / serves the manual with root-relative links, and /docs/...
+still resolves on that host because the ssr preview_origin points at
+https://docs.preview.casuconsulto.click/docs. Root-relative links are
+rewritten under the prefix; og:url stays canonical production. Every
+response carries x-robots-tag: noindex, nofollow.
 
 Usage: preview-server.py --root <staged dist> --port 8011
        [--prefix /docs] [--prefix /preview/docs]
+       [--host-prefix docs.preview.casuconsulto.click=]
 """
 
 import argparse
@@ -501,7 +506,7 @@ def resolve_page(store, parts):
     return None
 
 
-def make_handler(store, prefixes):
+def make_handler(store, prefixes, host_prefixes=None):
     """Build the request handler bound to a store and url prefixes."""
 
     class Handler(BaseHTTPRequestHandler):
@@ -549,7 +554,17 @@ def make_handler(store, prefixes):
                     raw = raw[len(cand):] or "/"
                     break
             else:
-                if prefixes:
+                # root-shaped vhost (--host-prefix HOST=): no path
+                # prefix to strip, links stay root-relative. Path
+                # prefixes above win so /docs/... (the ssr
+                # preview_origin) keeps working on the same host.
+                host = (self.headers.get("Host") or "").split(":")[0].lower()
+                if host_prefixes and host in host_prefixes:
+                    prefix = host_prefixes[host]
+                    if prefix and (raw == prefix
+                                   or raw.startswith(prefix + "/")):
+                        raw = raw[len(prefix):] or "/"
+                elif prefixes:
                     return self.send_body(404, "text/plain; charset=utf-8", "not found\n")
             query = {k: v[0] for k, v in parse_qs(parsed.query).items()}
             if raw.startswith("/assets/"):
@@ -605,11 +620,22 @@ def main():
     ap.add_argument("--port", type=int, default=8011)
     ap.add_argument("--prefix", action="append", default=[],
                     help="url prefix to strip/re-add; repeatable")
+    ap.add_argument("--host-prefix", action="append", default=[],
+                    help="HOST=PREFIX root-shaped vhost (empty prefix "
+                         "allowed); repeatable")
     args = ap.parse_args()
+    host_prefixes = {}
+    for item in args.host_prefix:
+        if "=" not in item:
+            ap.error("--host-prefix wants HOST=PREFIX, got %r" % item)
+        host, prefix = item.split("=", 1)
+        host_prefixes[host.lower()] = prefix.rstrip("/")
     store = Store(os.path.abspath(args.root))
-    server = ThreadingHTTPServer(("127.0.0.1", args.port),
-                                 make_handler(store, args.prefix))
-    print("docs preview on 127.0.0.1:%d prefixes=%s" % (args.port, args.prefix), flush=True)
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", args.port),
+        make_handler(store, args.prefix, host_prefixes))
+    print("docs preview on 127.0.0.1:%d prefixes=%s hosts=%s"
+          % (args.port, args.prefix, host_prefixes), flush=True)
     server.serve_forever()
 
 
