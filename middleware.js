@@ -13,16 +13,22 @@
 // casu-env-<slug>, precedence query > cookie > switch
 // (same semantics as service/toggle.py resolve_mode).
 //
-// not in the deploy set yet: shipping this file to prod is
-// the phase 2 decision point (oz yes required).
-
-const SLUG = "docs";
-const MODE_URL =
-  "https://api.casuconsulto.click/budget/switch/" + SLUG + "/mode";
-const ROUTER = "https://api.casuconsulto.click/ssr/" + SLUG;
+// two faces, one codebase: the slug follows the host —
+// wiki.casuconsulto.click asks the wiki switch, everything
+// else (docs.casuconsulto.click) asks docs. wiki onboarding
+// is not shipped yet (no ssr-projects wiki entry, no real
+// wiki preview origin, wiki deploy_set does not include this
+// file — see deploy-budget
+// docs/preview-switch-daily-wiki-343-prep-2026-12-13.md);
+// until then this file only ever runs on the docs deployment,
+// where behavior is unchanged.
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+  const SLUG = url.hostname.startsWith("wiki.") ? "wiki" : "docs";
+  const MODE_URL =
+    "https://api.casuconsulto.click/budget/switch/" + SLUG + "/mode";
+  const ROUTER = "https://api.casuconsulto.click/ssr/" + SLUG;
   const rawEnv = url.searchParams.get("env");
   const env = rawEnv === "dev" || rawEnv === "development"
     ? "preview" : rawEnv;
