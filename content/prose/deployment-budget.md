@@ -48,7 +48,12 @@ the answer is ingest unless the change is genuinely code.
 - **preview** is the cloudzy box, `preview.casuconsulto.click` and
   per-project staging hosts. iterate there, verify there, and only
   promote what survived. preview deploys are not vercel deployments
-  and never count against anything.
+  and never count against anything. user-facing, this mode is
+  called **development** (oz, dec 13 2026): when a canonical url
+  serves it, the pill reads "(under development)", and
+  `?env=dev` / `?env=development` work as aliases for
+  `?env=preview`. the identifiers — channel name, hostnames,
+  cookie values, `x-served-from` — stay `preview`.
 
 code-shaped iteration (trackist's 29) is answered by preview-first.
 content-shaped churn (the dashboard's 18) is answered by ingest.
