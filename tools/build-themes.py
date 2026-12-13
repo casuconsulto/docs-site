@@ -29,10 +29,14 @@ ORDER = [
     "hub", "phosphor", "terminal", "bbs", "classic", "gameboy",
     "c64", "vhs", "paper", "midnight", "synthwave", "studio",
     "helm", "playa",
+    # trackist-origin themes extracted dec 13 2026 (material
+    # pilot + batch); same ids everywhere (CONTRACT.md).
+    "lsdj", "nanoloop", "renoise", "fasttracker2", "impulse",
+    "protracker", "milky", "famitracker", "deflemask", "sunvox",
 ]
 
 HEADER = """/* docs themes — vendored from ozmos343/themes (central repo
-   ~/workspace/themes, github.com/ozmos343/themes). all 14
+   ~/workspace/themes, github.com/ozmos343/themes). all 24
    catalogue themes, generated with the docs adapter; serves both
    faces (docs + wiki, one codebase). regenerate, don't hand-edit:
    python3 tools/build-themes.py   (in docs-site/)
@@ -78,6 +82,10 @@ TAIL = """
 @font-face{font-family:"Hack Nerd Font Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/hack-bold.woff2") format("woff2");}
 @font-face{font-family:"FantasqueSansM Nerd Font Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/fantasquesansm-regular.woff2") format("woff2");}
 @font-face{font-family:"FantasqueSansM Nerd Font Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/fantasquesansm-bold.woff2") format("woff2");}
+@font-face{font-family:"HeavyData Nerd Font";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/heavydata-regular.woff2") format("woff2");}
+@font-face{font-family:"DepartureMono Nerd Font Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/departuremono-regular.woff2") format("woff2");}
+@font-face{font-family:"Monoid Nerd Font Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/monoid-regular.woff2") format("woff2");}
+@font-face{font-family:"Monoid Nerd Font Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/monoid-bold.woff2") format("woff2");}
 @font-face{font-family:"Mononoki Nerd Font Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/mononoki-regular.woff2") format("woff2");}
 @font-face{font-family:"Mononoki Nerd Font Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/mononoki-bold.woff2") format("woff2");}
 @font-face{font-family:"Symbols Nerd Font Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/symbols-regular.woff2") format("woff2");}
@@ -93,6 +101,9 @@ TAIL = """
 :root[data-font="daddytimemono"]{--font:"DaddyTimeMono Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
 :root[data-font="hack"]{--font:"Hack Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
 :root[data-font="fantasquesansm"]{--font:"FantasqueSansM Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
+:root[data-font="heavydata"]{--font:"HeavyData Nerd Font","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
+:root[data-font="departuremono"]{--font:"DepartureMono Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
+:root[data-font="monoid"]{--font:"Monoid Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
 :root[data-font="mononoki"]{--font:"Mononoki Nerd Font Mono","Symbols Nerd Font Mono",ui-monospace,Menlo,Consolas,monospace;}
 :root[data-font="system"]{--font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;}
 ::selection{background:var(--theme-selection-background,var(--pink));color:var(--theme-selection-color,var(--bg));}
@@ -132,6 +143,28 @@ def main():
             return 1
         chunks.append(result.stdout)
     chunks.append(TAIL)
+
+    # material layer (dec 13 2026 batch): material.css from the
+    # themes repo, appended verbatim — binds the --theme-*
+    # material vars to panels/controls/separators/headings/
+    # texture so themes feel different, not palette swaps.
+    with open(os.path.join(args.themes_repo, "material.css")) as f:
+        chunks.append(
+            "\n/* ==== material layer: material.css from "
+            "ozmos343/themes, verbatim ==== */\n" + f.read())
+
+    # role binding (dec 13 2026 batch): this project's panels take
+    # the material panel role. material.css (above) binds generic
+    # roles; these selectors are the project-specific panels.
+    chunks.append(
+        "\n/* material role binding: project panels */\n"
+        ".card,.module,.notice,.tablewrap{border-width:var(--theme-card-border-width,1px);"
+        "border-style:var(--theme-border-panel-style,solid);"
+        "border-color:var(--theme-card-border-color,currentColor);"
+        "border-radius:var(--theme-radius-card,8px);"
+        "box-shadow:var(--theme-card-shadow,none);"
+        "backdrop-filter:var(--theme-card-backdrop-filter,none);"
+        "-webkit-backdrop-filter:var(--theme-card-backdrop-filter,none);}\n")
     with open(out_path, "w") as f:
         f.write("\n".join(chunks))
     print(f"wrote {out_path} ({len(ORDER)} themes)")
