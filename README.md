@@ -68,6 +68,15 @@ evicted, structural whimsy gets a parking spot.
   router smoke) and `python3 tests/test_preview.py` (preview shim).
   yes, the documentation has tests. no, that is not a cry for help,
   it is how the links stay un-broken.
+- **casu themes.** both faces carry the shared theme selector
+  (dec 13 2026 rollout): boot snippet inline in `api/_lib.js`
+  layout (data-host follows the face), vendored
+  `assets/themes-docs.css` (all 14 themes via the docs adapter in
+  ozmos343/themes), hosted selector from themes.casuconsulto.click,
+  `◐ theme` button in the topbar. default theme playa — the
+  black/green/pink/cyan face docs already wore. regenerate with
+  `python3 tools/build-themes.py`; contract is CONTRACT.md in the
+  themes repo. tests: `node tests/test-theme-adoption.mjs`.
 - **living wiki.** `content/wiki.json` migrated by `tools/migrate_wiki.py`
   from the living-wiki-explorer dataset (copy, never a move — archaeology
   rules, we do not loot the tomb): 19 branches,
@@ -81,6 +90,7 @@ python3 tools/extract_docs.py gigglebitch-core ~/workspace/gigglebitch-core/gigg
 python3 tools/extract_docs.py docs-site . --ext js,py
 python3 tools/migrate_wiki.py   # refresh wiki copy from the explorer dataset
 python3 tools/make_og.py        # og image + touch icon (deterministic)
+python3 tools/build-themes.py   # assets/themes-docs.css from ozmos343/themes
 ```
 
 new generated project: run the extractor, add the manifest `generated`
