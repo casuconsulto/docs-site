@@ -36,7 +36,8 @@
   var cfg = (script && script.dataset) || {};
   var FONTS = ['gohu', 'bigblueterm', 'shuretechmono', 'system',
     'proggyclean', '3270', 'lekton', 'daddytimemono', 'hack',
-    'fantasquesansm', 'mononoki'];
+    'fantasquesansm', 'mononoki', 'heavydata',
+    'departuremono', 'monoid'];
 
   function mountOptions() {
     var opts = {
