@@ -118,6 +118,56 @@ def main():
         proc.terminate()
         proc.wait(timeout=5)
 
+    # wiki face (--mode wiki, dec 20 2026): home/branch/entry, twins,
+    # canonical og identity, root-shaped preview + canonical hosts
+    port = free_port()
+    proc = subprocess.Popen(
+        [sys.executable, os.path.join(ROOT, "tools", "preview-server.py"),
+         "--root", ROOT, "--port", str(port), "--mode", "wiki",
+         "--prefix", "/wiki",
+         "--host-prefix", "wiki.preview.casuconsulto.click=",
+         "--host-prefix", "wiki.casuconsulto.click="],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        for _ in range(50):
+            try:
+                get(port, "/", host="wiki.preview.casuconsulto.click")
+                break
+            except Exception:
+                time.sleep(0.1)
+        else:
+            raise AssertionError("wiki preview server did not come up")
+
+        status, headers, body = get(port, "/", host="wiki.preview.casuconsulto.click")
+        assert status == 200 and "the living wiki" in body, "wiki home"
+        assert "<title>wiki.casuconsulto.click — the living wiki</title>" in body
+        assert 'property="og:url" content="https://wiki.casuconsulto.click/"' in body
+        assert 'property="og:image" content="https://wiki.casuconsulto.click/assets/og-wiki.png"' in body
+        assert 'rel="canonical" href="https://wiki.casuconsulto.click/"' in body
+        assert headers.get("X-Robots-Tag") == "noindex, nofollow"
+
+        status, _, body = get(port, "/", host="wiki.casuconsulto.click")
+        assert status == 200 and "the living wiki" in body, "canonical host root"
+
+        status, _, body = get(port, "/api/wiki.json", host="wiki.preview.casuconsulto.click")
+        branches = json.loads(body)["branches"]
+        assert branches, "wiki index branches"
+        slug = branches[0]["slug"]
+        status, _, body = get(port, "/%s/" % slug, host="wiki.preview.casuconsulto.click")
+        assert status == 200 and branches[0]["name"] in body, "branch page"
+        status, _, body = get(port, "/?format=txt", host="wiki.preview.casuconsulto.click")
+        assert status == 200 and "the living wiki" in body, "wiki txt twin"
+        status, _, body = get(port, "/?format=json", host="wiki.preview.casuconsulto.click")
+        assert json.loads(body)["branches"], "wiki json twin"
+        status, _, _ = get(port, "/assets/og-wiki.png", host="wiki.preview.casuconsulto.click")
+        assert status == 200, "wiki og asset"
+        status, _, _ = get(port, "/no-such-branch/", host="wiki.preview.casuconsulto.click")
+        assert status == 404, "unknown branch 404"
+        print("test_preview wiki: ok (home, branch, twins, og identity, hosts, assets, 404)")
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+
 
 if __name__ == "__main__":
     main()

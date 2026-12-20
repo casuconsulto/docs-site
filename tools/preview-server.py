@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Docs-face preview shim for the cloudzy preview environment.
+"""Docs/wiki-face preview shim for the cloudzy preview environment.
 
 The box has no node, so this stdlib-python server ports the docs face of
 api/router.js (home, project sections, prose manuals, generated code
@@ -19,8 +19,15 @@ rewritten under the prefix; og:url stays canonical production. Every
 response carries x-robots-tag: noindex, nofollow.
 
 Usage: preview-server.py --root <staged dist> --port 8011
+       [--mode docs|wiki]
        [--prefix /docs] [--prefix /preview/docs]
        [--host-prefix docs.preview.casuconsulto.click=]
+
+--mode wiki (dec 20 2026) serves the living-wiki face (port of
+api/_wiki.js: home, /<branch>/, /entry/<id>/, same json/txt twins
+and /api/wiki.json) so wiki.preview + canonical wiki route to a
+real box service instead of the explorer static tree; the explorer
+keeps its own preview label. canonical og:url stays production.
 """
 
 import argparse
@@ -241,6 +248,226 @@ this page as <a href="%s%s%sformat=json">json</a> ·
               p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p, p, p, p, p,
               WIKI_URL, p, body,
               p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p, p, p)
+
+
+
+def layout_wiki(page, prefix):
+    """Wiki-face layout: embed identity from casu.json wiki declaration."""
+    title = ("wiki.casuconsulto.click — the living wiki"
+             if page["title"] == "the living wiki"
+             else "%s — wiki.casuconsulto.click" % page["title"])
+    desc = page.get("description") or "the living wiki — personal, vibes-oriented documentation of oz's life."
+    url = WIKI_URL + page.get("path", "/")
+    sep = "&" if "?" in page.get("path", "") else "?"
+    p = prefix
+    body = page["bodyHtml"].replace('href="/', 'href="%s/' % p)
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%s">
+<meta property="og:site_name" content="wiki.casuconsulto.click">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:image" content="%s/assets/og-wiki.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="wiki.casuconsulto.click — the living wiki, glitch halftone in neon green pink and cyan on black">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%s">
+<meta name="twitter:description" content="%s">
+<meta name="twitter:image" content="%s/assets/og-wiki.png">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="%s">
+<link rel="icon" type="image/png" href="%s/assets/apple-touch-icon-wiki.png">
+<link rel="manifest" href="%s/assets/manifest-wiki.webmanifest">
+<link rel="alternate" type="application/json" href="%s%s%sformat=json" title="this page as json">
+<link rel="alternate" type="text/plain" href="%s%s%sformat=txt" title="this page as plain text">
+<link rel="alternate" type="application/json" href="%s/api/wiki.json" title="wiki index">
+<link rel="apple-touch-icon" href="%s/assets/apple-touch-icon-wiki.png">
+<link rel="stylesheet" href="%s/assets/site.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar">
+<a class="brand" href="%s/">wiki<span class="dot">.</span>casuconsulto<span class="dot">.</span>click</a>
+<nav>
+<a href="%s/">the living wiki</a>
+<a href="%s/">docs.casuconsulto.click</a>
+<a href="%s/api/wiki.json">wiki.json</a>
+</nav>
+</header>
+<main>
+%s
+</main>
+<footer>
+<p>the living wiki — server-rendered, js is only an enhancement.
+this page as <a href="%s%s%sformat=json">json</a> ·
+<a href="%s%s%sformat=txt">txt</a> ·
+<a href="%s/api/wiki.json">wiki index</a></p>
+</footer>
+<script src="%s/assets/enhance.js" defer></script>
+</body>
+</html>""" % (esc(title), esc(desc), esc(url), esc(title), esc(desc), WIKI_URL,
+              esc(title), esc(desc), WIKI_URL,
+              esc(url), p, p,
+              p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p,
+              p, p,
+              p, p, BASE_URL, p,
+              body,
+              p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p, p)
+
+
+def docs_counterpart_html(store, branch_slug):
+    """Port of api/_wiki docsCounterpartHtml."""
+    projects = [pr for pr in store.manifest["projects"]
+                if pr.get("wiki_slug") == branch_slug]
+    if not projects:
+        return ""
+    items = "".join(
+        '<li><a href="%s/projects/%s/">%s</a> — the operational version, over on docs</li>'
+        % (BASE_URL, esc(pr.get("docs_slug") or pr["slug"]), esc(pr["name"]))
+        for pr in projects)
+    return ('<aside class="notice"><p class="kicker">meanwhile, in the engine room</p>'
+            "<ul>%s</ul></aside>" % items)
+
+
+def wiki_home_page(store):
+    """Port of api/_wiki wikiHomePage."""
+    wiki = store.wiki
+    readable = sum(len(b["entries"]) for b in wiki["branches"])
+    cards = "\n".join(
+        '<article class="card" data-search="%s">\n<h3><a href="/%s/">%s</a></h3>\n'
+        "<p>%d readable entries%s.</p>\n"
+        '<p class="small"><code>%s</code></p>\n</article>'
+        % (esc(b["name"].lower()), esc(b["slug"]), esc(b["name"]),
+           len(b["entries"]),
+           " of %s in the branch" % esc(b["count"]) if b.get("count", 0) > len(b["entries"]) else "",
+           esc(b.get("path", "")))
+        for b in wiki["branches"])
+    body = """<p class="kicker">personal documentation, vibes division</p>
+<h1>the living wiki</h1>
+<p class="lede">this is the part of the manual that is not a manual. docs
+is where the ecosystem explains how it runs; this is where oz explains
+oz — motifs, night packets, hypotheses, the whole beautiful mess of a
+life being documented while it's still being lived. no runbooks here.
+runbooks are next door, wearing a tie.</p>
+<p>%d branches, %d entries with full text,
+migrated from the living-wiki explorer (dataset generated
+%s, source: %s).
+the wiki all grown up, moved into its own house, still leaving dishes in
+the sink.</p>
+<p class="small">migration honesty: every entry whose body the explorer
+dataset carries (%d) is here in full. the explorer also holds
+%s static entry pages and
+%s plates (images) that did
+not migrate in this pass — originals untouched. machine-readable index:
+<a href="/api/wiki.json">/api/wiki.json</a>. operational counterpart:
+<a href="https://docs.casuconsulto.click/">docs.casuconsulto.click</a>.</p>
+<label class="search">filter branches
+<input id="section-search" type="search" placeholder="motifs, journal, identity…" autocomplete="section-search">
+</label>
+<div class="cards">
+%s
+</div>""" % (len(wiki["branches"]), readable,
+             esc(wiki.get("generated") or "unknown"),
+             esc(wiki.get("source") or "the living wiki"), readable,
+             esc((wiki.get("stats") or {}).get("readable") or "?"),
+             esc((wiki.get("stats") or {}).get("plates") or "?"), cards)
+    text = "\n".join(["the living wiki — wiki.casuconsulto.click", ""] +
+                     ["- %s (/%s/) %d entries" % (b["name"], b["slug"], len(b["entries"]))
+                      for b in wiki["branches"]])
+    return {"title": "the living wiki",
+            "description": "the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.",
+            "path": "/", "bodyHtml": body, "text": text,
+            "json": {"branches": [{"name": b["name"], "slug": b["slug"], "path": b.get("path"),
+                                   "count": b.get("count"), "migrated": len(b["entries"])}
+                                  for b in wiki["branches"]]}}
+
+
+def wiki_branch_page(store, slug):
+    """Port of api/_wiki wikiBranchPage."""
+    branch = next((b for b in store.wiki["branches"] if b["slug"] == slug), None)
+    if not branch:
+        return None
+    items = "\n".join(
+        '<article class="card" data-search="%s">\n<h3><a href="/entry/%s/">%s</a></h3>\n'
+        "<p>%s</p>\n"
+        '<p class="small">%s%s</p>\n</article>'
+        % (esc((e["title"] + " " + e.get("excerpt", "")).lower()[:300]),
+           esc(e["id"]), esc(e["title"]), esc(e.get("excerpt", "")[:220]),
+           esc(e.get("path", "")),
+           " · " + esc(e["modified"]) if e.get("modified") else "")
+        for e in branch["entries"])
+    body = """<p class="kicker"><a href="/">the living wiki</a></p>
+<h1>%s</h1>
+<p class="lede">%d readable entries%s.</p>
+%s
+<label class="search">filter entries
+<input id="section-search" type="search" placeholder="filter…" autocomplete="section-search">
+</label>
+<div class="cards">
+%s
+</div>""" % (esc(branch["name"]), len(branch["entries"]),
+             " of %s in the branch — the rest still live only in the explorer's static pages, they'll move in when they move in" % esc(branch["count"])
+             if branch.get("count", 0) > len(branch["entries"]) else "",
+             docs_counterpart_html(store, slug),
+             items or '<p>no readable entries migrated for this branch yet. the branch exists, the words are just still in transit.</p>')
+    return {"title": "%s — the living wiki" % branch["name"],
+            "description": "living wiki branch: %s, %d entries." % (branch["name"], len(branch["entries"])),
+            "path": "/%s/" % slug, "bodyHtml": body,
+            "text": "\n".join(["%s — /%s/" % (branch["name"], slug), ""] +
+                              ["- %s (/entry/%s/)" % (e["title"], e["id"]) for e in branch["entries"]]),
+            "json": {"branch": {"name": branch["name"], "slug": branch["slug"],
+                                "path": branch.get("path"), "count": branch.get("count")},
+                     "entries": [{"id": e["id"], "title": e["title"], "path": e.get("path"),
+                                  "modified": e.get("modified")} for e in branch["entries"]]}}
+
+
+def wiki_entry_page(store, entry_id):
+    """Port of api/_wiki wikiEntryPage."""
+    found = None
+    for b in store.wiki["branches"]:
+        for e in b["entries"]:
+            if e["id"] == entry_id:
+                found = (b, e)
+                break
+        if found:
+            break
+    if not found:
+        return None
+    branch, entry = found
+    body = """<p class="kicker"><a href="/">the living wiki</a> / <a href="/%s/">%s</a></p>
+<h1>%s</h1>
+<p class="small"><code>%s</code>%s%s</p>
+<section class="prose">%s</section>
+%s""" % (esc(branch["slug"]), esc(branch["name"]), esc(entry["title"]),
+         esc(entry.get("path", "")),
+         " · modified " + esc(entry["modified"]) if entry.get("modified") else "",
+         " · body truncated in source dataset" if entry.get("truncated") else "",
+         render_markdown(entry.get("body", "")),
+         docs_counterpart_html(store, branch["slug"]))
+    return {"title": "%s — the living wiki" % entry["title"],
+            "description": entry.get("excerpt", "")[:200],
+            "path": "/entry/%s/" % entry_id, "bodyHtml": body,
+            "text": "%s\n%s\n\n%s" % (entry["title"], entry.get("path", ""),
+                                       markdown_to_text(entry.get("body", ""))),
+            "json": {"branch": branch["name"], "entry": entry}}
+
+
+def resolve_page_wiki(store, parts):
+    """Wiki-face routing, mirroring api/router resolvePage mode=wiki."""
+    if not parts:
+        return wiki_home_page(store)
+    if parts[0] == "entry" and len(parts) > 1:
+        return wiki_entry_page(store, parts[1])
+    if len(parts) == 1:
+        return wiki_branch_page(store, parts[0])
+    return None
 
 
 def project_card(p):
@@ -511,7 +738,7 @@ def resolve_page(store, parts):
     return None
 
 
-def make_handler(store, prefixes, host_prefixes=None):
+def make_handler(store, prefixes, host_prefixes=None, mode="docs"):
     """Build the request handler bound to a store and url prefixes."""
 
     class Handler(BaseHTTPRequestHandler):
@@ -583,12 +810,13 @@ def make_handler(store, prefixes, host_prefixes=None):
                                           json.dumps({"error": "unknown api route", "path": path}) + "\n")
                 return self.send_body(200, "application/json; charset=utf-8",
                                       json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
-            page = resolve_page(store, parts)
+            page = (resolve_page_wiki(store, parts) if mode == "wiki"
+                    else resolve_page(store, parts))
             status = 200
             if page is None:
                 status = 404
-                page = {"title": "not in the manual",
-                        "description": "no such page in the operators manual.",
+                page = {"title": "not in the wiki" if mode == "wiki" else "not in the manual",
+                        "description": "no such page in the living wiki." if mode == "wiki" else "no such page in the operators manual.",
                         "path": path,
                         "bodyHtml": ('<p class="kicker">404</p><h1>not in the manual</h1>\n'
                                      "<p><code>%s</code> isn't a section yet. the manual grows by\n"
@@ -603,7 +831,8 @@ def make_handler(store, prefixes, host_prefixes=None):
                                       json.dumps(page["json"], indent=1, ensure_ascii=False) + "\n")
             if fmt == "txt":
                 return self.send_body(status, "text/plain; charset=utf-8", page["text"] + "\n")
-            return self.send_body(status, "text/html; charset=utf-8", layout(page, prefix))
+            render = layout_wiki if mode == "wiki" else layout
+            return self.send_body(status, "text/html; charset=utf-8", render(page, prefix))
 
         def serve_asset(self, raw):
             rel = os.path.normpath(raw.lstrip("/"))
@@ -623,6 +852,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", required=True, help="staged docs-site root (dist)")
     ap.add_argument("--port", type=int, default=8011)
+    ap.add_argument("--mode", choices=["docs", "wiki"], default="docs",
+                    help="which face to serve (default docs)")
     ap.add_argument("--prefix", action="append", default=[],
                     help="url prefix to strip/re-add; repeatable")
     ap.add_argument("--host-prefix", action="append", default=[],
@@ -638,9 +869,9 @@ def main():
     store = Store(os.path.abspath(args.root))
     server = ThreadingHTTPServer(
         ("127.0.0.1", args.port),
-        make_handler(store, args.prefix, host_prefixes))
-    print("docs preview on 127.0.0.1:%d prefixes=%s hosts=%s"
-          % (args.port, args.prefix, host_prefixes), flush=True)
+        make_handler(store, args.prefix, host_prefixes, mode=args.mode))
+    print("%s preview on 127.0.0.1:%d prefixes=%s hosts=%s"
+          % (args.mode, args.port, args.prefix, host_prefixes), flush=True)
     server.serve_forever()
 
 
