@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- casu themes boot snippet: paste inline in <head>, before theme css. contract: CONTRACT.md in ozmos343/themes. regenerate when definitions change. -->
+<script data-host="wiki" data-default-theme="playa" data-fonts="gohu,bigblueterm,shuretechmono,system,proggyclean,3270,lekton,daddytimemono,hack,fantasquesansm,mononoki,heavydata,departuremono,monoid">
+/* casu themes — pre-paint boot snippet. paste inline in <head>,
+ * before any stylesheet that cares about the theme. reads the
+ * casu-theme cookie (CONTRACT.md, ozmos343/themes) and sets
+ * data-theme / data-palette / data-font on <html> before first
+ * paint. local and synchronous on purpose: it must never wait on
+ * the network. it never writes the cookie.
+ *
+ * theme-enter (CONTRACT.md "animation slots"): if the resolved
+ * theme has an enter slot, boot adds .theme-enter to <html>
+ * right after data-theme, still pre-paint, so the saved theme
+ * enters on load and the first frame (fill: backwards) is the
+ * painted frame — no flash of un-entered page, then animation.
+ * stillness themes get no class. the casu:theme-enter event and
+ * the removal arming (body animationend, or duration+delay+50ms
+ * timeout) wait for DOMContentLoaded: in <head> there is no body
+ * to listen on and no page script has run yet, but deferred
+ * scripts run before DOMContentLoaded, so listeners exist by
+ * then. the timeout runs from DOMContentLoaded, so the class can
+ * outlive the animation by the parse gap; fill backwards makes
+ * that visually harmless. data-enter-boot marks this enter as
+ * boot's: if the selector plays a newer enter first it deletes
+ * the marker, and boot's removal then leaves the class alone.
+ *
+ * config rides on the script tag itself:
+ *   <script data-host="dashboard" data-default-theme="hub"
+ *           data-themes="hub,playa,terminal"
+ *           data-fonts="gohu,mononoki"> ...this snippet...
+ * (no closing tag in this comment on purpose: a literal one would
+ * terminate the script element the snippet is pasted into.)
+ * data-themes / data-fonts optional (default: whole catalogue).
+ * the boot map below is injected at generation time; regenerate
+ * when definitions change (build-vendored.mjs, or fetch
+ * /boot-snippet.txt from themes.casuconsulto.click and paste).
+ */
+(function () {
+  'use strict';
+  var BOOT = {"hub":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"phosphor":{"font":"gohu","palettes":["green","amber","white"],"defaultPalette":"green","enter":{"durationMs":1100,"delayMs":0}},"terminal":{"font":"mononoki","palettes":["afterglow","argonaut","atom","ayu-dark","ayu-light","ayu-mirage","batman","catppuccin-frappe","catppuccin-latte","catppuccin-macchiato","catppuccin-mocha","dracula","everforest-dark","everforest-light","gruvbox-dark","gruvbox-light","kanagawa","kanagawa-lotus","monokai","night-owl","nord","one-dark","one-light","oxocarbon","rose-pine","rose-pine-dawn","rose-pine-moon","solarized-dark","solarized-light","tango-dark","tokyo-night","tomorrow-night","tomorrow-night-bright","ubuntu"],"defaultPalette":"solarized-dark","enter":{"durationMs":900,"delayMs":0}},"bbs":{"font":"bigblueterm","palettes":["ansi","teal","magenta","mono","amber","green","white","c64"],"defaultPalette":"ansi","enter":{"durationMs":1100,"delayMs":0}},"classic":{"font":"system","palettes":[],"defaultPalette":null,"enter":{"durationMs":560,"delayMs":0}},"gameboy":{"font":"proggyclean","palettes":[],"defaultPalette":null,"enter":{"durationMs":480,"delayMs":0}},"c64":{"font":"shuretechmono","palettes":[],"defaultPalette":null,"enter":{"durationMs":1000,"delayMs":0}},"vhs":{"font":"hack","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"paper":{"font":"daddytimemono","palettes":[],"defaultPalette":null,"enter":{"durationMs":900,"delayMs":0}},"midnight":{"font":"lekton","palettes":[],"defaultPalette":null,"enter":null},"synthwave":{"font":"fantasquesansm","palettes":[],"defaultPalette":null,"enter":{"durationMs":900,"delayMs":0}},"studio":{"font":"hack","palettes":[],"defaultPalette":null,"enter":null},"helm":{"font":"3270","palettes":[],"defaultPalette":null,"enter":null},"playa":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":950,"delayMs":0}},"lsdj":{"font":"heavydata","palettes":[],"defaultPalette":null,"enter":{"durationMs":420,"delayMs":0}},"nanoloop":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":null},"renoise":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":800,"delayMs":0}},"fasttracker2":{"font":"proggyclean","palettes":[],"defaultPalette":null,"enter":{"durationMs":760,"delayMs":0}},"impulse":{"font":"3270","palettes":[],"defaultPalette":null,"enter":{"durationMs":620,"delayMs":0}},"protracker":{"font":"bigblueterm","palettes":[],"defaultPalette":null,"enter":{"durationMs":640,"delayMs":0}},"milky":{"font":"mononoki","palettes":[],"defaultPalette":null,"enter":null},"famitracker":{"font":"departuremono","palettes":[],"defaultPalette":null,"enter":null},"deflemask":{"font":"hack","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"sunvox":{"font":"monoid","palettes":[],"defaultPalette":null,"enter":null}};
+  if (!BOOT) return;
+  var script = document.currentScript;
+  var cfg = (script && script.dataset) || {};
+  var offered = cfg.themes
+    ? cfg.themes.split(',').filter(function (id) { return BOOT[id]; })
+    : Object.keys(BOOT);
+  var fonts = cfg.fonts ? cfg.fonts.split(',') : null;
+  var fallback = (cfg.defaultTheme && BOOT[cfg.defaultTheme])
+    ? cfg.defaultTheme : offered[0];
+
+  var cookiePresent = false;
+  function readCookie() {
+    var prefix = 'casu-theme=';
+    var parts = document.cookie ? document.cookie.split(';') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (part.indexOf(prefix) === 0) {
+        cookiePresent = true;
+        try {
+          var state = JSON.parse(
+            decodeURIComponent(part.slice(prefix.length)));
+          return (state && state.v === 1) ? state : null;
+        } catch (e) {
+          return null;
+        }
+      }
+    }
+    return null;
+  }
+
+  // legacy prefs, applied for paint only when no cookie exists
+  // yet; the component adopts them into the cookie on mount. two
+  // shapes exist in the wild: dashboard localStorage
+  // muse-dash-prefs, and the older site-wide toggle key
+  // casuconsulto-theme ("light" / "dark" — gigglebitch and the
+  // hub-language properties; light maps to paper, dark to hub).
+  // the host's own shape wins: dashboard reads its prefs first,
+  // everyone else reads the toggle key first.
+  function readLegacyDash() {
+    try {
+      var raw = window.localStorage &&
+        window.localStorage.getItem('muse-dash-prefs');
+      if (!raw) return null;
+      var prefs = JSON.parse(raw);
+      if (!prefs || typeof prefs !== 'object') return null;
+      var state = { theme: null, palettes: {}, font: null,
+                    fontLock: false };
+      if (prefs.theme === 'random') {
+        // legacy random has no recorded roll: roll one for paint.
+        // the component adopts this same painted theme on mount,
+        // so paint and adopted state agree (no flash, no switch).
+        state.theme = offered[Math.floor(
+          Math.random() * offered.length)];
+      } else if (typeof prefs.theme === 'string' && BOOT[prefs.theme]) {
+        state.theme = prefs.theme;
+        if (typeof prefs.palette === 'string') {
+          state.palettes[prefs.theme] = prefs.palette;
+        }
+      }
+      if (prefs.fontOverride && typeof prefs.font === 'string') {
+        state.font = prefs.font;
+        state.fontLock = true;
+      }
+      return (state.theme || state.font) ? state : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readLegacyCasu() {
+    try {
+      var raw = window.localStorage &&
+        window.localStorage.getItem('casuconsulto-theme');
+      var theme = raw === 'light' ? 'paper'
+        : raw === 'dark' ? 'hub' : null;
+      if (!theme || offered.indexOf(theme) < 0) return null;
+      return { theme: theme, palettes: {}, font: null,
+               fontLock: false };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readLegacy() {
+    return cfg.host === 'dashboard'
+      ? (readLegacyDash() || readLegacyCasu())
+      : (readLegacyCasu() || readLegacyDash());
+  }
+
+  var cookieState = readCookie();
+  var state = cookieState ||
+    (cookiePresent ? null : readLegacy()) ||
+    { theme: null, palettes: {}, font: null, fontLock: false };
+
+  var themeId = (state.theme && offered.indexOf(state.theme) >= 0)
+    ? state.theme : fallback;
+  var theme = BOOT[themeId];
+  var root = document.documentElement;
+  if (themeId) root.dataset.theme = themeId;
+
+  if (theme && theme.palettes.length) {
+    var wanted = state.palettes && state.palettes[themeId];
+    root.dataset.palette =
+      (theme.palettes.indexOf(wanted) >= 0)
+        ? wanted : theme.defaultPalette;
+  } else {
+    delete root.dataset.palette;
+  }
+
+  var font = null;
+  if (state.fontLock && state.font &&
+      (!fonts || fonts.indexOf(state.font) >= 0)) {
+    font = state.font;
+  } else if (theme && (!fonts || fonts.indexOf(theme.font) >= 0)) {
+    font = theme.font;
+  }
+  if (font) root.dataset.font = font;
+  else delete root.dataset.font;
+
+  if (theme && theme.enter) {
+    root.classList.add('theme-enter');
+    root.dataset.enterBoot = themeId;
+    var enter = theme.enter;
+    var arm = function () {
+      document.dispatchEvent(new CustomEvent('casu:theme-enter', {
+        detail: { theme: themeId },
+      }));
+      var done = function () {
+        if (root.dataset.enterBoot !== themeId) return;
+        delete root.dataset.enterBoot;
+        root.classList.remove('theme-enter');
+        if (document.body) {
+          document.body.removeEventListener('animationend', onEnd);
+        }
+      };
+      var onEnd = function (e) {
+        if (e.target === document.body) done();
+      };
+      if (document.body) {
+        document.body.addEventListener('animationend', onEnd);
+      }
+      setTimeout(done, enter.durationMs + enter.delayMs + 50);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', arm);
+    } else {
+      arm();
+    }
+  }
+})();
+</script>
+<!-- font preload: paste inline in <head> right after the boot
+     snippet, before any stylesheet. generated by
+     tools/subset-fonts.py (ozmos343/themes); regenerate variants
+     with --print-preload --preload-base/--preload-extra. -->
+<script>
+(function(){var F={"gohu":"gohufont-uni-14.woff2","bigblueterm":"bigblueterm-regular-subset.woff2","shuretechmono":"shuretechmono-regular-subset.woff2","proggyclean":"proggyclean-regular-subset.woff2","3270":"3270-regular-subset.woff2","lekton":"lekton-regular-subset.woff2","daddytimemono":"daddytimemono-regular-subset.woff2","hack":"hack-regular-subset.woff2","fantasquesansm":"fantasquesansm-regular-subset.woff2","mononoki":"mononoki-regular-subset.woff2","heavydata":"heavydata-regular-subset.woff2","departuremono":"departuremono-regular-subset.woff2","monoid":"monoid-regular-subset.woff2"};
+var files=[],f=F[document.documentElement.dataset.font];
+if(f&&files.indexOf(f)<0)files.push(f);
+files.forEach(function(f){var l=document.createElement("link");
+l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";
+l.href="/assets/fonts/"+f;document.head.appendChild(l);});})();
+</script>
+<title>wiki.casuconsulto.click — the living wiki</title>
+<meta name="description" content="the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wiki.casuconsulto.click/">
+<meta property="og:site_name" content="wiki.casuconsulto.click">
+<meta property="og:title" content="wiki.casuconsulto.click — the living wiki">
+<meta property="og:description" content="the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.">
+<meta property="og:image" content="https://wiki.casuconsulto.click/assets/og-wiki.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="wiki.casuconsulto.click — the living wiki, glitch halftone in neon green pink and cyan on black">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="wiki.casuconsulto.click — the living wiki">
+<meta name="twitter:description" content="the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.">
+<meta name="twitter:image" content="https://wiki.casuconsulto.click/assets/og-wiki.png">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="https://wiki.casuconsulto.click/">
+<link rel="icon" type="image/png" href="/assets/apple-touch-icon-wiki.png">
+<link rel="manifest" href="/assets/manifest-wiki.webmanifest">
+<link rel="alternate" type="application/json" href="/?format=json" title="this page as json">
+<link rel="alternate" type="text/plain" href="/?format=txt" title="this page as plain text">
+<link rel="alternate" type="application/json" href="/api/manifest.json" title="projects manifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-wiki.png">
+<link rel="stylesheet" href="/assets/site.css">
+<!-- casu themes (dec 13 2026 rollout): vendored theme css after site.css so theme vars win; hosted selector is progressive enhancement. default playa = the face docs already wore. contract: CONTRACT.md in ozmos343/themes. -->
+<link rel="stylesheet" href="/assets/themes-docs.css">
+<link rel="stylesheet" href="https://themes.casuconsulto.click/selector.css">
+<script src="https://themes.casuconsulto.click/selector.js" defer></script>
+<script src="/assets/theme-selector.js" data-host="wiki" data-default-theme="playa" defer></script>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar">
+<a class="brand" href="/">wiki<span class="dot">.</span>casuconsulto<span class="dot">.</span>click</a>
+<nav>
+<a href="/">the living wiki</a>
+<a href="https://docs.casuconsulto.click/">docs.casuconsulto.click</a>
+<a href="/api/manifest.json">manifest.json</a>
+<button id="themeToggle" type="button" aria-label="open the theme selector">◐ theme</button>
+</nav>
+</header>
+<main>
+<p class="kicker">personal documentation, vibes division</p>
+<h1>the living wiki</h1>
+<p class="lede">this is the part of the manual that is not a manual. docs
+is where the ecosystem explains how it runs; this is where oz explains
+oz — motifs, night packets, hypotheses, the whole beautiful mess of a
+life being documented while it's still being lived. no runbooks here.
+runbooks are next door, wearing a tie.</p>
+<p>19 branches, 208 entries with full text,
+migrated from the living-wiki explorer (dataset generated
+2026-11-23, source: RAG / The Living Wiki (Google Drive)).
+the wiki all grown up, moved into its own house, still leaving dishes in
+the sink.</p>
+<p class="small">migration honesty: every entry whose body the explorer
+dataset carries (208) is here in full. the explorer also holds
+936 static entry pages and
+33 plates (images) that did
+not migrate in this pass — originals untouched. machine-readable index:
+<a href="/api/wiki.json">/api/wiki.json</a>. operational counterpart:
+<a href="https://docs.casuconsulto.click/">docs.casuconsulto.click</a>.</p>
+<label class="search">filter branches
+<input id="section-search" type="search" placeholder="motifs, journal, identity…" autocomplete="section-search">
+</label>
+<div class="cards">
+<article class="card" data-search="creative">
+<h3><a href="/creative/">creative</a></h3>
+<p>2 readable entries of 5 in the branch.</p>
+<p class="small"><code>The Living Wiki/creative</code></p>
+</article>
+<article class="card" data-search="essays &amp; compendiums">
+<h3><a href="/essays-compendiums/">Essays &amp; Compendiums</a></h3>
+<p>23 readable entries of 24 in the branch.</p>
+<p class="small"><code>The Living Wiki/Essays &amp; Compendiums</code></p>
+</article>
+<article class="card" data-search="night packets">
+<h3><a href="/night-packets/">Night Packets</a></h3>
+<p>23 readable entries.</p>
+<p class="small"><code>The Living Wiki/Night Packets</code></p>
+</article>
+<article class="card" data-search="night packet — topic queue">
+<h3><a href="/night-packet-topic-queue/">Night Packet — Topic Queue</a></h3>
+<p>41 readable entries.</p>
+<p class="small"><code>The Living Wiki/Night Packet — Topic Queue</code></p>
+</article>
+<article class="card" data-search="motifs">
+<h3><a href="/motifs/">motifs</a></h3>
+<p>13 readable entries.</p>
+<p class="small"><code>The Living Wiki/motifs</code></p>
+</article>
+<article class="card" data-search="notes">
+<h3><a href="/notes/">notes</a></h3>
+<p>9 readable entries.</p>
+<p class="small"><code>The Living Wiki/notes</code></p>
+</article>
+<article class="card" data-search="identity">
+<h3><a href="/identity/">identity</a></h3>
+<p>8 readable entries.</p>
+<p class="small"><code>The Living Wiki/identity</code></p>
+</article>
+<article class="card" data-search="hypotheses">
+<h3><a href="/hypotheses/">hypotheses</a></h3>
+<p>9 readable entries of 10 in the branch.</p>
+<p class="small"><code>The Living Wiki/hypotheses</code></p>
+</article>
+<article class="card" data-search="technomancy">
+<h3><a href="/technomancy/">technomancy</a></h3>
+<p>5 readable entries.</p>
+<p class="small"><code>The Living Wiki/technomancy</code></p>
+</article>
+<article class="card" data-search="projects">
+<h3><a href="/projects/">projects</a></h3>
+<p>1 readable entries of 5 in the branch.</p>
+<p class="small"><code>The Living Wiki/projects</code></p>
+</article>
+<article class="card" data-search="agent-projects">
+<h3><a href="/agent-projects/">agent-projects</a></h3>
+<p>9 readable entries of 42 in the branch.</p>
+<p class="small"><code>The Living Wiki/agent-projects</code></p>
+</article>
+<article class="card" data-search="prompts">
+<h3><a href="/prompts/">prompts</a></h3>
+<p>14 readable entries.</p>
+<p class="small"><code>The Living Wiki/prompts</code></p>
+</article>
+<article class="card" data-search="methods">
+<h3><a href="/methods/">methods</a></h3>
+<p>2 readable entries of 3 in the branch.</p>
+<p class="small"><code>The Living Wiki/methods</code></p>
+</article>
+<article class="card" data-search="templates">
+<h3><a href="/templates/">templates</a></h3>
+<p>4 readable entries.</p>
+<p class="small"><code>The Living Wiki/templates</code></p>
+</article>
+<article class="card" data-search="tarot">
+<h3><a href="/tarot/">tarot</a></h3>
+<p>2 readable entries.</p>
+<p class="small"><code>The Living Wiki/tarot</code></p>
+</article>
+<article class="card" data-search="raw sources">
+<h3><a href="/raw-sources/">Raw Sources</a></h3>
+<p>4 readable entries.</p>
+<p class="small"><code>The Living Wiki/Raw Sources</code></p>
+</article>
+<article class="card" data-search="journal">
+<h3><a href="/journal/">journal</a></h3>
+<p>0 readable entries of 45 in the branch.</p>
+<p class="small"><code>The Living Wiki/journal</code></p>
+</article>
+<article class="card" data-search="assessment">
+<h3><a href="/assessment/">assessment</a></h3>
+<p>19 readable entries.</p>
+<p class="small"><code>The Living Wiki/assessment</code></p>
+</article>
+<article class="card" data-search="about the wiki">
+<h3><a href="/about-the-wiki/">about the wiki</a></h3>
+<p>20 readable entries.</p>
+<p class="small"><code>The Living Wiki</code></p>
+</article>
+</div>
+</main>
+<footer>
+<p>the living wiki — server-rendered, js is only an enhancement.
+this page as <a href="/?format=json">json</a> ·
+<a href="/?format=txt">txt</a> ·
+<a href="/api/manifest.json">manifest</a> · <a href="/api/wiki.json">wiki index</a></p>
+</footer>
+<script src="/assets/enhance.js" defer></script>
+</body>
+</html>

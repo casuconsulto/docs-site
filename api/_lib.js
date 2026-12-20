@@ -152,6 +152,7 @@ const layout = (page) => {
   const cfg = page.cfg || { name: 'docs.casuconsulto.click', baseUrl: BASE_URL,
     otherBaseUrl: 'https://wiki.casuconsulto.click', otherName: 'wiki.casuconsulto.click',
     ogImage: '/assets/og-image.png', icon: '/assets/apple-touch-icon.png',
+    manifest: '/assets/manifest.webmanifest',
     ogAlt: 'docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black',
     tagline: 'the operators manual', mode: 'docs' };
   const title = page.title === cfg.tagline
@@ -383,6 +384,10 @@ l.href="/assets/fonts/"+f;document.head.appendChild(l);});})();
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${cfg.baseUrl}${cfg.ogImage}">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="${esc(url)}">
+<link rel="icon" type="image/png" href="${cfg.icon}">
+<link rel="manifest" href="${cfg.manifest}">
 <link rel="alternate" type="application/json" href="${esc(page.path || '/')}${sep}format=json" title="this page as json">
 <link rel="alternate" type="text/plain" href="${esc(page.path || '/')}${sep}format=txt" title="this page as plain text">
 <link rel="alternate" type="application/json" href="/api/manifest.json" title="projects manifest">

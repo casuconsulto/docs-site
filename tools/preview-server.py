@@ -204,6 +204,10 @@ def layout(page, prefix):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s/assets/og-image.png">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="%s">
+<link rel="icon" type="image/png" href="%s/assets/apple-touch-icon.png">
+<link rel="manifest" href="%s/assets/manifest.webmanifest">
 <link rel="alternate" type="application/json" href="%s%s%sformat=json" title="this page as json">
 <link rel="alternate" type="text/plain" href="%s%s%sformat=txt" title="this page as plain text">
 <link rel="alternate" type="application/json" href="%s/api/manifest.json" title="projects manifest">
@@ -233,6 +237,7 @@ this page as <a href="%s%s%sformat=json">json</a> ·
 </body>
 </html>""" % (esc(title), esc(desc), esc(url), esc(title), esc(desc), BASE_URL,
               esc(title), esc(desc), BASE_URL,
+              esc(url), p, p,
               p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p, p, p, p, p,
               WIKI_URL, p, body,
               p, page.get("path", "/"), sep, p, page.get("path", "/"), sep, p, p, p)

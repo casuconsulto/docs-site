@@ -1,0 +1,50 @@
+{
+ "embed": {
+  "declarations": [
+   {
+    "applies_to": [
+     "docs"
+    ],
+    "web": true,
+    "entry": "api/_lib.js",
+    "rendered_entry": "embed/docs-home.html",
+    "image_asset": "assets/og-image.png",
+    "favicon_asset": "assets/apple-touch-icon.png",
+    "manifest_asset": "assets/manifest.webmanifest",
+    "identity": {
+     "title": "docs.casuconsulto.click — the operators manual",
+     "description": "the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.",
+     "canonical_url": "https://docs.casuconsulto.click/",
+     "image": "https://docs.casuconsulto.click/assets/og-image.png",
+     "image_alt": "docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black",
+     "twitter_card": "summary_large_image",
+     "theme_color": "#07080a",
+     "favicon": "/assets/apple-touch-icon.png",
+     "manifest": "/assets/manifest.webmanifest"
+    }
+   },
+   {
+    "applies_to": [
+     "wiki"
+    ],
+    "web": true,
+    "entry": "api/_lib.js",
+    "rendered_entry": "embed/wiki-home.html",
+    "image_asset": "assets/og-wiki.png",
+    "favicon_asset": "assets/apple-touch-icon-wiki.png",
+    "manifest_asset": "assets/manifest-wiki.webmanifest",
+    "identity": {
+     "title": "wiki.casuconsulto.click — the living wiki",
+     "description": "the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.",
+     "canonical_url": "https://wiki.casuconsulto.click/",
+     "image": "https://wiki.casuconsulto.click/assets/og-wiki.png",
+     "image_alt": "wiki.casuconsulto.click — the living wiki, glitch halftone in neon green pink and cyan on black",
+     "twitter_card": "summary_large_image",
+     "theme_color": "#07080a",
+     "favicon": "/assets/apple-touch-icon-wiki.png",
+     "manifest": "/assets/manifest-wiki.webmanifest"
+    }
+   }
+  ]
+ }
+}

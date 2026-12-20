@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- casu themes boot snippet: paste inline in <head>, before theme css. contract: CONTRACT.md in ozmos343/themes. regenerate when definitions change. -->
+<script data-host="docs" data-default-theme="playa" data-fonts="gohu,bigblueterm,shuretechmono,system,proggyclean,3270,lekton,daddytimemono,hack,fantasquesansm,mononoki,heavydata,departuremono,monoid">
+/* casu themes — pre-paint boot snippet. paste inline in <head>,
+ * before any stylesheet that cares about the theme. reads the
+ * casu-theme cookie (CONTRACT.md, ozmos343/themes) and sets
+ * data-theme / data-palette / data-font on <html> before first
+ * paint. local and synchronous on purpose: it must never wait on
+ * the network. it never writes the cookie.
+ *
+ * theme-enter (CONTRACT.md "animation slots"): if the resolved
+ * theme has an enter slot, boot adds .theme-enter to <html>
+ * right after data-theme, still pre-paint, so the saved theme
+ * enters on load and the first frame (fill: backwards) is the
+ * painted frame — no flash of un-entered page, then animation.
+ * stillness themes get no class. the casu:theme-enter event and
+ * the removal arming (body animationend, or duration+delay+50ms
+ * timeout) wait for DOMContentLoaded: in <head> there is no body
+ * to listen on and no page script has run yet, but deferred
+ * scripts run before DOMContentLoaded, so listeners exist by
+ * then. the timeout runs from DOMContentLoaded, so the class can
+ * outlive the animation by the parse gap; fill backwards makes
+ * that visually harmless. data-enter-boot marks this enter as
+ * boot's: if the selector plays a newer enter first it deletes
+ * the marker, and boot's removal then leaves the class alone.
+ *
+ * config rides on the script tag itself:
+ *   <script data-host="dashboard" data-default-theme="hub"
+ *           data-themes="hub,playa,terminal"
+ *           data-fonts="gohu,mononoki"> ...this snippet...
+ * (no closing tag in this comment on purpose: a literal one would
+ * terminate the script element the snippet is pasted into.)
+ * data-themes / data-fonts optional (default: whole catalogue).
+ * the boot map below is injected at generation time; regenerate
+ * when definitions change (build-vendored.mjs, or fetch
+ * /boot-snippet.txt from themes.casuconsulto.click and paste).
+ */
+(function () {
+  'use strict';
+  var BOOT = {"hub":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"phosphor":{"font":"gohu","palettes":["green","amber","white"],"defaultPalette":"green","enter":{"durationMs":1100,"delayMs":0}},"terminal":{"font":"mononoki","palettes":["afterglow","argonaut","atom","ayu-dark","ayu-light","ayu-mirage","batman","catppuccin-frappe","catppuccin-latte","catppuccin-macchiato","catppuccin-mocha","dracula","everforest-dark","everforest-light","gruvbox-dark","gruvbox-light","kanagawa","kanagawa-lotus","monokai","night-owl","nord","one-dark","one-light","oxocarbon","rose-pine","rose-pine-dawn","rose-pine-moon","solarized-dark","solarized-light","tango-dark","tokyo-night","tomorrow-night","tomorrow-night-bright","ubuntu"],"defaultPalette":"solarized-dark","enter":{"durationMs":900,"delayMs":0}},"bbs":{"font":"bigblueterm","palettes":["ansi","teal","magenta","mono","amber","green","white","c64"],"defaultPalette":"ansi","enter":{"durationMs":1100,"delayMs":0}},"classic":{"font":"system","palettes":[],"defaultPalette":null,"enter":{"durationMs":560,"delayMs":0}},"gameboy":{"font":"proggyclean","palettes":[],"defaultPalette":null,"enter":{"durationMs":480,"delayMs":0}},"c64":{"font":"shuretechmono","palettes":[],"defaultPalette":null,"enter":{"durationMs":1000,"delayMs":0}},"vhs":{"font":"hack","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"paper":{"font":"daddytimemono","palettes":[],"defaultPalette":null,"enter":{"durationMs":900,"delayMs":0}},"midnight":{"font":"lekton","palettes":[],"defaultPalette":null,"enter":null},"synthwave":{"font":"fantasquesansm","palettes":[],"defaultPalette":null,"enter":{"durationMs":900,"delayMs":0}},"studio":{"font":"hack","palettes":[],"defaultPalette":null,"enter":null},"helm":{"font":"3270","palettes":[],"defaultPalette":null,"enter":null},"playa":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":950,"delayMs":0}},"lsdj":{"font":"heavydata","palettes":[],"defaultPalette":null,"enter":{"durationMs":420,"delayMs":0}},"nanoloop":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":null},"renoise":{"font":"gohu","palettes":[],"defaultPalette":null,"enter":{"durationMs":800,"delayMs":0}},"fasttracker2":{"font":"proggyclean","palettes":[],"defaultPalette":null,"enter":{"durationMs":760,"delayMs":0}},"impulse":{"font":"3270","palettes":[],"defaultPalette":null,"enter":{"durationMs":620,"delayMs":0}},"protracker":{"font":"bigblueterm","palettes":[],"defaultPalette":null,"enter":{"durationMs":640,"delayMs":0}},"milky":{"font":"mononoki","palettes":[],"defaultPalette":null,"enter":null},"famitracker":{"font":"departuremono","palettes":[],"defaultPalette":null,"enter":null},"deflemask":{"font":"hack","palettes":[],"defaultPalette":null,"enter":{"durationMs":700,"delayMs":0}},"sunvox":{"font":"monoid","palettes":[],"defaultPalette":null,"enter":null}};
+  if (!BOOT) return;
+  var script = document.currentScript;
+  var cfg = (script && script.dataset) || {};
+  var offered = cfg.themes
+    ? cfg.themes.split(',').filter(function (id) { return BOOT[id]; })
+    : Object.keys(BOOT);
+  var fonts = cfg.fonts ? cfg.fonts.split(',') : null;
+  var fallback = (cfg.defaultTheme && BOOT[cfg.defaultTheme])
+    ? cfg.defaultTheme : offered[0];
+
+  var cookiePresent = false;
+  function readCookie() {
+    var prefix = 'casu-theme=';
+    var parts = document.cookie ? document.cookie.split(';') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (part.indexOf(prefix) === 0) {
+        cookiePresent = true;
+        try {
+          var state = JSON.parse(
+            decodeURIComponent(part.slice(prefix.length)));
+          return (state && state.v === 1) ? state : null;
+        } catch (e) {
+          return null;
+        }
+      }
+    }
+    return null;
+  }
+
+  // legacy prefs, applied for paint only when no cookie exists
+  // yet; the component adopts them into the cookie on mount. two
+  // shapes exist in the wild: dashboard localStorage
+  // muse-dash-prefs, and the older site-wide toggle key
+  // casuconsulto-theme ("light" / "dark" — gigglebitch and the
+  // hub-language properties; light maps to paper, dark to hub).
+  // the host's own shape wins: dashboard reads its prefs first,
+  // everyone else reads the toggle key first.
+  function readLegacyDash() {
+    try {
+      var raw = window.localStorage &&
+        window.localStorage.getItem('muse-dash-prefs');
+      if (!raw) return null;
+      var prefs = JSON.parse(raw);
+      if (!prefs || typeof prefs !== 'object') return null;
+      var state = { theme: null, palettes: {}, font: null,
+                    fontLock: false };
+      if (prefs.theme === 'random') {
+        // legacy random has no recorded roll: roll one for paint.
+        // the component adopts this same painted theme on mount,
+        // so paint and adopted state agree (no flash, no switch).
+        state.theme = offered[Math.floor(
+          Math.random() * offered.length)];
+      } else if (typeof prefs.theme === 'string' && BOOT[prefs.theme]) {
+        state.theme = prefs.theme;
+        if (typeof prefs.palette === 'string') {
+          state.palettes[prefs.theme] = prefs.palette;
+        }
+      }
+      if (prefs.fontOverride && typeof prefs.font === 'string') {
+        state.font = prefs.font;
+        state.fontLock = true;
+      }
+      return (state.theme || state.font) ? state : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readLegacyCasu() {
+    try {
+      var raw = window.localStorage &&
+        window.localStorage.getItem('casuconsulto-theme');
+      var theme = raw === 'light' ? 'paper'
+        : raw === 'dark' ? 'hub' : null;
+      if (!theme || offered.indexOf(theme) < 0) return null;
+      return { theme: theme, palettes: {}, font: null,
+               fontLock: false };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readLegacy() {
+    return cfg.host === 'dashboard'
+      ? (readLegacyDash() || readLegacyCasu())
+      : (readLegacyCasu() || readLegacyDash());
+  }
+
+  var cookieState = readCookie();
+  var state = cookieState ||
+    (cookiePresent ? null : readLegacy()) ||
+    { theme: null, palettes: {}, font: null, fontLock: false };
+
+  var themeId = (state.theme && offered.indexOf(state.theme) >= 0)
+    ? state.theme : fallback;
+  var theme = BOOT[themeId];
+  var root = document.documentElement;
+  if (themeId) root.dataset.theme = themeId;
+
+  if (theme && theme.palettes.length) {
+    var wanted = state.palettes && state.palettes[themeId];
+    root.dataset.palette =
+      (theme.palettes.indexOf(wanted) >= 0)
+        ? wanted : theme.defaultPalette;
+  } else {
+    delete root.dataset.palette;
+  }
+
+  var font = null;
+  if (state.fontLock && state.font &&
+      (!fonts || fonts.indexOf(state.font) >= 0)) {
+    font = state.font;
+  } else if (theme && (!fonts || fonts.indexOf(theme.font) >= 0)) {
+    font = theme.font;
+  }
+  if (font) root.dataset.font = font;
+  else delete root.dataset.font;
+
+  if (theme && theme.enter) {
+    root.classList.add('theme-enter');
+    root.dataset.enterBoot = themeId;
+    var enter = theme.enter;
+    var arm = function () {
+      document.dispatchEvent(new CustomEvent('casu:theme-enter', {
+        detail: { theme: themeId },
+      }));
+      var done = function () {
+        if (root.dataset.enterBoot !== themeId) return;
+        delete root.dataset.enterBoot;
+        root.classList.remove('theme-enter');
+        if (document.body) {
+          document.body.removeEventListener('animationend', onEnd);
+        }
+      };
+      var onEnd = function (e) {
+        if (e.target === document.body) done();
+      };
+      if (document.body) {
+        document.body.addEventListener('animationend', onEnd);
+      }
+      setTimeout(done, enter.durationMs + enter.delayMs + 50);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', arm);
+    } else {
+      arm();
+    }
+  }
+})();
+</script>
+<!-- font preload: paste inline in <head> right after the boot
+     snippet, before any stylesheet. generated by
+     tools/subset-fonts.py (ozmos343/themes); regenerate variants
+     with --print-preload --preload-base/--preload-extra. -->
+<script>
+(function(){var F={"gohu":"gohufont-uni-14.woff2","bigblueterm":"bigblueterm-regular-subset.woff2","shuretechmono":"shuretechmono-regular-subset.woff2","proggyclean":"proggyclean-regular-subset.woff2","3270":"3270-regular-subset.woff2","lekton":"lekton-regular-subset.woff2","daddytimemono":"daddytimemono-regular-subset.woff2","hack":"hack-regular-subset.woff2","fantasquesansm":"fantasquesansm-regular-subset.woff2","mononoki":"mononoki-regular-subset.woff2","heavydata":"heavydata-regular-subset.woff2","departuremono":"departuremono-regular-subset.woff2","monoid":"monoid-regular-subset.woff2"};
+var files=[],f=F[document.documentElement.dataset.font];
+if(f&&files.indexOf(f)<0)files.push(f);
+files.forEach(function(f){var l=document.createElement("link");
+l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";
+l.href="/assets/fonts/"+f;document.head.appendChild(l);});})();
+</script>
+<title>docs.casuconsulto.click — the operators manual</title>
+<meta name="description" content="the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.casuconsulto.click/">
+<meta property="og:site_name" content="docs.casuconsulto.click">
+<meta property="og:title" content="docs.casuconsulto.click — the operators manual">
+<meta property="og:description" content="the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.">
+<meta property="og:image" content="https://docs.casuconsulto.click/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="docs.casuconsulto.click — operators manual, glitch halftone in neon green pink and cyan on black">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="docs.casuconsulto.click — the operators manual">
+<meta name="twitter:description" content="the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.">
+<meta name="twitter:image" content="https://docs.casuconsulto.click/assets/og-image.png">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="https://docs.casuconsulto.click/">
+<link rel="icon" type="image/png" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<link rel="alternate" type="application/json" href="/?format=json" title="this page as json">
+<link rel="alternate" type="text/plain" href="/?format=txt" title="this page as plain text">
+<link rel="alternate" type="application/json" href="/api/manifest.json" title="projects manifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<!-- casu themes (dec 13 2026 rollout): vendored theme css after site.css so theme vars win; hosted selector is progressive enhancement. default playa = the face docs already wore. contract: CONTRACT.md in ozmos343/themes. -->
+<link rel="stylesheet" href="/assets/themes-docs.css">
+<link rel="stylesheet" href="https://themes.casuconsulto.click/selector.css">
+<script src="https://themes.casuconsulto.click/selector.js" defer></script>
+<script src="/assets/theme-selector.js" data-host="docs" data-default-theme="playa" defer></script>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar">
+<a class="brand" href="/">docs<span class="dot">.</span>casuconsulto<span class="dot">.</span>click</a>
+<nav>
+<a href="/">manual</a>
+<a href="https://wiki.casuconsulto.click/">wiki.casuconsulto.click</a>
+<a href="/api/manifest.json">manifest.json</a>
+<button id="themeToggle" type="button" aria-label="open the theme selector">◐ theme</button>
+</nav>
+</header>
+<main>
+<p class="kicker">an interactive hitchhiker's guide to oz's life and cognitive/operational ecosystem</p>
+<h1>the operators manual</h1>
+<p class="lede">the operators manual for oz's cognitive/operational ecosystem — an interactive hitchhiker's guide to the projects, the prose, the generated code docs, and the living wiki. server-rendered, dumb-client friendly: every page has a json and txt twin.</p>
+<p>here's the deal: oz builds an unreasonable number of systems, and
+every one of them eventually needs explaining to somebody — future oz,
+a collaborator, an agent waking up cold at 3am. this is where the
+explaining lives, so nobody has to reverse-engineer a deploy script
+from vibes and git blame. mechanism chapters written once, per-project
+reference generated from manifests and docstrings so it can't rot,
+prose hand-written in the house voice: seriously silly, because the
+serious stuff goes down easier that way and because boring
+documentation is documentation nobody reads, which is just a diary
+with extra steps.</p>
+<p>two sites, one system: this face (docs) is the operational story —
+how the ecosystem runs. the personal story — motifs, night packets,
+how oz runs — lives next door at
+<a href="https://wiki.casuconsulto.click/">wiki.casuconsulto.click</a>.
+sections cross-link both ways. family, not roommates.</p>
+<label class="search">filter sections
+<input id="section-search" type="search" placeholder="gigglebitch, irc, wake…" autocomplete="section-search">
+</label>
+<h2>projects</h2>
+<div class="cards" id="project-cards">
+<article class="card" data-search="gigglebitch-core the python glitch engine as an installable package: 29 effects, 20 blends, 4 detectors, 16 shipped ascii palettes, 77 shipped presets, and the dsl that ties them together — one line = one layer, max 20 layers.">
+<h3><a href="/projects/gigglebitch-core/">gigglebitch-core</a></h3>
+<p>the python glitch engine as an installable package: 29 effects, 20 blends, 4 detectors, 16 shipped ascii palettes, 77 shipped presets, and the dsl that ties them together — one line = one layer, max 20 layers.</p>
+<p class="badges"><span class="badge">documented</span> <span class="badge code">generated code docs</span> <a class="badge live" href="https://gigglebitch.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="etymography one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. force graph, 2d dasher-inspired continuous navigation, 3d waypoint spheres (parked).">
+<h3><a href="/projects/etymography/">etymography</a></h3>
+<p>one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. force graph, 2d dasher-inspired continuous navigation, 3d waypoint spheres (parked).</p>
+<p class="badges"><span class="badge">documented</span>  <a class="badge live" href="https://wordspace.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="bidipoqo / wake-trigger pub-sub wake system so scripts can trigger work in muse. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.">
+<h3><a href="/projects/bidipoqo/">bidipoqo / wake-trigger</a></h3>
+<p>pub-sub wake system so scripts can trigger work in muse. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.</p>
+<p class="badges"><span class="badge">documented</span>  <a class="badge live" href="https://bidipoqo.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="deployment budget + ingest how shipping works without eating vercel's 100-per-rolling-24h quota: three channels (vercel budgeted, ingest unbudgeted, preview on the cloudzy box), per-project allotments with borrowing argued out loud, one driver as the only sanctioned deploy path, shadow mode before the gate, and content/data/templates publishing as provenance-carrying bundles to our own infrastructure instead of whole-site uploads.">
+<h3><a href="/projects/deployment-budget/">deployment budget + ingest</a></h3>
+<p>how shipping works without eating vercel's 100-per-rolling-24h quota: three channels (vercel budgeted, ingest unbudgeted, preview on the cloudzy box), per-project allotments with borrowing argued out loud, one driver as the only sanctioned deploy path, shadow mode before the gate, and content/data/templates publishing as provenance-carrying bundles to our own infrastructure instead of whole-site uploads.</p>
+<p class="badges"><span class="badge">documented</span>  </p>
+</article>
+<article class="card" data-search="kinesys upload a track, get a kinetic-typography lyric video back. upload prepares the job (transcribe -&gt; align -&gt; stage); nothing renders until the playground's render button is hit.">
+<h3><a href="/projects/kinesys/">kinesys</a></h3>
+<p>upload a track, get a kinetic-typography lyric video back. upload prepares the job (transcribe -&gt; align -&gt; stage); nothing renders until the playground's render button is hit.</p>
+<p class="badges"><span class="badge">documented</span>  <a class="badge live" href="https://kinesys.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="tcpbot the irc bot ([0], formerly extendobot): plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. the model prose section — a full modular reference manual set, copied here verbatim.">
+<h3><a href="/projects/tcpbot/">tcpbot</a></h3>
+<p>the irc bot ([0], formerly extendobot): plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. the model prose section — a full modular reference manual set, copied here verbatim.</p>
+<p class="badges"><span class="badge">documented</span>  </p>
+</article>
+<article class="card" data-search="docs-site (this site) the operators manual itself. one catch-all vercel function dispatching to underscore-prefixed handlers, manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings. born documented.">
+<h3><a href="/projects/docs-site/">docs-site (this site)</a></h3>
+<p>the operators manual itself. one catch-all vercel function dispatching to underscore-prefixed handlers, manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings. born documented.</p>
+<p class="badges"><span class="badge">documented</span> <span class="badge code">generated code docs</span> <a class="badge live" href="https://docs.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="how i talk to the machine a field manual for working with an ai agent, extracted from how oz actually works with tacitus — explicitly not authoritative or canonical, it works for him, steal and adapt. directing not prompting, dictation over typing, alignment before work, staged autonomy, facts bank vs voice, one-line repair, pushback, verification, each with its shadow pattern. interlinked chapters plus worked examples (the inbox, job applications), a cheat sheet, and patterns oz actually runs. made to share with a beginner; the personal side lives on the wiki.">
+<h3><a href="/projects/how-i-talk-to-the-machine/">how i talk to the machine</a></h3>
+<p>a field manual for working with an ai agent, extracted from how oz actually works with tacitus — explicitly not authoritative or canonical, it works for him, steal and adapt. directing not prompting, dictation over typing, alignment before work, staged autonomy, facts bank vs voice, one-line repair, pushback, verification, each with its shadow pattern. interlinked chapters plus worked examples (the inbox, job applications), a cheat sheet, and patterns oz actually runs. made to share with a beginner; the personal side lives on the wiki.</p>
+<p class="badges"><span class="badge">documented</span>  <a class="badge live" href="https://docs.casuconsulto.click/projects/how-i-talk-to-the-machine/">live ↗</a></p>
+</article>
+</div>
+<h2>documentation pass pending</h2>
+<p>declared in the manifest, awaiting their documentation pass. the
+placeholder is honest: here's what it is, here's where it lives, the
+manual just hasn't gotten to it yet. a to-do list you can browse.</p>
+<div class="cards">
+<article class="card" data-search="player (la.playa) the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.">
+<h3><a href="/projects/player/">player (la.playa)</a></h3>
+<p>the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  <a class="badge live" href="https://tunes.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="dashboard the personal dashboard — 13 themes, manifest-driven sections planned. documentation pass pending.">
+<h3><a href="/projects/dashboard/">dashboard</a></h3>
+<p>the personal dashboard — 13 themes, manifest-driven sections planned. documentation pass pending.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  <a class="badge live" href="https://dashboard.casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="music the music library data behind la.playa — seed catalog, audio hosting, listen ids. documentation pass pending.">
+<h3><a href="/projects/music/">music</a></h3>
+<p>the music library data behind la.playa — seed catalog, audio hosting, listen ids. documentation pass pending.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  </p>
+</article>
+<article class="card" data-search="rng the random website generator. documentation pass pending.">
+<h3><a href="/projects/rng/">rng</a></h3>
+<p>the random website generator. documentation pass pending.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  </p>
+</article>
+<article class="card" data-search="projects hub casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api. documentation pass pending.">
+<h3><a href="/projects/hub/">projects hub</a></h3>
+<p>casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api. documentation pass pending.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  <a class="badge live" href="https://casuconsulto.click/">live ↗</a></p>
+</article>
+<article class="card" data-search="themes (central schema) the central theme schema — one json definition per theme (origin project, preferred font slug, 19 semantic color tokens, palettes as subset overrides, structure tokens carrying the reskin, reasoned escape hatch), generated to canonical or per-project adapter css and vendored at build time. global set: dashboard 13 + playa = 14; selectors segregate by origin project. operators-manual chapter pending — the repo readme (model + opt-in) and schema.md (token reference with evidence) are the source of truth meanwhile, and the chapter should link those rather than duplicating the token table.">
+<h3><a href="/projects/themes/">themes (central schema)</a></h3>
+<p>the central theme schema — one json definition per theme (origin project, preferred font slug, 19 semantic color tokens, palettes as subset overrides, structure tokens carrying the reskin, reasoned escape hatch), generated to canonical or per-project adapter css and vendored at build time. global set: dashboard 13 + playa = 14; selectors segregate by origin project. operators-manual chapter pending — the repo readme (model + opt-in) and schema.md (token reference with evidence) are the source of truth meanwhile, and the chapter should link those rather than duplicating the token table.</p>
+<p class="badges"><span class="badge pending">documentation pass pending</span>  </p>
+</article>
+</div>
+<h2>the other house</h2>
+<article class="card" data-search="living wiki entries branches journal motifs identity personal vibes">
+<h3><a href="https://wiki.casuconsulto.click/">the living wiki ↗</a></h3>
+<p>19 branches, 208 readable entries of
+personal documentation — the vibes division. if docs is the engine
+room, the wiki is the captain's log, except the captain keeps
+rewriting the log while the ship is moving and occasionally documents
+the documenting.</p>
+<p class="badges"><a class="badge live" href="https://wiki.casuconsulto.click/">browse ↗</a>
+<a class="badge" href="/api/wiki.json">wiki index json</a></p>
+</article>
+<p class="small">machine-readable front door: <a href="/api/manifest.json">/api/manifest.json</a>.
+every page on this site answers <code>?format=json</code> and <code>?format=txt</code>,
+because dumb clients are clients too.</p>
+</main>
+<footer>
+<p>the operators manual — server-rendered, js is only an enhancement.
+this page as <a href="/?format=json">json</a> ·
+<a href="/?format=txt">txt</a> ·
+<a href="/api/manifest.json">manifest</a> · <a href="/api/wiki.json">wiki index</a></p>
+</footer>
+<script src="/assets/enhance.js" defer></script>
+</body>
+</html>
