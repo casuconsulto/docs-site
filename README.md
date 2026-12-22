@@ -1,183 +1,140 @@
-# docs-site — docs + wiki, two sites one system
+# docs-site
 
-an interactive hitchhiker's guide to oz's life and cognitive/operational
-ecosystem, a living documentation system, the living wiki all grown up
-and now legally allowed to operate heavy machinery. foundation built
-overnight Dec 11, 2026, because apparently sleep is just a deploy window
-with worse tooling. repo: https://github.com/ozmos343/docs-site
-(public; manifest repo fields link to github the same way — local paths
-are useless to a public reader, oz Dec 11 2026, and also a great way to
-dox your own directory structure for no benefit).
+one codebase that serves two websites about oz's projects and life
+under casuconsulto.click (oz's personal domain; "casu" is the name
+for the tooling/infrastructure around his projects):
 
-**two faces (oz, Dec 11 2026):** docs.casuconsulto.click = technical /
-operational documentation (the operators manual, for when the machine is
-on fire and the fire has a runbook). wiki.casuconsulto.click
-= personal, vibes-oriented documentation about oz's life (the living
-wiki, for when the operator is the thing on fire). one repo, one router, one data layer; `site.json` mode (or
-`SITE_MODE` env) decides which face a deployment serves — janus, but
-config-driven. manifest entries
-carry `wiki_slug` / `docs_slug` cross-links, rendered both ways; docs
-answers `/wiki/*` with a signpost preserving deep links, because a 404
-is just a signpost that gave up.
+- **https://docs.casuconsulto.click** — technical/operational
+  documentation: a manual for each project, generated code
+  reference, and handbook chapters on how the work gets done.
+- **https://wiki.casuconsulto.click** — the "living wiki": personal,
+  less formal documentation of oz's life and ideas, organized into
+  branches of entries.
 
-**voice rule:** written prose is seriously silly, casu consulto absurdist
-energy, humor first-class, vulnerability and maximal authenticity,
-lowercase except proper nouns. dry boilerplate is fine for generated
-reference; the written voice is never boring. accuracy first in
-generated reference; voice lives in intros, section prose, rationale.
-the joke is load-bearing or it isn't there — decorative whimsy gets
-evicted, structural whimsy gets a parking spot.
+both faces share one router, one data layer, and one theme system.
+which face a deployment serves is decided by `site.json` (`mode`:
+`docs` or `wiki`), overridable with the `SITE_MODE` environment
+variable. entries cross-link between the faces (`wiki_slug` /
+`docs_slug` in the manifest); the docs face answers `/wiki/*` with a
+signpost page that preserves deep links to the wiki.
 
-## shape
+history/design notes: [docs/history.md](docs/history.md).
 
-- **one vercel function.** `api/router.js` — every url rewrites to it with
-  `?path=`, it dispatches to underscore-prefixed handlers (`_home`,
-  `_project`, `_wiki`, `_data`, plus `_lib`/`_store`). one function to
-  rule them all, which is either elegant or a hostage situation
-  depending on how the debugging is going. same router pattern
-  as the projects hub bouncer, so the ssr kit can absorb it as a route
-  table. server-rendered html, full content on arrival, js enhancement
-  only (search filter) — the page shows up already knowing things,
-  like a guest who read the group chat. every page answers `?format=json` / `?format=txt`
-  and links them via `rel=alternate` + footer — dumb clients welcome,
-  they are honestly our favorite kind.
-- **manifest-driven.** `manifest.json` declares each project (name, slug,
-  description, prose location, endpoints, generated-docs location). index
-  and sections render from it. adding a project = manifest entry + prose.
-  no manifest entry, no project; the manifest is the bouncer and it does
-  not care how famous your repo thinks it is.
-- **generated code docs.** `tools/extract_docs.py` pulls docstrings from
-  source (python via `ast`, js via jsdoc) into
-  `content/generated/<slug>.json`. seeded with gigglebitch-core (real
-  project) and this site's own code (born documented, 46/46 — the
-  cobbler's children, for once, have shoes, and the shoes have docstrings).
-- **prose.** `content/prose/` — tcpbot's reference manuals are the model
-  section (copied, originals untouched); seed prose for the rest.
-  `content/prose/deployment-budget.md` is the mechanism chapter for the
-  deployment budget + ingest systems (three channels, allotments and
-  borrowing, the driver, shadow mode, bundles, runbook), linking the
-  specs in ozmos343/deploy-budget rather than forking them, because two
-  copies of the truth is just a lie with a sibling.
-  `content/prose/how-i-talk-to-the-machine/` is the handbook chapter set
-  (index + 15 interlinked chapters: directing not prompting, dictation, alignment,
-  staged autonomy, facts vs voice, worked examples, cheat sheet, and
-  patterns i actually run — field notes, explicitly non-canonical), built
-  from how oz works with tacitus and made to share with a beginner;
-  docs primary, wiki `methods` branch cross-linked. tests:
-  `node tests/test-handbook.js` (manifest, rendering, link integrity,
-  router smoke) and `python3 tests/test_preview.py` (preview shim).
-  yes, the documentation has tests. no, that is not a cry for help,
-  it is how the links stay un-broken.
-- **casu themes.** both faces carry the shared theme selector
-  (dec 13 2026 rollout): boot snippet inline in `api/_lib.js`
-  layout (data-host follows the face), vendored
-  `assets/themes-docs.css` (all 14 themes via the docs adapter in
-  ozmos343/themes), hosted selector from themes.casuconsulto.click,
-  `◐ theme` button in the topbar. default theme playa — the
-  black/green/pink/cyan face docs already wore. regenerate with
-  `python3 tools/build-themes.py`; contract is CONTRACT.md in the
-  themes repo. tests: `node tests/test-theme-adoption.mjs`.
-- **living wiki.** `content/wiki.json` migrated by `tools/migrate_wiki.py`
-  from the living-wiki-explorer dataset (copy, never a move — archaeology
-  rules, we do not loot the tomb): 19 branches,
-  208 entries with full bodies. the explorer's static entry pages + plates
-  did not migrate in this pass.
+## what it does
 
-## regenerate (internal: runs against oz's local checkouts)
+- **manifest-driven project manual.** `manifest.json` declares each
+  documented project (name, slug, description, prose location,
+  endpoints, generated-docs location — 15 projects at present). the
+  index and section pages render from it; adding a project means a
+  manifest entry plus prose, no new code.
+- **written prose.** `content/prose/` holds hand-written manuals per
+  project, including a chapter set on deployment mechanics
+  (`deployment-budget.md`) and `how-i-talk-to-the-machine/`, a
+  handbook on directing AI agents, written to share with beginners.
+- **generated code reference.** `tools/extract_docs.py` pulls
+  docstrings from source code (Python via `ast`, JavaScript via
+  JSDoc comments) into `content/generated/<slug>.json`, rendered as
+  `/projects/<slug>/code/` pages.
+- **living wiki.** `content/wiki.json` is the wiki dataset: 19
+  branches of entries with full text bodies, served as branch and
+  entry pages on the wiki face.
+- **machine-readable twins.** every HTML page also answers
+  `?format=json` and `?format=txt`, linked via `rel=alternate` and
+  the footer, and there are JSON endpoints (`/api/manifest.json`,
+  `/api/projects/<slug>.json`, `/api/generated/<slug>.json`,
+  `/api/wiki.json`, `/api/wiki/entry/<id>.json`). plain-text and
+  script clients are first-class readers here.
+- **shared themes.** both faces carry the casuconsulto theme
+  selector (a set of visual themes shared across oz's sites);
+  `assets/themes-docs.css` is the vendored stylesheet for this site.
 
-```bash
-python3 tools/extract_docs.py gigglebitch-core ~/workspace/gigglebitch-core/gigglebitch --ext py
-python3 tools/extract_docs.py docs-site . --ext js,py
-python3 tools/migrate_wiki.py   # refresh wiki copy from the explorer dataset
-python3 tools/make_og.py        # og image + touch icon (deterministic)
-python3 tools/build-themes.py   # assets/themes-docs.css from ozmos343/themes
-```
+pages are server-rendered HTML with full content on arrival;
+JavaScript only enhances (search filtering, theme switching).
 
-new generated project: run the extractor, add the manifest `generated`
-path, add one static `require` line in `api/_store.js` (dynamic requires
-don't bundle — see the comment there; the bundler is a picky eater and
-dynamic requires are not on the menu).
+## how it works
 
-## preview
+a single serverless function, `api/router.js`, receives every URL
+(`vercel.json` rewrites all non-asset paths to it with `?path=`) and
+dispatches to handler modules beside it:
 
-preview-first (oz, Dec 11 2026): iterate on the cloudzy preview
-environment, production is a deliberate batched release, not a reflex.
-deploys go through the deployment driver — no hand-staged copies, no
-deploy scripts, the driver is the only door and it keeps a ledger of
-who walked through it:
+- `_home.js` — manual index
+- `_project.js` — project sections, prose manuals, code reference
+- `_wiki.js` — wiki home/branch/entry pages and the docs-face signpost
+- `_data.js` — the JSON endpoints
+- `_lib.js`, `_store.js` — shared layout/rendering and data loading
+
+routes: docs face serves `/`, `/projects/<slug>/`,
+`/projects/<slug>/prose/<file>`, `/projects/<slug>/code/`; wiki face
+serves `/`, `/<branch>/`, `/entry/<id>/`.
+
+one bundling constraint worth knowing: data files are loaded with
+static `require()` calls in `api/_store.js` because the deploy
+bundler only includes files it can see literally. adding a generated
+project means the extractor run, a manifest `generated` path, and
+one static require line there.
+
+## structure
+
+- `api/` — the router and its handlers (above)
+- `content/prose/` — hand-written manuals and handbook chapters
+- `content/generated/` — generated code-reference JSON
+- `content/wiki.json` — living-wiki dataset
+- `manifest.json` — the project manifest both faces render from
+- `site.json` — which face this deployment serves (`docs`/`wiki`)
+- `assets/` — stylesheets, theme assets, icons, social-preview images
+- `embed/` — static embed snapshots of each face's home page
+- `tools/` — content generators and the preview server (below)
+- `tests/` — manifest/rendering/link/router/theme/preview tests
+
+## run / regenerate
+
+there is no package install; the site is plain Node.js serverless
+code plus Python tooling. the test suite runs directly:
 
 ```bash
-~/workspace/deploy-budget/driver/deploy.py docs --channel preview \
-  --what "..." --verified "..."
+node tests/test-handbook.js        # manifest, rendering, links, router smoke
+node tests/test-theme-adoption.mjs # theme selector wiring
+python3 tests/test_preview.py      # preview server
 ```
 
-that ships the docs face to docs.preview.casuconsulto.click (the wiki
-face's registered preview host is wiki.preview.casuconsulto.click —
-but see the wiki caveat under deploy, it applies here too). a preview
-deploy counts as successful only when the driver-minted token is
-observed live at `/.deploy-token` on the preview surface; a green
-command with no token is a rumor, not a deploy. under the hood the
-driver stages the production file set (`api/ assets/ content/ manifest.json
-site.json vercel.json`), rsyncs to `/srv/preview/docs/dist/` on the box,
-restarts `preview-docs.service`, ensures the caddy handles, and
-curl-verifies the handbook chapter. the box has no node, so
-`tools/preview-server.py` (stdlib python, port 8011; trackist holds
-8010) ports the docs face of `api/router.js` — python in a node costume,
-doing an extremely committed impression — home, sections, prose
-manuals, code reference, wiki signpost, `/api/*` json, txt/json twins,
-static assets — prefix-aware (`/docs` canonical on
-preview.casuconsulto.click, `/preview/docs` legacy on
-cloud.casuconsulto.click), root-relative links rewritten under the
-prefix, og:url canonical production, `x-robots-tag: noindex` on every
-response, because preview is a rehearsal and search engines do not get
-invited to rehearsals. the shim is preview-only scaffolding, never in the production
-deploy set. shape formalized in trackist `docs/preview-environment.md`.
+regenerating content (the extractor reads a local checkout of the
+project being documented):
+
+```bash
+python3 tools/extract_docs.py <slug> <path-to-checkout> --ext py    # or js,py
+python3 tools/extract_docs.py docs-site . --ext js,py               # this site itself
+python3 tools/migrate_wiki.py    # refresh content/wiki.json from its source dataset
+python3 tools/make_og.py         # social-preview image + touch icon
+python3 tools/build-themes.py    # assets/themes-docs.css from the themes repo
+```
+
+for a local preview without the serverless platform,
+`tools/preview-server.py` is a standard-library Python port of the
+router (both faces, JSON/text twins, static assets):
+
+```bash
+python3 tools/preview-server.py --root . --port 8011 --mode docs
+# or --mode wiki for the wiki face
+```
 
 ## deploy
 
-vercel projects `docs` and `wiki`, scope `ozmos`, same code, two faces,
-one codebase having an identity it can actually sustain. production
-deploys go through the deployment driver, preview-first and batched —
-direct vercel cli deploys and hand-staged temp dirs are retired, the
-driver's registry manifest already knows the deploy set
-(`api/ assets/ content/ manifest.json site.json vercel.json`) and the
-linkage for both projects is kept in this repo (`.vercel-docs/`,
-`.vercel-wiki/`):
+production is two Vercel projects (`docs` and `wiki`) running this
+same code with different `site.json` modes. deploys go through oz's
+internal deployment driver, preview first: changes land on a preview
+host (docs.preview.casuconsulto.click /
+wiki.preview.casuconsulto.click) and production is a deliberate,
+batched release. a deploy counts as successful only when the
+driver-minted token is observed live at `/.deploy-token` on the
+deployed surface. the production file set is `api/ assets/ content/
+manifest.json site.json vercel.json`; the preview server is
+preview-only scaffolding and is never in it.
 
-```bash
-~/workspace/deploy-budget/driver/deploy.py docs \
-  --what "..." --why-prod "..." --verified "..."
-```
+## notes
 
-`--what` says what ships, `--why-prod` says why production now instead
-of the batch, `--verified` says what was actually checked — three small
-confessions that keep future-us from having to do forensics. success
-means the driver-minted token observed live at `/.deploy-token` on
-docs.casuconsulto.click; anything less is unverified, however cheerful
-the terminal looked.
-
-the wiki face is registered as slug `wiki` (wiki.casuconsulto.click,
-preview wiki.preview.casuconsulto.click), but with a caveat that is
-load-bearing: the wiki copy needs `site.json` mode flipped to
-`wiki`, and the driver does not flip it yet — so wiki deploys manually
-until then. do not let the driver ship the docs face wearing a wiki
-name tag; that is exactly the kind of two-faces mixup this whole repo
-exists to prevent. curl-verify after: docs `/`, a project section,
-`/projects/gigglebitch-core/code/`, `/wiki/` signpost,
-`/assets/og-image.png`; wiki `/`, a branch, an entry,
-`/assets/og-wiki.png` (200, image/png, 1200x630).
-
-live tonight (Dec 11, 2026, pre-dns): docs face
-https://docs-sooty-one-21.vercel.app · wiki face
-https://wiki-six-iota.vercel.app — both curl-verified (index, project
-section, tcpbot prose, generated code docs, wiki branch + entry,
-json/txt twins, og images 200 image/png 1200x630, cross-links both
-ways). note: wiki.casuconsulto.click currently points at the
-living-wiki-explorer project — moving it to the new wiki face is oz's
-call, not done tonight. (that was the state on the night; the paragraph
-stays as the birth certificate, not as a status page.)
-
-## waiting on oz
-
-- documentation pass for player/dashboard/music/rng/hub (manifest
-  placeholders are in, holding the seats like coats on chairs), and prose expansion for the seed sections.
+- written prose here is deliberately informal — seriously silly,
+  lowercase except proper nouns — while generated reference aims for
+  plain accuracy. that split is intentional, not drift.
+- some manifest sections are placeholders awaiting their
+  documentation pass; the manifest is the source of truth for what
+  exists.
