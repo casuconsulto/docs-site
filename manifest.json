@@ -63,6 +63,36 @@
    "docs_slug": "bidipoqo"
   },
   {
+   "description": "the queryable margin: site-wide annotation and dialectic layer. oz pins a place where thinking is owed, the discourse happens in chat, what publishes is a living summary with append-only turn history. raw discussion stays in chat; visitor commentary is retained private and integrated by hand, never a comment section.",
+   "endpoints": [
+    {
+     "label": "api base",
+     "url": "https://api.casuconsulto.click/discourse"
+    },
+    {
+     "label": "health",
+     "url": "https://api.casuconsulto.click/discourse/health"
+    },
+    {
+     "label": "manifest",
+     "url": "https://api.casuconsulto.click/discourse/manifest.json"
+    },
+    {
+     "label": "index json",
+     "url": "https://api.casuconsulto.click/discourse/index.json"
+    }
+   ],
+   "generated": null,
+   "live": "https://api.casuconsulto.click/discourse",
+   "name": "discourse",
+   "prose": "content/prose/discourse.md",
+   "repo": "casuconsulto/discourse-api",
+   "slug": "discourse",
+   "status": "documented",
+   "wiki_slug": "agent-projects",
+   "docs_slug": "discourse"
+  },
+  {
    "description": "how shipping works without eating vercel's 100-per-rolling-24h quota: three channels (vercel budgeted, ingest unbudgeted, preview on the cloudzy box), per-project allotments with borrowing argued out loud, one driver as the only sanctioned deploy path, shadow mode before the gate, and content/data/templates publishing as provenance-carrying bundles to our own infrastructure instead of whole-site uploads.",
    "endpoints": [
     {
