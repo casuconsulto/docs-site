@@ -28,10 +28,14 @@ honestly not built yet.
 
 - base: `https://api.casuconsulto.click/discourse`
 - `GET /discourse/health` → ok, 1 public discourse.
-- `GET /discourse/manifest.json` → version 1.0, statuses and turn kinds
+- `GET /discourse/manifest.json` → version 1.1, statuses and turn kinds
   declared, endpoint map included. dumb clients welcome: index and
   single-discourse reads have json and txt twins, no javascript
   required anywhere.
+- the cads journal-attach fix landed dec 21, 2026: journal payloads
+  attach to existing entries, entry 21's journal migrated onto entry
+  20 and entry 21 is a `merged_into=20` tombstone (entries count 42
+  at the live check). the link-note hack is retired.
 - the founding instance is **public and open**: slug
   `ritual-memory-no-craving`, attached to `cads/entry/20`, revision 1,
   six curated turns across three beats, commentary enabled. it was
@@ -92,6 +96,8 @@ chat, and therefore never on this page):
 |---|---|
 | `GET /discourse/pins` | pin queue, oldest first — "next pin" is a complete sentence |
 | `GET /discourse/commentary/queue` | visitor commentary queue |
+| `POST /discourse/commentary/sweep` | group unprocessed commentary into per-discourse drafts (landed dec 21) |
+| `GET /discourse/commentary/drafts` · `/<id>` | drafted integrations awaiting oz approval; `PUT` to edit, `POST .../approve` / `.../decline` to decide |
 | `GET /discourse/<id>/revisions.json` | full revision snapshots |
 | `POST /discourse` | create / pin, private by default |
 | `PUT /discourse/<id>` | revise summary/sections/status/subject; bumps revision, retains prior |
@@ -125,10 +131,22 @@ be integrated into the summary with attribution, the raw text is
 retained privately and never published as-is. submissions are
 length-capped (4000 chars), rate-limited per ip, honeypotted, and
 crisis-keyword submissions are flagged needs-attention so they sort to
-the top of the queue instead of waiting for a batch. integration is
-manual: tacitus drafts, oz approves, the commentary is marked
-integrated / held / declined so nothing silently vanishes. raw
-commentary is never served publicly by the api, full stop.
+the top of the queue instead of waiting for a batch. as of dec 21,
+2026 the processing sweep is live: `POST /discourse/commentary/sweep`
+groups unprocessed commentary by discourse into drafts (proposed
+summary + attributed visitor turns), and a cron
+(`discourse-commentary-sweep`, daily ~13:52 america/chicago) runs it
+and digests to the discourse side chat, quiet when empty. a draft
+changes nothing public. integration still requires explicit oz
+approval (`confirm` + named approver; the bearer token alone is not
+approval), approval lands the revision and visitor turns and marks
+the commentary integrated with the revision it landed in, declining
+holds it — nothing silently vanishes, nothing auto-publishes, ever.
+needs-attention commentary bypasses drafting entirely and leads the
+digest, for a human, promptly: it is a person, not content. how much
+more promptly than the daily digest it should surface is an open oz
+ruling (crisis cadence). raw commentary is never served publicly by
+the api, full stop.
 
 ## redaction and privacy
 
@@ -154,9 +172,12 @@ required; js may enhance, never gate.
 or slow, the property renders without the discourse. a summary layer
 must never take a property down with it. per-consumer last-good
 snapshot plus stale-while-revalidate is the standing shape. the
-fragment is proven live; wiring a specific property page to
-fetch-and-include it is per-property work, and the daily cad-pems ssr
-wiring is still owed — do not claim an embed that is not on a page.
+fragment is proven live, and as of dec 21, 2026 the first consumer
+is wired: daily cad-pems ssr-embeds it (exactly 1 discourse fragment
+on the live page, driver token verified prod). still owed: the hub
+cad-pems copy has drifted and needs the same wiring mirrored, and
+oz's phone check of the embed at 390px. other properties remain
+per-property work — do not claim an embed that is not on a page.
 
 ## deploy and run
 
@@ -173,18 +194,29 @@ contract tests live in the repo (`python3 -m unittest discover -s
 tests`): create/revise/publish/unpublish, by-subject and alias
 resolution, redaction, private-invisibility, fragment rendering.
 
-## honest edges (not landed, do not claim)
+## honest edges (owed / blocked, do not claim)
 
-- visitor commentary is stored, flagged, and queued; the scheduled
-  processing sweep and side-chat mirroring are a later phase.
-  integration today is manual, by tacitus, with oz approving.
-- embedding is proven at the fragment level; no consuming property
-  page ssr-wires it yet (daily cad-pems wiring owed).
-- the cads journal-attach fix from the spec (attach a journal payload
-  to an existing entry) is a separate careful pass, still owed.
+landed dec 21, 2026 (oz "go"): the commentary sweep + drafts +
+explicit oz approval gate with its daily cron, the daily cad-pems
+embed, the cads journal-attach + entry 21→20 migration, and this
+docs entry itself. what remains:
+
+- side-chat mirroring of raw commentary is **blocked**, precisely:
+  the chat tooling can send an instruction to a side chat's agent,
+  but cannot create a side chat or post verbatim data — and routing
+  untrusted visitor text through an instruction channel is exactly
+  the injection shape this pipeline must not have. interim: raw
+  commentary retained in the database, sweep digest (raw quoted as
+  data, grouped by discourse) delivered to the existing discourse
+  side chat. a digest is not per-discourse mirroring, and is labeled
+  as such until a data-shaped mechanism exists.
+- hub cad-pems copy drift: mirror the daily embed wiring there.
+- oz phone check: the daily embed at 390px on his device.
+- crisis cadence: oz ruling on needs-attention surfacing beyond
+  bypassing drafts and leading the daily digest.
 - open questions in the spec stay open until oz rules: public revision
   history depth, subject-type governance, approval granularity for
-  trivial revisions, pin visibility, commentary cadence and withdrawal.
+  trivial revisions, pin visibility, commentary withdrawal.
 
 the margin is queryable now. the thinking still has to happen in the
 room.
