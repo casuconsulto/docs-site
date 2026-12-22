@@ -1,8 +1,7 @@
 /**
  * @module _home
  * The manual's front page: what this is, the manifest-driven project
- * index (documented sections first, documentation-pending placeholders
- * after), and the living-wiki doorway. The search box filters the index
+ * index (documented sections first), and the living-wiki doorway. The search box filters the index
  * client-side as pure enhancement — with js off, the full index is just
  * there, which is the correct failure mode for a manual.
  */
@@ -21,8 +20,7 @@ const store = require('./_store');
 const projectCard = (p) => {
   const pending = p.status !== 'documented';
   const badges = [
-    pending ? '<span class="badge pending">documentation pass pending</span>'
-      : '<span class="badge">documented</span>',
+    pending ? '' : '<span class="badge">documented</span>',
     p.generated ? '<span class="badge code">generated code docs</span>' : '',
     p.live ? `<a class="badge live" href="${esc(p.live)}">live ↗</a>` : '',
   ].join(' ');
@@ -66,14 +64,7 @@ sections cross-link both ways. family, not roommates.</p>
 </label>
 <h2>projects</h2>
 <div class="cards" id="project-cards">
-${documented.map(projectCard).join('\n')}
-</div>
-<h2>documentation pass pending</h2>
-<p>declared in the manifest, awaiting their documentation pass. the
-placeholder is honest: here's what it is, here's where it lives, the
-manual just hasn't gotten to it yet. a to-do list you can browse.</p>
-<div class="cards">
-${pending.map(projectCard).join('\n')}
+${[...documented, ...pending].map(projectCard).join('\n')}
 </div>
 <h2>the other house</h2>
 <article class="card" data-search="living wiki entries branches journal motifs identity personal vibes">

@@ -472,8 +472,7 @@ def resolve_page_wiki(store, parts):
 
 def project_card(p):
     pending = p["status"] != "documented"
-    badges = ['<span class="badge pending">documentation pass pending</span>' if pending
-              else '<span class="badge">documented</span>']
+    badges = [] if pending else ['<span class="badge">documented</span>']
     if p.get("generated"):
         badges.append('<span class="badge code">generated code docs</span>')
     if p.get("live"):
@@ -516,13 +515,6 @@ sections cross-link both ways. family, not roommates.</p>
 <div class="cards" id="project-cards">
 %s
 </div>
-<h2>documentation pass pending</h2>
-<p>declared in the manifest, awaiting their documentation pass. the
-placeholder is honest: here's what it is, here's where it lives, the
-manual just hasn't gotten to it yet. a to-do list you can browse.</p>
-<div class="cards">
-%s
-</div>
 <h2>the other house</h2>
 <article class="card" data-search="living wiki entries branches journal motifs identity personal vibes">
 <h3><a href="https://wiki.casuconsulto.click/">the living wiki ↗</a></h3>
@@ -538,8 +530,7 @@ the documenting.</p>
 every page on this site answers <code>?format=json</code> and <code>?format=txt</code>,
 because dumb clients are clients too.</p>""" % (
         esc(store.manifest["site"]["description"]),
-        "\n".join(project_card(p) for p in documented),
-        "\n".join(project_card(p) for p in pending),
+        "\n".join(project_card(p) for p in documented + pending),
         len(branches), readable)
     text = "\n".join(
         ["the operators manual — docs.casuconsulto.click",
@@ -581,10 +572,6 @@ def project_page(store, slug, prose_file=None):
     parts = ['<p class="kicker"><a href="/">manual</a> / projects</p>',
              "<h1>%s</h1>" % esc(p["name"]),
              '<p class="lede">%s</p>' % esc(p["description"])]
-    if pending:
-        parts.append('<p class="notice">documentation pass pending — this section is a placeholder '
-                     'declaring the project in the manifest. prose and generated code docs land '
-                     'when the pass reaches it.</p>')
     parts.append('<ul class="meta">%s</ul>' % "".join(meta))
     if p.get("wiki_slug"):
         parts.append('<aside class="notice"><p class="kicker">the vibes version</p><p>this section '
@@ -616,7 +603,7 @@ def project_page(store, slug, prose_file=None):
                         generated["stats"]["documented"], esc(slug)))
     text = "\n".join(["%s — /projects/%s/" % (p["name"], slug), p["description"], "",
                       markdown_to_text(prose["markdown"]) if prose
-                      else "(documentation pass pending)"])
+                      else p["description"]])
     return {"title": p["name"], "description": p["description"],
             "path": ("/projects/%s/prose/%s" % (slug, prose_file)) if prose_file
                     else "/projects/%s/" % slug,

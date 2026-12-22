@@ -81,7 +81,6 @@ const projectPage = (slug, proseFile) => {
   const bodyHtml = `<p class="kicker"><a href="/">manual</a> / projects</p>
 <h1>${esc(p.name)}</h1>
 <p class="lede">${esc(p.description)}</p>
-${pending ? '<p class="notice">documentation pass pending — this section is a placeholder declaring the project in the manifest. prose and generated code docs land when the pass reaches it.</p>' : ''}
 <ul class="meta">${meta}</ul>
 ${p.wiki_slug ? `<aside class="notice"><p class="kicker">the vibes version</p><p>this section is the operational story. the personal one lives in the <a href="https://wiki.casuconsulto.click/${esc(p.wiki_slug)}/">${esc(p.wiki_slug.replace(/-/g, ' '))}</a> branch of the living wiki.</p></aside>` : ''}
 ${endpointsHtml(p)}
@@ -89,7 +88,7 @@ ${prose ? proseNavHtml(p, prose) + '<section class="prose">' + renderMarkdown(pr
 ${generated ? `<p class="notice">code reference generated from docstrings: ${generated.stats.modules} modules, ${generated.stats.symbols} symbols, ${generated.stats.documented} documented — <a href="/projects/${esc(slug)}/code/">read it</a>.</p>` : ''}`;
   const text = [
     `${p.name} — /projects/${slug}/`, p.description, '',
-    prose ? markdownToText(prose.markdown) : '(documentation pass pending)',
+    prose ? markdownToText(prose.markdown) : p.description,
   ].join('\n');
   return {
     title: p.name, description: p.description,

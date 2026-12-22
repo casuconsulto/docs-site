@@ -208,7 +208,7 @@
    "wiki_slug": "methods"
   },
   {
-   "description": "the web music player — 1,460+ tracks across soundcloud, suno and the archives. documentation pass pending.",
+   "description": "the web music player — 1,460+ tracks across soundcloud, suno and the archives.",
    "endpoints": [
     {
      "label": "live",
@@ -226,7 +226,7 @@
    "docs_slug": "player"
   },
   {
-   "description": "the personal dashboard — 13 themes, manifest-driven sections planned. documentation pass pending.",
+   "description": "the personal dashboard — 13 themes, manifest-driven sections planned.",
    "endpoints": [
     {
      "label": "live",
@@ -244,7 +244,7 @@
    "docs_slug": "dashboard"
   },
   {
-   "description": "the music library data behind la.playa — seed catalog, audio hosting, listen ids. documentation pass pending.",
+   "description": "the music library data behind la.playa — seed catalog, audio hosting, listen ids.",
    "endpoints": [],
    "generated": null,
    "live": null,
@@ -257,7 +257,7 @@
    "docs_slug": "music"
   },
   {
-   "description": "the random website generator. documentation pass pending.",
+   "description": "the random website generator.",
    "endpoints": [],
    "generated": null,
    "live": null,
@@ -270,7 +270,7 @@
    "docs_slug": "rng"
   },
   {
-   "description": "casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api. documentation pass pending.",
+   "description": "casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api.",
    "endpoints": [
     {
      "label": "live",
