@@ -57,6 +57,11 @@ rationale. the joke is load-bearing or it isn't there.
 
 ## preview / deploy mechanics (as built)
 
+superseded: both faces now run on the box as the `preview-docs` /
+`preview-wiki` units and the canonical hostnames route to them;
+vercel prod retired dec 18, 2026. current mechanics are in the
+README deploy section. what follows is the original build record.
+
 preview-first (oz, dec 11, 2026): iterate on the preview
 environment (a server oz calls "cloudzy"), production is a
 deliberate batched release. deploys go through the deployment

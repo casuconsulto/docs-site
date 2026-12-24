@@ -23,7 +23,7 @@ etc/
 
 ## 2. Mongo-Compatible Collection Abstraction (`Util::SQLiteCollection`)
 
-To maintain backwards compatibility with existing plugins while using SQLite3, the core runtime implements a collection adapter layer in [classes/Util.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/classes/Util.rb).
+To maintain backwards compatibility with existing plugins while using SQLite3, the core runtime implements a collection adapter layer in `classes/Util.rb`.
 
 ### The Emulation Model
 Plugins interact with collections using familiar document methods:

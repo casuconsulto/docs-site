@@ -3,9 +3,8 @@
  * Per-project sections, rendered entirely from the manifest entry: prose
  * (hand-written markdown, or a directory of manuals for tcpbot), declared
  * endpoints/surfaces, and the generated code reference extracted from
- * docstrings. A project with status "pending" renders its placeholder
- * honestly — what it is, where it lives, and that the documentation pass
- * hasn't reached it yet.
+ * docstrings. A section without prose renders its manifest entry:
+ * what it is, where it lives, its endpoints.
  */
 
 'use strict';

@@ -1,8 +1,8 @@
 /**
  * Deployment budget + ingest chapter tests: the manifest entry, its
- * prose file, coverage of the mechanism (channels, budget math,
- * reason vs justification, driver exit codes, shadow mode, ingest
- * bundles, reporting, runbook), spec links instead of forked spec
+ * prose file, coverage of the mechanism (channels, driver + manifests,
+ * reasons, deploy tokens, exit codes, ingest bundles, the toggle,
+ * reporting, runbook), spec links instead of forked spec
  * text, markdown rendering (no literal link/bold syntax leaks), and
  * a local router smoke test (section + txt/json twins).
  * Plain node, no dependencies: `node tests/test-deployment-budget.js`.
@@ -26,7 +26,7 @@ assert(entry, 'manifest entry exists');
 assert.strictEqual(entry.status, 'documented');
 assert.strictEqual(entry.prose, `content/prose/${SLUG}.md`);
 assert.strictEqual(entry.docs_slug, SLUG);
-assert.strictEqual(entry.repo, 'ozmos343/deploy-budget');
+assert.strictEqual(entry.repo, 'casuconsulto/deploy-budget');
 
 const wiki = require(path.join(root, 'content', 'wiki.json'));
 const branches = new Set(wiki.branches.map((b) => b.slug));
@@ -40,26 +40,25 @@ assert(html.includes('<table>'), 'channel/exit-code tables render');
 
 // coverage: every mechanism the chapter exists to document
 for (const needle of [
-  'three channels', 'rolling 24', 'floor(90 / deployed projects)',
-  'reserve', 'borrowing', 'reason_what', 'reason_why_prod',
-  'reason_verified', 'justification', '--why-prod', '--dry-run',
-  '--emergency', 'shadow mode', 'three consecutive days',
+  'preview-first', 'rolling 24', 'retired on dec 18, 2026',
+  'BUDGET_UNLIMITED=0', 'registry.json', 'argv lists',
+  '--what', '--why-prod', '--verified', '--dry-run',
+  '--emergency', 'deploy token', 'observed live', 'unverified',
   'bundle', 'content-addressed', 'provenance', 'pointer flip',
-  'auto-rollback', '/rollback', 'api.casuconsulto.click/budget',
-  'api.casuconsulto.click/ingest', 'ledger is not',
-  'next-slot-free', 'dashboard module', 'runbook',
+  'rollback', 'api.casuconsulto.click/budget',
+  'is not public', 'switch.py flip', 'under development',
+  'new-project.py', 'runbook',
 ]) {
   assert(md.includes(needle), `chapter covers: ${needle}`);
 }
-// exit codes 0/2/3/4/5/6 all in the table
-for (const code of ['| 0 |', '| 2 |', '| 3 |', '| 4 |', '| 5 |', '| 6 |']) {
+// exit codes 0/4/5/6/7 all in the table (2/3 were the retired quota gate)
+for (const code of ['| 0 |', '| 4 |', '| 5 |', '| 6 |', '| 7 |']) {
   assert(md.includes(code), `exit code documented: ${code}`);
 }
 // links to the specs rather than forking them
 for (const url of [
-  'https://github.com/ozmos343/deploy-budget/blob/main/SPEC.md',
-  'https://github.com/ozmos343/deploy-budget/blob/main/INGEST-SPEC.md',
-  'https://github.com/ozmos343/specs',
+  'https://github.com/casuconsulto/deploy-budget/blob/main/docs/driver.md',
+  'https://github.com/casuconsulto/specs',
 ]) {
   assert(md.includes(url), `spec link present: ${url}`);
   assert(html.includes(`href="${url}"`), `spec link renders: ${url}`);
@@ -90,20 +89,20 @@ const get = (port, p) => new Promise((resolve, reject) => {
       `https://wiki.casuconsulto.click/${entry.wiki_slug}/`),
       'wiki cross-link href rendered');
     assert(section.body.includes(
-      'href="https://github.com/ozmos343/deploy-budget"'),
+      'href="https://github.com/casuconsulto/deploy-budget"'),
       'repo links to github');
     assert(!section.body.includes('documentation pass pending'),
       'documented, not a placeholder');
 
     const txt = await get(port, `/projects/${SLUG}/?format=txt`);
     assert.strictEqual(txt.status, 200);
-    assert(txt.body.includes('shadow mode'), 'txt twin carries prose');
+    assert(txt.body.includes('observed live'), 'txt twin carries prose');
 
     const json = await get(port, `/projects/${SLUG}/?format=json`);
     assert.strictEqual(json.status, 200);
     const parsed = JSON.parse(json.body);
     assert.strictEqual(parsed.project.slug, SLUG);
-    assert(parsed.proseMarkdown.includes('three channels'),
+    assert(parsed.proseMarkdown.includes('preview-first'),
       'json twin carries prose');
 
     const home = await get(port, '/');

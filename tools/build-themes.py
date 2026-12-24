@@ -157,6 +157,7 @@ TAIL = """
 
 
 def main():
+    """Generate assets/themes-docs.css from the themes repo."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--themes-repo",

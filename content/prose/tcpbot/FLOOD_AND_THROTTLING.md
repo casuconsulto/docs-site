@@ -1,6 +1,6 @@
 # [0] Flood Prevention & Throttling System
 
-This document outlines the flood prevention and rate-limiting architecture in **[0]**, implemented across [classes/Util.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/classes/Util.rb) (`ThrottleManager` and `send_throttled_lines`) and [plugins/Throttle.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/plugins/Throttle.rb).
+This document outlines the flood prevention and rate-limiting architecture in **[0]**, implemented across `classes/Util.rb` (`ThrottleManager` and `send_throttled_lines`) and `plugins/Throttle.rb`.
 
 ---
 

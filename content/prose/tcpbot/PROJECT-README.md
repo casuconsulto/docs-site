@@ -11,16 +11,16 @@ A modern, extensible IRC bot written in Ruby (Cinch framework) with embedded SQL
 
 ## Documentation
 
-Full technical documentation and developer guides are available in the [`docs/`](docs/README.md) directory:
+Full technical documentation and developer guides are available in the this section directory:
 
-- **[Documentation Index & Roadmap](docs/README.md)**
-- **[Plugin Developer Guide & LLM Primer](docs/PLUGIN_DEVELOPMENT.md)** - Low-friction plugin creation using `PluginBase`, Cinch conventions, and copy-pasteable templates.
-- **[Architecture & Complete Plugin Inventory](docs/ARCHITECTURE_INVENTORY.md)** - Full reference of all 28 plugins, core libraries, and system invariants.
-- **[Database & Storage Architecture](docs/DATABASE_AND_STORAGE.md)** - SQLite3 collections (`extendobot.sqlite3` & `art.sqlite3`), query API, and `setup_db.py`.
-- **[AI & Ollama Subsystem Reference](docs/AI_AND_OLLAMA.md)** - Local model integration, Markus persona distillation, context compression, and lowercase typography.
-- **[Authentication & Security Architecture](docs/AUTH_AND_SECURITY.md)** - SASL, NickServ account validation, ACL hierarchy, and execution sandboxing.
-- **[Flood Prevention & Throttling System](docs/FLOOD_AND_THROTTLING.md)** - Dual-interval group rate limits and pastebin overflow.
-- **[Operations, Deployment & Hot-Reloading](docs/HOT_RELOAD_AND_OPERATIONS.md)** - Production running, systemd, live hot reloader, and `verify.rb`.
+- **[Documentation Index & Roadmap](/projects/tcpbot/prose/README.md)**
+- **[Plugin Developer Guide & LLM Primer](/projects/tcpbot/prose/PLUGIN_DEVELOPMENT.md)** - Low-friction plugin creation using `PluginBase`, Cinch conventions, and copy-pasteable templates.
+- **[Architecture & Complete Plugin Inventory](/projects/tcpbot/prose/ARCHITECTURE_INVENTORY.md)** - Full reference of all 28 plugins, core libraries, and system invariants.
+- **[Database & Storage Architecture](/projects/tcpbot/prose/DATABASE_AND_STORAGE.md)** - SQLite3 collections (`extendobot.sqlite3` & `art.sqlite3`), query API, and `setup_db.py`.
+- **[AI & Ollama Subsystem Reference](/projects/tcpbot/prose/AI_AND_OLLAMA.md)** - Local model integration, Markus persona distillation, context compression, and lowercase typography.
+- **[Authentication & Security Architecture](/projects/tcpbot/prose/AUTH_AND_SECURITY.md)** - SASL, NickServ account validation, ACL hierarchy, and execution sandboxing.
+- **[Flood Prevention & Throttling System](/projects/tcpbot/prose/FLOOD_AND_THROTTLING.md)** - Dual-interval group rate limits and pastebin overflow.
+- **[Operations, Deployment & Hot-Reloading](/projects/tcpbot/prose/HOT_RELOAD_AND_OPERATIONS.md)** - Production running, systemd, live hot reloader, and `verify.rb`.
 
 ---
 

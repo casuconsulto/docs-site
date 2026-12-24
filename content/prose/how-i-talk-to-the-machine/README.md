@@ -51,8 +51,4 @@ read it in order once, then come back to single chapters when something goes sid
 - [16 appendix: aspirational, actionable, unproven](/projects/how-i-talk-to-the-machine/prose/16-aspirational-appendix.md)
 - [17 provenance and evidence: where this manual came from, and how much of it is true](/projects/how-i-talk-to-the-machine/prose/17-provenance.md)
 
-## where this goes next
-
-this manual is also the base the ai series on YouTube will probably be derived from — effectively interacting with ai, taught from a real working relationship instead of prompt tips. Thomas is the audience of one the series starts with; the manual is written so it does not have to stop there.
-
 the method is oz's and the prose was drafted by tacitus; the full account of authorship and checking is in [17 provenance and evidence: where this manual came from, and how much of it is true](/projects/how-i-talk-to-the-machine/prose/17-provenance.md), in the back where it belongs.

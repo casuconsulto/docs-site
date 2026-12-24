@@ -79,7 +79,7 @@ def main():
         assert status == 200 and "text/css" in headers.get("Content-Type")
 
         status, _, body = get(port, "/docs/projects/how-i-talk-to-the-machine/")
-        assert 'href="https://github.com/ozmos343/docs-site"' in body, "repo links to github"
+        assert 'href="https://github.com/casuconsulto/docs-site"' in body, "repo links to github"
         assert "~/workspace" not in body and "local:" not in body, "no local paths rendered"
 
         status, _, body = get(port, "/docs/api/manifest.json")

@@ -1,12 +1,12 @@
 /**
  * @module router
- * /api/router — the single serverless function of docs.casuconsulto.click.
- * Every url rewrites here (see vercel.json) with ?path=<original path>,
- * the same one-function router pattern the projects hub bouncer uses:
- * handlers live beside this file as underscore-prefixed modules (vercel
- * makes no functions out of _-prefixed files) and this file dispatches to
- * them. Tomorrow's ssr kit absorbs this as one more route table; the
- * public urls never change.
+ * /api/router — the single router of docs.casuconsulto.click and
+ * wiki.casuconsulto.click. Every url arrives here with
+ * ?path=<original path> (vercel.json is the legacy shell rewrite
+ * config the box shim consumes); handlers live beside this file as
+ * underscore-prefixed modules and this file dispatches to them. On
+ * the box, tools/preview-server.py ports this router in python and
+ * is the serving process for both faces.
  *
  * Routes (all server-rendered, full content on arrival):
  *   /                              manual index, manifest-driven
@@ -24,7 +24,7 @@
  *   /api/wiki/entry/<id>.json      one wiki entry
  * Any html page also answers ?format=json and ?format=txt.
  *
- * The requires below are STATIC on purpose: vercel's bundler only
+ * The requires below are STATIC on purpose: the deploy bundler only
  * includes files it can see in literal require() calls.
  */
 
@@ -84,8 +84,8 @@ manifest entry — <a href="/">back to the index</a>, or read
  * to the raw url path for local runs), dispatches to a handler, and
  * renders html, json or txt per ?format=. Read-only: non-GET/HEAD
  * methods get a 405, since the manual takes no writes over http.
- * @param {object} req - vercel/node request.
- * @param {object} res - vercel/node response.
+ * @param {object} req - node http request.
+ * @param {object} res - node http response.
  * @returns {void}
  */
 const handler = (req, res) => {

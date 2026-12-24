@@ -32,8 +32,8 @@ const docsCounterpartHtml = (branchSlug) => {
 
 /**
  * Build the wiki home page: what this place is (in the house voice —
- * seriously silly, maximally authentic), the branch index, and an honest
- * account of the migration extent.
+ * seriously silly), the branch index, and a plain statement of what
+ * dataset is served: the explorer snapshot, with its generated date.
  * @returns {object} page object.
  */
 const wikiHomePage = () => {
@@ -51,16 +51,14 @@ is where the ecosystem explains how it runs; this is where oz explains
 oz — motifs, night packets, hypotheses, the whole beautiful mess of a
 life being documented while it's still being lived. no runbooks here.
 runbooks are next door, wearing a tie.</p>
-<p>${wiki.branches.length} branches, ${readable} entries with full text,
-migrated from the living-wiki explorer (dataset generated
-${esc(wiki.generated || 'unknown')}, source: ${esc(wiki.source || 'the living wiki')}).
-the wiki all grown up, moved into its own house, still leaving dishes in
-the sink.</p>
-<p class="small">migration honesty: every entry whose body the explorer
-dataset carries (${readable}) is here in full. the explorer also holds
-${esc((wiki.stats && wiki.stats.readable) || '?')} static entry pages and
-${esc((wiki.stats && wiki.stats.plates) || '?')} plates (images) that did
-not migrate in this pass — originals untouched. machine-readable index:
+<p>${wiki.branches.length} branches, ${readable} entries with full text.
+this is a snapshot: the living-wiki explorer dataset generated
+${esc(wiki.generated || 'unknown')} (source: ${esc(wiki.source || 'the living wiki')}),
+copied here whole. the entries are oz's personal documentation as of
+that date — motifs, night packets (overnight writing packets),
+hypotheses — organized into branches. the journal branch is listed
+with no readable entries; the snapshot carries none.</p>
+<p class="small">machine-readable index:
 <a href="/api/wiki.json">/api/wiki.json</a>. operational counterpart:
 <a href="https://docs.casuconsulto.click/">docs.casuconsulto.click</a>.</p>
 <label class="search">filter branches
@@ -73,7 +71,7 @@ ${cards}
     ...wiki.branches.map((b) => `- ${b.name} (/${b.slug}/) ${b.entries.length} entries`)].join('\n');
   return {
     title: 'the living wiki',
-    description: 'the living wiki — personal, vibes-oriented documentation of oz\'s life. motifs, night packets, hypotheses, the beautiful mess.',
+    description: 'the living wiki — personal documentation of oz\'s life: motifs, night packets (overnight writing packets), hypotheses. a snapshot of the explorer dataset generated 2026-11-23: 19 branches, 208 entries with full text.',
     path: '/', bodyHtml, text,
     json: { branches: wiki.branches.map((b) => ({ name: b.name, slug: b.slug, path: b.path, count: b.count, migrated: b.entries.length })) },
   };
@@ -94,13 +92,13 @@ const wikiBranchPage = (slug) => {
 </article>`).join('\n');
   const bodyHtml = `<p class="kicker"><a href="/">the living wiki</a></p>
 <h1>${esc(branch.name)}</h1>
-<p class="lede">${branch.entries.length} readable entries${branch.count > branch.entries.length ? ` of ${esc(branch.count)} in the branch — the rest still live only in the explorer's static pages, they'll move in when they move in` : ''}.</p>
+<p class="lede">${branch.entries.length} readable entries${branch.count > branch.entries.length ? ` of ${esc(branch.count)} in the branch` : ''}.</p>
 ${docsCounterpartHtml(slug)}
 <label class="search">filter entries
 <input id="section-search" type="search" placeholder="filter…" autocomplete="section-search">
 </label>
 <div class="cards">
-${items || '<p>no readable entries migrated for this branch yet. the branch exists, the words are just still in transit.</p>'}
+${items || '<p>no readable entries in this branch in the snapshot.</p>'}
 </div>`;
   const text = [`${branch.name} — /${slug}/`, '',
     ...branch.entries.map((e) => `- ${e.title} (/entry/${e.id}/)`)].join('\n');

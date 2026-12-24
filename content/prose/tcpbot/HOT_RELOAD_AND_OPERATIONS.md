@@ -57,7 +57,7 @@ WantedBy=multi-user.target
 
 ## 3. Intelligent Hot-Reloading (`Util::HotReloader`)
 
-`[0]` features a zero-downtime hot-reload engine in [classes/HotReloader.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/classes/HotReloader.rb). You can edit core files or plugins on disk while the bot is active in channels; the bot automatically picks up the modifications without dropping IRC connections.
+`[0]` features a zero-downtime hot-reload engine in `classes/HotReloader.rb`. You can edit core files or plugins on disk while the bot is active in channels; the bot automatically picks up the modifications without dropping IRC connections.
 
 ### Safety Invariants
 1. **Debounce Timer:** Waits 2.0 seconds after the last file write before triggering, preventing partial-write reloads during multi-file edits.

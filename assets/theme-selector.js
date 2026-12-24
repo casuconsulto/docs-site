@@ -1,5 +1,5 @@
 /* vendored copy for docs-site (dec 13 2026 rollout): source of
-   truth is vercel-apps/shared/js/theme-selector.js; resync by
+   truth is taskitus/shared/js/theme-selector.js; resync by
    copying that file over this one. docs-site is its own repo, so
    sync-themes.py does not reach it. */
 /* shared/js/theme-selector.js — unified theme selector mount for

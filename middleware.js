@@ -1,27 +1,20 @@
-// preview-switch middleware (phase 2, dec 13 2026).
+// preview-switch middleware (legacy shell shape, dec 13 2026).
 //
-// function-rendered project: prod mode = pass through, the
-// vercel functions render as always. preview mode = detour
-// page requests to the ssr router, which fetches the preview
-// origin, injects the badge, strips noindex. switch state
-// lives in the budget service; this file only asks it the
-// mode. fail-open: any error -> prod pass-through.
+// kept in the deploy set as the switch contract's front-door
+// reference: prod mode = pass through, preview mode = detour page
+// requests to the ssr router, which fetches the preview origin,
+// injects the badge, strips noindex. switch state lives in the
+// budget service; this file only asks it the mode. fail-open: any
+// error -> prod pass-through. both faces are served on the box by
+// tools/preview-server.py today (see README); this file is not in
+// the staged preview-service set.
 //
 // visitor override: ?env=preview|prod|clear (dev and
-// development alias preview, oz dec 13 2026; cookie always
-// stores canonical preview), cookie
-// casu-env-<slug>, precedence query > cookie > switch
-// (same semantics as service/toggle.py resolve_mode).
-//
-// two faces, one codebase: the slug follows the host —
-// wiki.casuconsulto.click asks the wiki switch, everything
-// else (docs.casuconsulto.click) asks docs. wiki onboarding
-// is not shipped yet (no ssr-projects wiki entry, no real
-// wiki preview origin, wiki deploy_set does not include this
-// file — see deploy-budget
-// docs/preview-switch-daily-wiki-343-prep-2026-12-13.md);
-// until then this file only ever runs on the docs deployment,
-// where behavior is unchanged.
+// development alias preview; cookie always stores canonical
+// preview), cookie casu-env-<slug>, precedence query > cookie >
+// switch. the slug follows the host — wiki.casuconsulto.click asks
+// the wiki switch, everything else (docs.casuconsulto.click) asks
+// docs.
 
 export default async function middleware(request) {
   const url = new URL(request.url);

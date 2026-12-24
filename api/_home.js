@@ -44,7 +44,8 @@ const homePage = () => {
   const bodyHtml = `<p class="kicker">an interactive hitchhiker's guide to oz's life and cognitive/operational ecosystem</p>
 <h1>the operators manual</h1>
 <p class="lede">${esc(store.site().description)}</p>
-<p>here's the deal: oz builds an unreasonable number of systems, and
+<p>here's the deal: oz (the human) builds an unreasonable number of
+systems, often with tacitus (his ai agent), and
 every one of them eventually needs explaining to somebody — future oz,
 a collaborator, an agent waking up cold at 3am. this is where the
 explaining lives, so nobody has to reverse-engineer a deploy script
@@ -70,10 +71,9 @@ ${[...documented, ...pending].map(projectCard).join('\n')}
 <article class="card" data-search="living wiki entries branches journal motifs identity personal vibes">
 <h3><a href="https://wiki.casuconsulto.click/">the living wiki ↗</a></h3>
 <p>${wiki.branches.length} branches, ${readable} readable entries of
-personal documentation — the vibes division. if docs is the engine
-room, the wiki is the captain's log, except the captain keeps
-rewriting the log while the ship is moving and occasionally documents
-the documenting.</p>
+personal documentation — the vibes division, served as a snapshot of
+the explorer dataset generated ${esc(wiki.generated || 'unknown')}.
+if docs is the engine room, the wiki is the captain's log.</p>
 <p class="badges"><a class="badge live" href="https://wiki.casuconsulto.click/">browse ↗</a>
 <a class="badge" href="/api/wiki.json">wiki index json</a></p>
 </article>
@@ -84,7 +84,7 @@ because dumb clients are clients too.</p>`;
     'the operators manual — docs.casuconsulto.click',
     store.site().description, '',
     'projects:',
-    ...all.map((p) => `- ${p.name} (/projects/${p.slug}/) [${p.status}] ${p.description}`),
+    ...all.map((p) => `- ${p.name} (/projects/${p.slug}/) ${p.description}`),
     '', `living wiki: /wiki/ — ${wiki.branches.length} branches, ${readable} readable entries`,
     'manifest: /api/manifest.json',
   ].join('\n');

@@ -1,14 +1,14 @@
 /**
  * @module _store
  * The data layer of the operators manual: the projects manifest, the
- * migrated living-wiki dataset, the generated code-docs JSON, and the
- * prose files. JSON is required statically (literal paths only) so
- * vercel's bundler ships it inside the function; prose markdown is read
- * from content/ via fs, which vercel.json pulls in with includeFiles.
+ * living-wiki snapshot dataset (content/wiki.json, the explorer
+ * dataset generated 2026-11-23), the generated code-docs JSON, and
+ * the prose files. JSON is required statically (literal paths only)
+ * so the deploy bundler ships it; prose markdown is read from
+ * content/ via fs.
  *
- * This module is the seam the database-backed future swaps: handlers ask
- * the store for projects/entries/docs and never touch the filesystem or
- * the raw JSON shapes themselves.
+ * Handlers ask the store for projects/entries/docs and never touch
+ * the filesystem or the raw JSON shapes themselves.
  */
 
 'use strict';
@@ -21,7 +21,7 @@ const wiki = require('../content/wiki.json');
 const siteFile = require('../site.json');
 
 /**
- * The two sites of the one system (oz, Dec 11 2026): docs is the
+ * The two sites of the one system: docs is the
  * technical/operational manual, wiki is the personal, vibes-oriented
  * documentation of oz's life. Same repo, same router, same data layer —
  * the deployment's mode (site.json, SITE_MODE env wins) decides which

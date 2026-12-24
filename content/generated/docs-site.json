@@ -1,8 +1,21 @@
 {
  "project": "docs-site",
- "generated": "2026-12-11",
+ "generated": "2026-12-24",
  "sourceRoot": ".",
  "modules": [
+  {
+   "path": "casu-plugin.js",
+   "doc": null,
+   "symbols": [
+    {
+     "name": "(note, line 2)",
+     "kind": "note",
+     "signature": "export default {",
+     "doc": " vendored casu plug-in for wiki + docs: declares local facts only; casu declares policy/gates. generated 2026-12-20 from deploy-budget registry + repo listing (doctor debt batch); type is casu inference, correct it here if wrong.",
+     "line": 2
+    }
+   ]
+  },
   {
    "path": "api/_data.js",
    "doc": "The machine-readable surfaces: /api/manifest.json (the front door for\ndumb clients and tomorrow's dashboard sections), per-project json,\ngenerated-docs json, and the wiki index/entry json. These are the\nendpoints page source links to via rel=alternate — data accessible\nwithout executing any javascript, per the dumb-client requirement.",
@@ -18,21 +31,21 @@
   },
   {
    "path": "api/_home.js",
-   "doc": "The manual's front page: what this is, the manifest-driven project\nindex (documented sections first, documentation-pending placeholders\nafter), and the living-wiki doorway. The search box filters the index\nclient-side as pure enhancement — with js off, the full index is just\nthere, which is the correct failure mode for a manual.",
+   "doc": "The manual's front page: what this is, the manifest-driven project\nindex (documented sections first), and the living-wiki doorway. The search box filters the index\nclient-side as pure enhancement — with js off, the full index is just\nthere, which is the correct failure mode for a manual.",
    "symbols": [
     {
      "name": "projectCard",
      "kind": "function",
      "signature": "projectCard(p)",
      "doc": "Render one project card for the index. Cards carry data-search text so\nthe enhancement script can filter without a second data fetch.\n@param {object} p - manifest project entry.\n@returns {string} html for the card.",
-     "line": 21
+     "line": 20
     },
     {
      "name": "homePage",
      "kind": "function",
      "signature": "homePage()",
      "doc": "Build the home page object for the router to wrap.\n@returns {object} page {title, description, path, bodyHtml, text, json}.",
-     "line": 40
+     "line": 38
     }
    ]
   },
@@ -51,103 +64,110 @@
      "name": "inline",
      "kind": "function",
      "signature": "inline(text)",
-     "doc": "Render inline markdown (code spans, bold, italic, links) on already\nescaped text. Code spans are stashed first so emphasis markers inside\nthem stay literal. Links only render for http(s), root-relative and\nfragment urls; anything else degrades to its label text.\n@param {string} text - escaped inline markdown.\n@returns {string} html.",
-     "line": 32
+     "doc": "Render inline markdown (code spans, bold, italic, links, evidence\nfootnotes) on already escaped text. Code spans are stashed first so\nemphasis markers inside them stay literal. Links only render for\nhttp(s), root-relative and fragment urls; anything else degrades to\nits label text. Evidence footnotes are written [[01.2]](/path#anchor)\nand render as a superscript bracketed marker linking to the evidence\nentry — prose carries the claim, the appendix carries the receipts.\n@param {string} text - escaped inline markdown.\n@returns {string} html.",
+     "line": 35
     },
     {
      "name": "renderMarkdown",
      "kind": "function",
      "signature": "renderMarkdown(md)",
      "doc": "Render the markdown subset the manual's prose actually uses: headings,\nfenced code, tables, lists (flat), blockquotes, horizontal rules and\nparagraphs. Deliberately small — prose is written to this subset, and a\nfull commonmark engine is a dependency the foundation does not need.\nUnknown constructs render as literal paragraph text, never as raw html.\n@param {string} md - markdown source.\n@returns {string} html fragment.",
-     "line": 55
+     "line": 60
     },
     {
      "name": "markdownToText",
      "kind": "function",
      "signature": "markdownToText(md)",
      "doc": "Strip markdown down to plain text for the .txt twin of a page. Keeps the\nwords and the structure cues (heading markers, list bullets, code fences)\nso a no-js / terminal client loses nothing but styling.\n@param {string} md - markdown source.\n@returns {string} plain text.",
-     "line": 124
+     "line": 129
     },
     {
      "name": "BASE_URL",
      "kind": "const",
      "signature": "const BASE_URL = 'https://docs.casuconsulto.click';",
      "doc": " The site's canonical base; og urls point here even before dns lands.",
-     "line": 130
+     "line": 136
     },
     {
      "name": "layout",
      "kind": "function",
      "signature": "layout(page)",
-     "doc": "Wrap a page object in the full html document: head with the complete og /\ntwitter meta set (per the standing opengraph rule), alternate-format\nlinks for dumb clients, glitch chrome (scanlines + halftone via css),\nnav, and a footer carrying visible json/txt twin links. System font\nstack only — no google fonts, ever (they hang spaces and pages alike).\n@param {object} page - {title, description, path, bodyHtml}.\n@returns {string} the complete html document.",
-     "line": 141
+     "doc": "Wrap a page object in the full html document: head with the complete og /\ntwitter meta set (per the standing opengraph rule), alternate-format\nlinks for dumb clients, glitch chrome (scanlines + halftone via css),\nnav, and a footer carrying visible json/txt twin links. The casu\ntheme boot snippet + vendored themes-docs.css + hosted selector\nride along (dec 13 2026 rollout; CONTRACT.md in ozmos343/themes);\ndata-host follows cfg.mode so docs and wiki name themselves.\nSelf-hosted fonts only — no google fonts, ever (they hang spaces\nand pages alike).\n@param {object} page - {title, description, path, bodyHtml}.\n@returns {string} the complete html document.",
+     "line": 151
     },
     {
      "name": "send",
      "kind": "function",
      "signature": "send(res, status, type, body)",
-     "doc": "Send a response with a content type and a modest edge-cache header.\nContent is committed data, so a short shared cache is safe; writes are\ndeploys, which purge it.\n@param {object} res - vercel/node response.\n@param {number} status - http status code.\n@param {string} type - content-type value.\n@param {string} body - response body.\n@returns {void}",
-     "line": 214
+     "doc": "Send a response with a content type and a modest edge-cache header.\nContent is committed data, so a short shared cache is safe; writes are\ndeploys, which purge it.\n@param {object} res - node http response.\n@param {number} status - http status code.\n@param {string} type - content-type value.\n@param {string} body - response body.\n@returns {void}",
+     "line": 437
     },
     {
      "name": "queryOf",
      "kind": "function",
      "signature": "queryOf(req)",
-     "doc": "Parse the query string of a request url into a plain object.\n@param {object} req - vercel/node request.\n@returns {object} query params (first value wins).",
-     "line": 226
+     "doc": "Parse the query string of a request url into a plain object.\n@param {object} req - node http request.\n@returns {object} query params (first value wins).",
+     "line": 449
     }
    ]
   },
   {
    "path": "api/_project.js",
-   "doc": "Per-project sections, rendered entirely from the manifest entry: prose\n(hand-written markdown, or a directory of manuals for tcpbot), declared\nendpoints/surfaces, and the generated code reference extracted from\ndocstrings. A project with status \"pending\" renders its placeholder\nhonestly — what it is, where it lives, and that the documentation pass\nhasn't reached it yet.",
+   "doc": "Per-project sections, rendered entirely from the manifest entry: prose\n(hand-written markdown, or a directory of manuals for tcpbot), declared\nendpoints/surfaces, and the generated code reference extracted from\ndocstrings. A section without prose renders its manifest entry:\nwhat it is, where it lives, its endpoints.",
    "symbols": [
     {
      "name": "endpointsHtml",
      "kind": "function",
      "signature": "endpointsHtml(p)",
      "doc": "Render the endpoints/surfaces list declared in the manifest.\n@param {object} p - manifest project entry.\n@returns {string} html, or '' when nothing is declared.",
-     "line": 21
+     "line": 20
+    },
+    {
+     "name": "repoHtml",
+     "kind": "function",
+     "signature": "repoHtml(repo)",
+     "doc": "Render a manifest repo field with github links: every owner/repo\nreference (oz, Dec 11 2026: repo listings link to github, local paths\nare useless to a public reader) becomes an anchor; trailing notes in\nparentheses stay as text.\n@param {string} repo - manifest repo field, e.g. \"ozmos343/taskitus (dashboard/)\".\n@returns {string} html.",
+     "line": 36
     },
     {
      "name": "proseNavHtml",
      "kind": "function",
      "signature": "proseNavHtml(p, prose)",
-     "doc": "Render the sibling-manuals nav for a prose directory (tcpbot's model\nsection: index + architecture + plugin development + …).\n@param {object} p - manifest project entry.\n@param {object} prose - prose payload from the store.\n@returns {string} html, or '' for single-file prose.",
-     "line": 35
+     "doc": "Render the sibling-manuals nav for a prose directory (tcpbot's model\nsection: index + architecture + plugin development + …). Labels are\neach file's h1 title from the store, never the filename slug — retitle\na chapter and the nav follows (oz, dec 11 2026: nav said\n01-directing-not-prompting over a chapter titled riff, verdict, repair).\n@param {object} p - manifest project entry.\n@param {object} prose - prose payload from the store.\n@returns {string} html, or '' for single-file prose.",
+     "line": 50
     },
     {
      "name": "projectPage",
      "kind": "function",
      "signature": "projectPage(slug, proseFile)",
      "doc": "Build a project section page.\n@param {string} slug - project slug from the url.\n@param {string} [proseFile] - specific manual inside a prose directory.\n@returns {object|null} page object, or null for an unknown slug.",
-     "line": 53
+     "line": 69
     },
     {
      "name": "moduleHtml",
      "kind": "function",
      "signature": "moduleHtml(mod)",
      "doc": "Render one module of generated code documentation: module docstring,\nthen each symbol with signature and doc. Undocumented symbols are shown\nas such — the coverage gap is part of the manual's honesty.\n@param {object} mod - generated module {path, doc, symbols}.\n@returns {string} html.",
-     "line": 95
+     "line": 109
     },
     {
      "name": "codePage",
      "kind": "function",
      "signature": "codePage(slug)",
      "doc": "Build the generated code-reference page for a project.\n@param {string} slug - project slug from the url.\n@returns {object|null} page object, or null when no docs are generated.",
-     "line": 110
+     "line": 124
     }
    ]
   },
   {
    "path": "api/_store.js",
-   "doc": "The data layer of the operators manual: the projects manifest, the\nmigrated living-wiki dataset, the generated code-docs JSON, and the\nprose files. JSON is required statically (literal paths only) so\nvercel's bundler ships it inside the function; prose markdown is read\nfrom content/ via fs, which vercel.json pulls in with includeFiles.\n\nThis module is the seam the database-backed future swaps: handlers ask\nthe store for projects/entries/docs and never touch the filesystem or\nthe raw JSON shapes themselves.",
+   "doc": "The data layer of the operators manual: the projects manifest, the\nliving-wiki snapshot dataset (content/wiki.json, the explorer\ndataset generated 2026-11-23), the generated code-docs JSON, and\nthe prose files. JSON is required statically (literal paths only)\nso the deploy bundler ships it; prose markdown is read from\ncontent/ via fs.\n\nHandlers ask the store for projects/entries/docs and never touch\nthe filesystem or the raw JSON shapes themselves.",
    "symbols": [
     {
      "name": "SITE_CONFIGS",
      "kind": "const",
      "signature": "const SITE_CONFIGS = {",
-     "doc": "The two sites of the one system (oz, Dec 11 2026): docs is the\ntechnical/operational manual, wiki is the personal, vibes-oriented\ndocumentation of oz's life. Same repo, same router, same data layer —\nthe deployment's mode (site.json, SITE_MODE env wins) decides which\nface renders. Cross-links between the faces come from each manifest\nentry's wiki_slug / docs_slug and render both ways.",
+     "doc": "The two sites of the one system: docs is the\ntechnical/operational manual, wiki is the personal, vibes-oriented\ndocumentation of oz's life. Same repo, same router, same data layer —\nthe deployment's mode (site.json, SITE_MODE env wins) decides which\nface renders. Cross-links between the faces come from each manifest\nentry's wiki_slug / docs_slug and render both ways.",
      "line": 31
     },
     {
@@ -155,70 +175,70 @@
      "kind": "function",
      "signature": "siteConfig()",
      "doc": "Which site this deployment serves, with its full config.\n@returns {object} the active site config (docs unless mode says wiki).",
-     "line": 56
+     "line": 58
     },
     {
      "name": "projectsForWikiBranch",
      "kind": "function",
      "signature": "projectsForWikiBranch(branchSlug)",
      "doc": "Projects whose wiki counterpart is a given branch — the reverse\ncross-link, rendered on wiki branch pages (\"the operational version\nof this lives over on docs\").\n@param {string} branchSlug - wiki branch slug.\n@returns {Array<object>} manifest projects pointing at that branch.",
-     "line": 68
+     "line": 70
     },
     {
      "name": "projects",
      "kind": "function",
      "signature": "projects()",
      "doc": "All projects declared in the manifest, in manifest order.\n@returns {Array<object>} project entries.",
-     "line": 86
+     "line": 88
     },
     {
      "name": "projectBySlug",
      "kind": "function",
      "signature": "projectBySlug(slug)",
      "doc": "Look up one project by slug.\n@param {string} slug - manifest slug, e.g. \"tcpbot\".\n@returns {object|null} the project entry, or null if undeclared.",
-     "line": 93
+     "line": 95
     },
     {
      "name": "site",
      "kind": "function",
      "signature": "site()",
      "doc": "The site block of the manifest (name, title, description, base url).\n@returns {object} site metadata.",
-     "line": 100
+     "line": 102
     },
     {
      "name": "generatedDocs",
      "kind": "function",
      "signature": "generatedDocs(slug)",
      "doc": "Generated code documentation for a project, if the extractor has run.\n@param {string} slug - project slug.\n@returns {object|null} the generated-docs document, or null.",
-     "line": 107
+     "line": 109
     },
     {
      "name": "proseFor",
      "kind": "function",
      "signature": "proseFor(project, file)",
-     "doc": "Read a prose file declared in the manifest. A prose path ending in \"/\"\nis a directory of markdown manuals (tcpbot's model section): the index\nfile renders as the section front page and siblings are listed.\n@param {object} project - manifest project entry.\n@param {string} [file] - specific file inside a prose directory.\n@returns {{markdown: string, files: Array<string>}|null} prose payload,\n  or null when the project has no prose yet (documentation pending).",
-     "line": 118
+     "doc": "Read a prose file declared in the manifest. A prose path ending in \"/\"\nis a directory of markdown manuals (tcpbot's model section): the index\nfile renders as the section front page and siblings are listed.\n@param {object} project - manifest project entry.\n@param {string} [file] - specific file inside a prose directory.\n@returns {{markdown: string, files: Array<string>,\n  titles: Object<string,string>}|null} prose payload (titles maps each\n  sibling file to its h1, so nav labels track chapter titles, not\n  filenames), or null when the project has no prose yet.",
+     "line": 122
     },
     {
      "name": "wikiData",
      "kind": "function",
      "signature": "wikiData()",
      "doc": "The migrated living-wiki dataset (branches with full entry bodies).\n@returns {object} wiki document as written by tools/migrate_wiki.py.",
-     "line": 138
+     "line": 148
     },
     {
      "name": "wikiBranch",
      "kind": "function",
      "signature": "wikiBranch(slug)",
      "doc": "Look up a wiki branch by its url slug.\n@param {string} slug - branch slug, e.g. \"agent-projects\".\n@returns {object|null} branch with entries, or null.",
-     "line": 145
+     "line": 155
     },
     {
      "name": "wikiEntry",
      "kind": "function",
      "signature": "wikiEntry(id)",
      "doc": "Look up one wiki entry by id across all branches.\n@param {string} id - entry id from the explorer dataset.\n@returns {{branch: object, entry: object}|null} entry plus its branch.",
-     "line": 152
+     "line": 162
     }
    ]
   },
@@ -237,7 +257,7 @@
      "name": "wikiHomePage",
      "kind": "function",
      "signature": "wikiHomePage()",
-     "doc": "Build the wiki home page: what this place is (in the house voice —\nseriously silly, maximally authentic), the branch index, and an honest\naccount of the migration extent.\n@returns {object} page object.",
+     "doc": "Build the wiki home page: what this place is (in the house voice —\nseriously silly), the branch index, and a plain statement of what\ndataset is served: the explorer snapshot, with its generated date.\n@returns {object} page object.",
      "line": 39
     },
     {
@@ -245,27 +265,27 @@
      "kind": "function",
      "signature": "wikiBranchPage(slug)",
      "doc": "Build one branch's entry listing.\n@param {string} slug - branch slug from the url.\n@returns {object|null} page object, or null for an unknown branch.",
-     "line": 87
+     "line": 85
     },
     {
      "name": "wikiEntryPage",
      "kind": "function",
      "signature": "wikiEntryPage(id)",
      "doc": "Build one entry's full-text page.\n@param {string} id - entry id from the url.\n@returns {object|null} page object, or null for an unknown id.",
-     "line": 121
+     "line": 119
     },
     {
      "name": "wikiSignpostPage",
      "kind": "function",
      "signature": "wikiSignpostPage(parts)",
      "doc": "The docs-face signpost for /wiki/*: the wiki moved to its own house,\ndeep links translate (/wiki/entry/<id> -> wiki /entry/<id>,\n/wiki/<branch> -> wiki /<branch>).\n@param {Array<string>} parts - path segments after \"wiki\".\n@returns {object} page object.",
-     "line": 146
+     "line": 144
     }
    ]
   },
   {
    "path": "api/router.js",
-   "doc": "/api/router — the single serverless function of docs.casuconsulto.click.\nEvery url rewrites here (see vercel.json) with ?path=<original path>,\nthe same one-function router pattern the projects hub bouncer uses:\nhandlers live beside this file as underscore-prefixed modules (vercel\nmakes no functions out of _-prefixed files) and this file dispatches to\nthem. Tomorrow's ssr kit absorbs this as one more route table; the\npublic urls never change.\n\nRoutes (all server-rendered, full content on arrival):\n  /                              manual index, manifest-driven\n  /projects/<slug>/              project section (prose + endpoints)\n  /projects/<slug>/prose/<file>  one manual from a prose directory\n  /projects/<slug>/code/         generated code reference\ndocs face (mode=docs):  /  /projects/<slug>/[/prose/<file>|/code/]\n  /wiki/* is a signpost to the wiki face, deep links preserved.\nwiki face (mode=wiki):  /  /<branch>/  /entry/<id>/\n  the living wiki — personal documentation, vibes division.\n  /api/manifest.json             projects manifest (dumb-client door)\n  /api/projects/<slug>.json      one project\n  /api/generated/<slug>.json     generated code docs, raw\n  /api/wiki.json                 wiki index\n  /api/wiki/entry/<id>.json      one wiki entry\nAny html page also answers ?format=json and ?format=txt.\n\nThe requires below are STATIC on purpose: vercel's bundler only\nincludes files it can see in literal require() calls.",
+   "doc": "/api/router — the single router of docs.casuconsulto.click and\nwiki.casuconsulto.click. Every url arrives here with\n?path=<original path> (vercel.json is the legacy shell rewrite\nconfig the box shim consumes); handlers live beside this file as\nunderscore-prefixed modules and this file dispatches to them. On\nthe box, tools/preview-server.py ports this router in python and\nis the serving process for both faces.\n\nRoutes (all server-rendered, full content on arrival):\n  /                              manual index, manifest-driven\n  /projects/<slug>/              project section (prose + endpoints)\n  /projects/<slug>/prose/<file>  one manual from a prose directory\n  /projects/<slug>/code/         generated code reference\ndocs face (mode=docs):  /  /projects/<slug>/[/prose/<file>|/code/]\n  /wiki/* is a signpost to the wiki face, deep links preserved.\nwiki face (mode=wiki):  /  /<branch>/  /entry/<id>/\n  the living wiki — personal documentation, vibes division.\n  /api/manifest.json             projects manifest (dumb-client door)\n  /api/projects/<slug>.json      one project\n  /api/generated/<slug>.json     generated code docs, raw\n  /api/wiki.json                 wiki index\n  /api/wiki/entry/<id>.json      one wiki entry\nAny html page also answers ?format=json and ?format=txt.\n\nThe requires below are STATIC on purpose: the deploy bundler only\nincludes files it can see in literal require() calls.",
    "symbols": [
     {
      "name": "resolvePage",
@@ -285,8 +305,21 @@
      "name": "handler",
      "kind": "function",
      "signature": "handler(req, res)",
-     "doc": "The function entry point. Reads ?path= from the rewrite (falling back\nto the raw url path for local runs), dispatches to a handler, and\nrenders html, json or txt per ?format=. Read-only: non-GET/HEAD\nmethods get a 405, since the manual takes no writes over http.\n@param {object} req - vercel/node request.\n@param {object} res - vercel/node response.\n@returns {void}",
+     "doc": "The function entry point. Reads ?path= from the rewrite (falling back\nto the raw url path for local runs), dispatches to a handler, and\nrenders html, json or txt per ?format=. Read-only: non-GET/HEAD\nmethods get a 405, since the manual takes no writes over http.\n@param {object} req - node http request.\n@param {object} res - node http response.\n@returns {void}",
      "line": 91
+    }
+   ]
+  },
+  {
+   "path": "tools/build-themes.py",
+   "doc": "regenerate assets/themes-docs.css from the central themes.\n\ndocs + wiki adopted the global theme set (dec 13 2026 rollout,\nbatch b). the definitions live in ozmos343/themes (~/workspace/\nthemes); this script runs that repo's generate.py with the docs\nadapter over the whole catalogue, in catalogue order, and appends\nthe canonical --theme-* aliases selector.css tints itself from,\nthe vendored font faces, the data-font stack mapping, and the\nselector panel styles. vendored at build time, like the fonts:\nfirst paint never waits on the network. the selector component is\nthe opposite — hosted, always fresh — see CONTRACT.md in the\nthemes repo for the whole arrangement. default theme is playa:\nits black/green/pink/cyan is the face docs already wore, so a\nno-cookie visitor sees no regression; flip data-default-theme in\napi/_lib.js if that call changes.\n\nusage: python3 tools/build-themes.py [--themes-repo PATH]",
+   "symbols": [
+    {
+     "name": "main",
+     "kind": "function",
+     "signature": "main()",
+     "doc": "Generate assets/themes-docs.css from the themes repo.",
+     "line": 159
     }
    ]
   },
@@ -299,56 +332,76 @@
      "kind": "function",
      "signature": "iter_source_files(root, extensions)",
      "doc": "Yield (absolute_path, relative_path) for source files under ``root``.\n\nWalks recursively, skipping SKIP_DIRS and hidden directories, and yields\nin sorted order so generated output is deterministic across runs (stable\ndiffs in git when only one docstring changed).",
-     "line": 58
+     "line": 59
     },
     {
      "name": "python_signature",
      "kind": "function",
      "signature": "python_signature(node)",
      "doc": "Reconstruct a readable ``name(args) -> ret`` signature from an AST node.\n\nUses ``ast.unparse`` on the arguments node (Python 3.9+) so defaults and\nannotations survive exactly as written. Falls back to ``name(...)`` if\nunparsing fails for any reason — a degraded signature beats a crash.",
-     "line": 74
+     "line": 75
     },
     {
      "name": "extract_python",
      "kind": "function",
      "signature": "extract_python(path)",
      "doc": "Extract module + symbol docstrings from one Python file via ``ast``.\n\nReturns {\"doc\": module_doc_or_None, \"symbols\": [...]}. Nested functions\nare included with dotted names (``outer.inner``, ``Class.method``) so the\nrendered page shows where a symbol lives. Symbols without docstrings are\nstill listed (doc=None) — the coverage gap is information, and the site\nrenders it as \"undocumented\" rather than hiding it.",
-     "line": 94
+     "line": 95
     },
     {
      "name": "extract_python.visit",
      "kind": "function",
      "signature": "visit(node, prefix)",
      "doc": "Recursively collect class/function symbols under ``node``.",
-     "line": 107
+     "line": 108
     },
     {
      "name": "clean_jsdoc",
      "kind": "function",
      "signature": "clean_jsdoc(raw)",
      "doc": "Strip the leading ``*`` gutter from a JSDoc block body.\n\nKeeps @param/@returns lines verbatim — the renderer displays them as\npart of the doc text rather than trying to be cleverer than the author.",
-     "line": 150
+     "line": 151
     },
     {
      "name": "extract_javascript",
      "kind": "function",
      "signature": "extract_javascript(path)",
      "doc": "Extract JSDoc blocks from one JavaScript file, paired with declarations.\n\nThe first JSDoc block in a file, if it starts at the top and is followed\nby a ``@module`` tag or no declaration, is treated as the module doc.\nEvery other block becomes a symbol named after the declaration on the\nnext non-empty line; a block with no recognisable declaration is kept\nwith kind \"note\" so prose never silently disappears from the manual.",
-     "line": 167
+     "line": 168
     },
     {
      "name": "extract_project",
      "kind": "function",
      "signature": "extract_project(slug, root, extensions)",
      "doc": "Run extraction over a whole source tree and build the output document.\n\nFiles with neither a module doc nor any symbols are omitted (empty\n__init__.py files, re-export shims) — the manual lists what has content.",
-     "line": 217
+     "line": 218
     },
     {
      "name": "main",
      "kind": "function",
      "signature": "main(argv=None)",
      "doc": "CLI entry point: parse args, extract, write JSON, print a summary.",
-     "line": 249
+     "line": 250
+    }
+   ]
+  },
+  {
+   "path": "tools/make-embed-snapshots.js",
+   "doc": null,
+   "symbols": [
+    {
+     "name": "(note, line 12)",
+     "kind": "note",
+     "signature": "'use strict';",
+     "doc": "Regenerate the committed rendered-home snapshots the casu\nembed gate validates (casu.json embed.declarations\nrendered_entry): one repo, two faces (docs + wiki), each\nwith its own identity, and the layout template's metadata\nvalues are placeholders doctor cannot parse literally.\nThe snapshots are the rendered truth; tests/test-embed.js\npins their <head> against a fresh render so they cannot\ngo stale silently. Run after any layout/identity change:\n  node tools/make-embed-snapshots.js",
+     "line": 12
+    },
+    {
+     "name": "renderHome",
+     "kind": "function",
+     "signature": "renderHome(mode)",
+     "doc": " Render one face's home page exactly as the router serves it.",
+     "line": 24
     }
    ]
   },
@@ -402,28 +455,272 @@
   },
   {
    "path": "tools/migrate_wiki.py",
-   "doc": "migrate_wiki.py — copy the living wiki into content/wiki.json for SSR.\n\nSource: ~/workspace/vercel-apps/living-wiki-explorer/data.json (the explorer's\ngenerated dataset: 19 branches, 936 readable entries with full markdown\nbodies, generated 2026-11-23 from the Google Drive living wiki).\n\nThis is a COPY, never a move: the explorer and its data stay exactly where\nthey are. The output keeps everything the docs site needs to server-render\nthe wiki section — branch index, per-branch entry listings, and full entry\npages — in one JSON file the router requires statically:\n\n    {\"generated\": ..., \"source\": ..., \"stats\": {...},\n     \"branches\": [{\"id\", \"name\", \"slug\", \"path\", \"count\",\n                   \"entries\": [{\"id\", \"title\", \"path\", \"modified\",\n                                \"excerpt\", \"body\", \"truncated\"}]}]}\n\nPlates (images) and the journal branch (0 readable entries in the source)\nare not migrated; that remainder is noted on the wiki index page. Re-running\nthis script refreshes the copy from whatever the explorer dataset holds.",
+   "doc": "migrate_wiki.py — copy the living wiki into content/wiki.json for SSR.\n\nSource: ~/workspace/taskitus/living-wiki-explorer/data.json (the\nexplorer's generated dataset, generated 2026-11-23 from the Google\nDrive living wiki: 19 branches, 208 entries carrying full markdown\nbodies; the dataset stats count 936 readable explorer pages and 33\nplates, which are not in this copy).\n\nThis is a COPY, never a move: the explorer and its data stay exactly where\nthey are. The output keeps everything the docs site needs to server-render\nthe wiki section — branch index, per-branch entry listings, and full entry\npages — in one JSON file the router requires statically:\n\n    {\"generated\": ..., \"source\": ..., \"stats\": {...},\n     \"branches\": [{\"id\", \"name\", \"slug\", \"path\", \"count\",\n                   \"entries\": [{\"id\", \"title\", \"path\", \"modified\",\n                                \"excerpt\", \"body\", \"truncated\"}]}]}\n\nPlates (images) are not copied, and the journal branch carries 0\nreadable entries in the source. Re-running this script refreshes the\ncopy from whatever the explorer dataset holds — that changes what the\npublic wiki serves, so it is a deliberate act, not a refresh chore.",
    "symbols": [
     {
      "name": "slugify",
      "kind": "function",
      "signature": "slugify(name)",
      "doc": "Turn a branch name into a URL slug (lowercase, dashes, ascii-ish).",
-     "line": 33
+     "line": 36
     },
     {
      "name": "migrate",
      "kind": "function",
      "signature": "migrate(source=SOURCE, out=OUT)",
      "doc": "Read the explorer dataset, reshape it, write content/wiki.json.\n\nBranch slugs are made unique with a numeric suffix on collision, since\nbranch names are human prose (\"Night Packet — Topic Queue\") and two\ncould slugify alike. Entry bodies are carried verbatim.",
-     "line": 39
+     "line": 42
+    }
+   ]
+  },
+  {
+   "path": "tools/preview-server.py",
+   "doc": "Docs/wiki-face server for the box (the preview-docs/preview-wiki units).\n\nThe box has no node, so this stdlib-python server ports api/router.js\n(home, project sections, prose manuals, generated code reference, wiki\nsignpost and branch/entry pages, /api/* json, ?format=txt/json twins,\nstatic /assets). It is the serving process for both faces: the driver\nstages it beside the dist tree as server_file, and the canonical\nhostnames route to these units — a preview deploy of docs/wiki is a\ncanonical content change. Keep its rendered copy in sync with api/*.js.\n\nPrefix-aware per docs/preview-environment.md (trackist repo): canonical\n/docs on preview.casuconsulto.click, legacy /preview/docs on\ncloud.casuconsulto.click. The docs.preview.casuconsulto.click vhost is\nroot-shaped (--host-prefix docs.preview.casuconsulto.click=, empty\nprefix): / serves the manual with root-relative links, and /docs/...\nstill resolves on that host because the ssr preview_origin points at\nhttps://docs.preview.casuconsulto.click/docs. Root-relative links are\nrewritten under the prefix; og:url stays canonical. The server sends\nx-robots-tag: noindex, nofollow; caddy strips it on canonical hosts.\n\nUsage: preview-server.py --root <staged dist> --port 8011\n       [--mode docs|wiki]\n       [--prefix /docs] [--prefix /preview/docs]\n       [--host-prefix docs.preview.casuconsulto.click=]\n\n--mode wiki serves the living-wiki face (port of api/_wiki.js:\nhome, /<branch>/, /entry/<id>/, same json/txt twins and\n/api/wiki.json) from content/wiki.json, the explorer-dataset\nsnapshot generated 2026-11-23. The explorer itself keeps its own\npreview label (explorer.preview.casuconsulto.click).",
+   "symbols": [
+    {
+     "name": "esc",
+     "kind": "function",
+     "signature": "esc(value)",
+     "doc": "Escape text for html, mirroring api/_lib esc().",
+     "line": 47
+    },
+    {
+     "name": "inline",
+     "kind": "function",
+     "signature": "inline(text)",
+     "doc": "Inline markdown on escaped text: code, evidence footnotes\n([[01.2]](/path#anchor) -> superscript marker, mirroring api/_lib),\nlinks, bold, italic.",
+     "line": 54
+    },
+    {
+     "name": "inline.keep",
+     "kind": "function",
+     "signature": "keep(m)",
+     "doc": "Stash a code span so later inline passes leave it alone.",
+     "line": 60
+    },
+    {
+     "name": "render_markdown",
+     "kind": "function",
+     "signature": "render_markdown(md)",
+     "doc": "Port of api/_lib renderMarkdown: headings, fences, tables, flat\nlists, blockquotes, rules, paragraphs.",
+     "line": 75
+    },
+    {
+     "name": "render_markdown.is_table_sep",
+     "kind": "function",
+     "signature": "is_table_sep(s)",
+     "doc": "True for a markdown table separator row (|---|---|).",
+     "line": 81
+    },
+    {
+     "name": "markdown_to_text",
+     "kind": "function",
+     "signature": "markdown_to_text(md)",
+     "doc": "Port of api/_lib markdownToText for the txt twin.",
+     "line": 134
+    },
+    {
+     "name": "Store",
+     "kind": "class",
+     "signature": "class Store(object)",
+     "doc": "Manifest + wiki + generated docs + prose, read from the staged root.",
+     "line": 142
+    },
+    {
+     "name": "Store.__init__",
+     "kind": "method",
+     "signature": "__init__(self, root)",
+     "doc": "Load manifest, wiki snapshot, and generated docs from root.",
+     "line": 145
+    },
+    {
+     "name": "Store.project",
+     "kind": "method",
+     "signature": "project(self, slug)",
+     "doc": "Manifest entry for slug, or None.",
+     "line": 159
+    },
+    {
+     "name": "Store.prose_for",
+     "kind": "method",
+     "signature": "prose_for(self, project, file=None)",
+     "doc": "Prose payload for a project: single file, or one manual from\na prose directory with sibling titles for the nav.",
+     "line": 163
+    },
+    {
+     "name": "layout",
+     "kind": "function",
+     "signature": "layout(page, prefix)",
+     "doc": "Port of api/_lib layout for the docs face, prefix-aware links,\ncanonical og:url on production.",
+     "line": 190
+    },
+    {
+     "name": "layout_wiki",
+     "kind": "function",
+     "signature": "layout_wiki(page, prefix)",
+     "doc": "Wiki-face layout: embed identity from casu.json wiki declaration.",
+     "line": 261
+    },
+    {
+     "name": "docs_counterpart_html",
+     "kind": "function",
+     "signature": "docs_counterpart_html(store, branch_slug)",
+     "doc": "Port of api/_wiki docsCounterpartHtml.",
+     "line": 332
+    },
+    {
+     "name": "wiki_home_page",
+     "kind": "function",
+     "signature": "wiki_home_page(store)",
+     "doc": "Port of api/_wiki wikiHomePage.",
+     "line": 346
+    },
+    {
+     "name": "wiki_branch_page",
+     "kind": "function",
+     "signature": "wiki_branch_page(store, slug)",
+     "doc": "Port of api/_wiki wikiBranchPage.",
+     "line": 395
+    },
+    {
+     "name": "wiki_entry_page",
+     "kind": "function",
+     "signature": "wiki_entry_page(store, entry_id)",
+     "doc": "Port of api/_wiki wikiEntryPage.",
+     "line": 434
+    },
+    {
+     "name": "resolve_page_wiki",
+     "kind": "function",
+     "signature": "resolve_page_wiki(store, parts)",
+     "doc": "Wiki-face routing, mirroring api/router resolvePage mode=wiki.",
+     "line": 465
+    },
+    {
+     "name": "project_card",
+     "kind": "function",
+     "signature": "project_card(p)",
+     "doc": "Port of api/_home projectCard: one index card per project.",
+     "line": 476
+    },
+    {
+     "name": "home_page",
+     "kind": "function",
+     "signature": "home_page(store)",
+     "doc": "Port of api/_home homePage.",
+     "line": 490
+    },
+    {
+     "name": "repo_html",
+     "kind": "function",
+     "signature": "repo_html(repo)",
+     "doc": "Mirror of api/_project repoHtml: owner/repo refs link to github.",
+     "line": 553
+    },
+    {
+     "name": "project_page",
+     "kind": "function",
+     "signature": "project_page(store, slug, prose_file=None)",
+     "doc": "Port of api/_project projectPage.",
+     "line": 559
+    },
+    {
+     "name": "code_page",
+     "kind": "function",
+     "signature": "code_page(store, slug)",
+     "doc": "Port of api/_project codePage (generated reference).",
+     "line": 620
+    },
+    {
+     "name": "wiki_signpost",
+     "kind": "function",
+     "signature": "wiki_signpost(parts)",
+     "doc": "Port of api/_wiki wikiSignpostPage.",
+     "line": 660
+    },
+    {
+     "name": "data_payload",
+     "kind": "function",
+     "signature": "data_payload(store, parts)",
+     "doc": "Port of api/_data dataPayload.",
+     "line": 678
+    },
+    {
+     "name": "resolve_page",
+     "kind": "function",
+     "signature": "resolve_page(store, parts)",
+     "doc": "Docs-face routing, mirroring api/router resolvePage.",
+     "line": 715
+    },
+    {
+     "name": "make_handler",
+     "kind": "function",
+     "signature": "make_handler(store, prefixes, host_prefixes=None, mode='docs')",
+     "doc": "Build the request handler bound to a store and url prefixes.",
+     "line": 732
+    },
+    {
+     "name": "make_handler.Handler",
+     "kind": "class",
+     "signature": "class Handler(BaseHTTPRequestHandler)",
+     "doc": "Request handler: token, assets, pages with json/txt twins.",
+     "line": 735
+    },
+    {
+     "name": "make_handler.Handler.log_message",
+     "kind": "function",
+     "signature": "log_message(self, *args)",
+     "doc": "Silence per-request stderr logging.",
+     "line": 740
+    },
+    {
+     "name": "make_handler.Handler.send_body",
+     "kind": "function",
+     "signature": "send_body(self, status, ctype, body)",
+     "doc": "Send a complete response (headers + body; HEAD: headers).",
+     "line": 744
+    },
+    {
+     "name": "make_handler.Handler.do_GET",
+     "kind": "function",
+     "signature": "do_GET(self)",
+     "doc": "GET: route through handle_req.",
+     "line": 758
+    },
+    {
+     "name": "make_handler.Handler.do_HEAD",
+     "kind": "function",
+     "signature": "do_HEAD(self)",
+     "doc": "HEAD: route through handle_req, body suppressed.",
+     "line": 762
+    },
+    {
+     "name": "make_handler.Handler.handle_req",
+     "kind": "function",
+     "signature": "handle_req(self)",
+     "doc": "Route one request: deploy token, asset, page, or 404.",
+     "line": 766
+    },
+    {
+     "name": "make_handler.Handler.serve_asset",
+     "kind": "function",
+     "signature": "serve_asset(self, raw)",
+     "doc": "Serve a file under assets/ only; anything else 404s.",
+     "line": 835
+    },
+    {
+     "name": "main",
+     "kind": "function",
+     "signature": "main()",
+     "doc": "Parse args, load the store, serve forever.",
+     "line": 850
     }
    ]
   }
  ],
  "stats": {
-  "modules": 10,
-  "symbols": 51,
-  "documented": 51
+  "modules": 14,
+  "symbols": 90,
+  "documented": 90
  }
 }

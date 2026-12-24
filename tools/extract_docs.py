@@ -52,7 +52,8 @@ import sys
 
 # Directories that never contain documentable first-party source.
 SKIP_DIRS = {"node_modules", "__pycache__", ".git", ".vercel", "build",
-             "dist", "assets", "content", "shipped_presets", ".venv"}
+             "dist", "assets", "content", "shipped_presets", ".venv",
+             "tests"}
 
 
 def iter_source_files(root, extensions):

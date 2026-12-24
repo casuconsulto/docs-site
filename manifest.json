@@ -5,7 +5,7 @@
    "endpoints": [
     {
      "label": "live app",
-     "url": "https://gigglebitch.casuconsulto.click/"
+     "url": "https://glitch.casuconsulto.click/"
     },
     {
      "label": "api",
@@ -13,17 +13,17 @@
     }
    ],
    "generated": "content/generated/gigglebitch-core.json",
-   "live": "https://gigglebitch.casuconsulto.click/",
+   "live": "https://glitch.casuconsulto.click/",
    "name": "gigglebitch-core",
    "prose": "content/prose/gigglebitch-core.md",
-   "repo": "ozmos343/gigglebitch-core",
+   "repo": "casuconsulto/gigglebitch-core",
    "slug": "gigglebitch-core",
    "status": "documented",
    "wiki_slug": "creative",
    "docs_slug": "gigglebitch-core"
   },
   {
-   "description": "one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. force graph, 2d dasher-inspired continuous navigation, 3d waypoint spheres (parked).",
+   "description": "one etymology database, several views for exploring it. start at a modern word, work back to its roots, find other words that share a root. a force graph (words as a constellation) and 2d dasher-inspired continuous navigation (zooming through the word tree).",
    "endpoints": [
     {
      "label": "live (wordspace)",
@@ -34,14 +34,14 @@
    "live": "https://wordspace.casuconsulto.click/",
    "name": "etymography",
    "prose": "content/prose/etymography.md",
-   "repo": "ozmos343/etymography",
+   "repo": "casuconsulto/etymography",
    "slug": "etymography",
    "status": "documented",
    "wiki_slug": "agent-projects",
    "docs_slug": "etymography"
   },
   {
-   "description": "pub-sub wake system so scripts can trigger work in muse. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.",
+   "description": "pub-sub wake system so scripts can trigger work in muse, the agent product tacitus (oz's ai agent) runs in. a publisher signs an event (ed25519), a hook polling a spool file wakes tacitus, the harness verifies and extracts the payload, the work happens, the result lands in a reply spool.",
    "endpoints": [
     {
      "label": "live page",
@@ -56,7 +56,7 @@
    "live": "https://bidipoqo.casuconsulto.click/",
    "name": "bidipoqo / wake-trigger",
    "prose": "content/prose/bidipoqo.md",
-   "repo": "ozmos343/wake-trigger",
+   "repo": "casuconsulto/wake-trigger",
    "slug": "bidipoqo",
    "status": "documented",
    "wiki_slug": "agent-projects",
@@ -93,34 +93,34 @@
    "docs_slug": "discourse"
   },
   {
-   "description": "how shipping works without eating vercel's 100-per-rolling-24h quota: three channels (vercel budgeted, ingest unbudgeted, preview on the cloudzy box), per-project allotments with borrowing argued out loud, one driver as the only sanctioned deploy path, shadow mode before the gate, and content/data/templates publishing as provenance-carrying bundles to our own infrastructure instead of whole-site uploads.",
+   "description": "how shipping works: one deployment driver, a registry of declarative per-project manifests, preview/service/ingest channels on oz's own servers, a ledger of what shipped and why, and a deploy token that only counts when it is observed live on the deployed surface. the budget in the name is history — a retired hosting quota; the driver, the reasons, and the proof are the system.",
    "endpoints": [
     {
      "label": "budget api",
      "url": "https://api.casuconsulto.click/budget"
     },
     {
-     "label": "ingest api",
-     "url": "https://api.casuconsulto.click/ingest"
+     "label": "budget health",
+     "url": "https://api.casuconsulto.click/budget/health"
     },
     {
-     "label": "budget spec",
-     "url": "https://github.com/ozmos343/deploy-budget/blob/main/SPEC.md"
+     "label": "repo",
+     "url": "https://github.com/casuconsulto/deploy-budget"
     },
     {
-     "label": "ingest spec",
-     "url": "https://github.com/ozmos343/deploy-budget/blob/main/INGEST-SPEC.md"
+     "label": "driver manual",
+     "url": "https://github.com/casuconsulto/deploy-budget/blob/main/docs/driver.md"
     },
     {
      "label": "specs archive",
-     "url": "https://github.com/ozmos343/specs"
+     "url": "https://github.com/casuconsulto/specs"
     }
    ],
    "generated": null,
    "live": null,
    "name": "deployment budget + ingest",
    "prose": "content/prose/deployment-budget.md",
-   "repo": "ozmos343/deploy-budget",
+   "repo": "casuconsulto/deploy-budget",
    "slug": "deployment-budget",
    "status": "documented",
    "wiki_slug": "agent-projects",
@@ -142,28 +142,28 @@
    "live": "https://kinesys.casuconsulto.click/",
    "name": "kinesys",
    "prose": "content/prose/kinesys.md",
-   "repo": "ozmos343/kinesys-service (frontend: ozmos343/kinesys)",
+   "repo": "casuconsulto/kinesys-service (frontend: casuconsulto/kinesys)",
    "slug": "kinesys",
    "status": "documented",
    "wiki_slug": "creative",
    "docs_slug": "kinesys"
   },
   {
-   "description": "the irc bot ([0], formerly extendobot): plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. the model prose section — a full modular reference manual set, copied here verbatim.",
+   "description": "the irc bot [0] (formerly extendobot), written in ruby: plugin architecture, hot reload, flood throttling, ai/ollama integration, sqlite storage. a modular reference manual set: architecture inventory, plugin development, database, auth, operations.",
    "endpoints": [],
    "generated": null,
    "live": null,
    "name": "tcpbot",
    "prose": "content/prose/tcpbot/",
    "proseIndex": "README.md",
-   "repo": "ozmos343/tcpbot",
+   "repo": "casuconsulto/tcpbot",
    "slug": "tcpbot",
    "status": "documented",
    "wiki_slug": "agent-projects",
    "docs_slug": "tcpbot"
   },
   {
-   "description": "the operators manual itself. one catch-all vercel function dispatching to underscore-prefixed handlers, manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings. born documented.",
+   "description": "the operators manual itself, and its sibling the living wiki: one codebase, two faces. manifest-driven sections, server-rendered html with json/txt twins, code docs generated from its own docstrings, served by a small python service on oz's own box.",
    "endpoints": [
     {
      "label": "manifest json",
@@ -178,7 +178,7 @@
    "live": "https://docs.casuconsulto.click/",
    "name": "docs-site (this site)",
    "prose": "content/prose/docs-site.md",
-   "repo": "ozmos343/docs-site",
+   "repo": "casuconsulto/docs-site",
    "slug": "docs-site",
    "status": "documented",
    "wiki_slug": "about-the-wiki",
@@ -202,13 +202,13 @@
    "name": "how i talk to the machine",
    "prose": "content/prose/how-i-talk-to-the-machine/",
    "proseIndex": "README.md",
-   "repo": "ozmos343/docs-site",
+   "repo": "casuconsulto/docs-site",
    "slug": "how-i-talk-to-the-machine",
    "status": "documented",
    "wiki_slug": "methods"
   },
   {
-   "description": "the web music player — 1,460+ tracks across soundcloud, suno and the archives.",
+   "description": "la.playa, the web music player for oz's own catalog: soundcloud and suno tracks with cover art, inline playback, play counts and listening time kept as receipts, year-end recaps.",
    "endpoints": [
     {
      "label": "live",
@@ -219,14 +219,14 @@
    "live": "https://tunes.casuconsulto.click/",
    "name": "player (la.playa)",
    "prose": null,
-   "repo": "ozmos343/player",
+   "repo": "casuconsulto/player",
    "slug": "player",
    "status": "pending",
    "wiki_slug": "creative",
    "docs_slug": "player"
   },
   {
-   "description": "the personal dashboard — 13 themes, manifest-driven sections planned.",
+   "description": "your muse dash — oz's personal dashboard, passcode-gated: what needs him, what is moving, what is parked, in one glance.",
    "endpoints": [
     {
      "label": "live",
@@ -237,40 +237,50 @@
    "live": "https://dashboard.casuconsulto.click/",
    "name": "dashboard",
    "prose": null,
-   "repo": "ozmos343/taskitus (dashboard/)",
+   "repo": "casuconsulto/taskitus (dashboard/)",
    "slug": "dashboard",
    "status": "pending",
    "wiki_slug": "agent-projects",
    "docs_slug": "dashboard"
   },
   {
-   "description": "the music library data behind la.playa — seed catalog, audio hosting, listen ids.",
-   "endpoints": [],
+   "description": "every track oz actually made, one at a time: 626 tracks across 28 soundcloud accounts, with a player and a place for his own notes.",
+   "endpoints": [
+    {
+     "label": "live",
+     "url": "https://music.casuconsulto.click/"
+    }
+   ],
    "generated": null,
-   "live": null,
+   "live": "https://music.casuconsulto.click/",
    "name": "music",
    "prose": null,
-   "repo": "ozmos343/taskitus (music/)",
+   "repo": "casuconsulto/taskitus (music/)",
    "slug": "music",
    "status": "pending",
    "wiki_slug": "creative",
    "docs_slug": "music"
   },
   {
-   "description": "the random website generator.",
-   "endpoints": [],
+   "description": "the random website generator: a slot machine that pays out in websites, deterministic from a seed — same seed, same site, shareable by url.",
+   "endpoints": [
+    {
+     "label": "live",
+     "url": "https://rng.casuconsulto.click/"
+    }
+   ],
    "generated": null,
-   "live": null,
+   "live": "https://rng.casuconsulto.click/",
    "name": "rng",
    "prose": null,
-   "repo": "ozmos343/rng",
+   "repo": "casuconsulto/rng",
    "slug": "rng",
    "status": "pending",
    "wiki_slug": "technomancy",
    "docs_slug": "rng"
   },
   {
-   "description": "casuconsulto.click — the hub linking every subdomain, home of the bouncer ui and api.",
+   "description": "casuconsulto.click itself — the hub linking oz's projects and works in progress, music, writing, and software in one place.",
    "endpoints": [
     {
      "label": "live",
@@ -281,29 +291,33 @@
    "live": "https://casuconsulto.click/",
    "name": "projects hub",
    "prose": null,
-   "repo": "ozmos343/taskitus (projects-hub/)",
+   "repo": "casuconsulto/taskitus (projects-hub/)",
    "slug": "hub",
    "status": "pending",
    "wiki_slug": "agent-projects",
    "docs_slug": "hub"
   },
   {
-   "description": "the central theme schema — one json definition per theme (origin project, preferred font slug, 19 semantic color tokens, palettes as subset overrides, structure tokens carrying the reskin, reasoned escape hatch), generated to canonical or per-project adapter css and vendored at build time. global set: dashboard 13 + playa = 14; selectors segregate by origin project. operators-manual chapter pending — the repo readme (model + opt-in) and schema.md (token reference with evidence) are the source of truth meanwhile, and the chapter should link those rather than duplicating the token table.",
+   "description": "the central theme set for casuconsulto.click: 24 themes, each a reskin (a visual language, not a recolor) with palettes as color schemes inside it and a preferred font that follows the theme. definitions are json data, generated to css and vendored at build time; the selector component is served fresh from themes.casuconsulto.click so every project shares one picker.",
    "endpoints": [
     {
+     "label": "live",
+     "url": "https://themes.casuconsulto.click/"
+    },
+    {
      "label": "repo",
-     "url": "https://github.com/ozmos343/themes"
+     "url": "https://github.com/casuconsulto/themes"
     },
     {
      "label": "schema reference",
-     "url": "https://github.com/ozmos343/themes/blob/main/schema.md"
+     "url": "https://github.com/casuconsulto/themes/blob/main/schema.md"
     }
    ],
    "generated": null,
-   "live": null,
+   "live": "https://themes.casuconsulto.click/",
    "name": "themes (central schema)",
    "prose": null,
-   "repo": "ozmos343/themes",
+   "repo": "casuconsulto/themes",
    "slug": "themes",
    "status": "pending",
    "wiki_slug": "agent-projects",
@@ -317,6 +331,6 @@
   "name": "docs.casuconsulto.click",
   "title": "operators manual",
   "wikiBaseUrl": "https://wiki.casuconsulto.click",
-  "split": "two sites, one system (oz, Dec 11 2026): docs.casuconsulto.click = technical/operational documentation; wiki.casuconsulto.click = personal, vibes-oriented documentation about oz's life. each project may declare wiki_slug (its counterpart branch on the wiki side) and docs_slug; cross-links render both ways."
+  "split": "two sites, one system: docs.casuconsulto.click = technical/operational documentation; wiki.casuconsulto.click = personal documentation about oz's life. each project may declare wiki_slug (its counterpart branch on the wiki side) and docs_slug; cross-links render both ways."
  }
 }

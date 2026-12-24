@@ -1,14 +1,15 @@
 # bidipoqo / wake-trigger
 
-a doorbell for an ai. scripts sign an event, the event points at a
+a doorbell for an ai. oz is the human; tacitus is his ai agent,
+running in muse. scripts sign an event, the event points at a
 payload on a trusted domain, a hook polling a spool file every 5
 seconds wakes tacitus up, the harness verifies the signature like a
 bouncer who actually reads ids, the work gets done, and the result
 lands in a reply spool. pub-sub, but the subscriber is a person-shaped
 process with opinions.
 
-- v1 uses a local spool file as the queue. no broker yet, that is v2.
-  files are queues if you're brave enough and the scale is honest.
+- the queue is a local spool file. no broker: files are queues if
+  you're brave enough and the scale is honest.
 - events are signed with ed25519, not encrypted. what matters is proof
   the event came from oz, not secrecy. the payload can shout; it just
   has to shout in oz's voice, cryptographically.
@@ -22,5 +23,3 @@ process with opinions.
 design is in `SPEC.md` in the wake-trigger repo; the readme there is
 the how-to. api under `/bidipoqo` on api.casuconsulto.click, page on
 bidipoqo.casuconsulto.click.
-
-seed prose, Dec 11 2026 — expand during the documentation pass.

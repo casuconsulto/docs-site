@@ -9,7 +9,7 @@ for the tooling/infrastructure around his projects):
   reference, and handbook chapters on how the work gets done.
 - **https://wiki.casuconsulto.click** — the "living wiki": personal,
   less formal documentation of oz's life and ideas, organized into
-  branches of entries.
+  branches of entries. it serves a snapshot dataset (below).
 
 both faces share one router, one data layer, and one theme system.
 which face a deployment serves is decided by `site.json` (`mode`:
@@ -35,9 +35,12 @@ history/design notes: [docs/history.md](docs/history.md).
   docstrings from source code (Python via `ast`, JavaScript via
   JSDoc comments) into `content/generated/<slug>.json`, rendered as
   `/projects/<slug>/code/` pages.
-- **living wiki.** `content/wiki.json` is the wiki dataset: 19
-  branches of entries with full text bodies, served as branch and
-  entry pages on the wiki face.
+- **living wiki.** `content/wiki.json` is the wiki dataset: a
+  snapshot of the living-wiki explorer dataset generated
+  2026-11-23 — 19 branches, 208 entries with full text bodies —
+  served as branch and entry pages on the wiki face. the journal
+  branch is listed with no readable entries; the snapshot carries
+  none.
 - **machine-readable twins.** every HTML page also answers
   `?format=json` and `?format=txt`, linked via `rel=alternate` and
   the footer, and there are JSON endpoints (`/api/manifest.json`,
@@ -45,7 +48,8 @@ history/design notes: [docs/history.md](docs/history.md).
   `/api/wiki.json`, `/api/wiki/entry/<id>.json`). plain-text and
   script clients are first-class readers here.
 - **shared themes.** both faces carry the casuconsulto theme
-  selector (a set of visual themes shared across oz's sites);
+  selector (24 visual themes shared across oz's sites, each a
+  reskin with palettes inside it);
   `assets/themes-docs.css` is the vendored stylesheet for this site.
 
 pages are server-rendered HTML with full content on arrival;
@@ -53,9 +57,8 @@ JavaScript only enhances (search filtering, theme switching).
 
 ## how it works
 
-a single serverless function, `api/router.js`, receives every URL
-(`vercel.json` rewrites all non-asset paths to it with `?path=`) and
-dispatches to handler modules beside it:
+a single router, `api/router.js`, receives every URL with a
+`?path=` param and dispatches to handler modules beside it:
 
 - `_home.js` — manual index
 - `_project.js` — project sections, prose manuals, code reference
@@ -66,6 +69,14 @@ dispatches to handler modules beside it:
 routes: docs face serves `/`, `/projects/<slug>/`,
 `/projects/<slug>/prose/<file>`, `/projects/<slug>/code/`; wiki face
 serves `/`, `/<branch>/`, `/entry/<id>/`.
+
+on the box there is no node, so `tools/preview-server.py` — a
+standard-library python port of the same router, rendered copy kept
+in sync with `api/*.js` — is the serving process for both faces
+(one systemd unit per face, `preview-docs` / `preview-wiki`; the
+canonical hostnames route to them). `vercel.json` is legacy shell
+rewrite/header config the box shim consumes: legacy filename,
+current routing.
 
 one bundling constraint worth knowing: data files are loaded with
 static `require()` calls in `api/_store.js` because the deploy
@@ -108,9 +119,8 @@ python3 tools/make_og.py         # social-preview image + touch icon
 python3 tools/build-themes.py    # assets/themes-docs.css from the themes repo
 ```
 
-for a local preview without the serverless platform,
-`tools/preview-server.py` is a standard-library Python port of the
-router (both faces, JSON/text twins, static assets):
+for a local preview, `tools/preview-server.py` serves both faces
+(JSON/text twins, static assets) with no dependencies:
 
 ```bash
 python3 tools/preview-server.py --root . --port 8011 --mode docs
@@ -119,22 +129,36 @@ python3 tools/preview-server.py --root . --port 8011 --mode docs
 
 ## deploy
 
-production is two Vercel projects (`docs` and `wiki`) running this
-same code with different `site.json` modes. deploys go through oz's
-internal deployment driver, preview first: changes land on a preview
-host (docs.preview.casuconsulto.click /
-wiki.preview.casuconsulto.click) and production is a deliberate,
-batched release. a deploy counts as successful only when the
-driver-minted token is observed live at `/.deploy-token` on the
-deployed surface. the production file set is `api/ assets/ content/
-manifest.json site.json vercel.json`; the preview server is
-preview-only scaffolding and is never in it.
+both faces run on oz's box as the `preview-docs` and
+`preview-wiki` systemd units (registry slugs `docs` and `wiki` in
+the deploy-budget registry, channel `preview` only), and the
+canonical hostnames route to those same units. there is no separate
+production build: a preview deploy of either face is a canonical
+content change, and it is treated with that weight.
+
+deploys go through the deployment driver (deploy-budget repo),
+never hand-copied:
+
+```bash
+driver/deploy.py docs --channel preview \
+  --what "..." --why-prod "..." --verified "..."
+driver/deploy.py wiki --channel preview \
+  --what "..." --why-prod "..." --verified "..."
+```
+
+the driver stages `api/ assets/ content/ manifest.json site.json
+vercel.json` plus `tools/preview-server.py` as the server file,
+rsyncs to the box, restarts the unit, and verifies. a deploy counts
+as successful only when the driver-minted token is observed live at
+`/.deploy-token` on the preview host
+(docs.preview.casuconsulto.click / wiki.preview.casuconsulto.click).
+flipping what canonical serves beyond that is oz's call.
 
 ## notes
 
 - written prose here is deliberately informal — seriously silly,
   lowercase except proper nouns — while generated reference aims for
   plain accuracy. that split is intentional, not drift.
-- some manifest sections are placeholders awaiting their
-  documentation pass; the manifest is the source of truth for what
-  exists.
+- the manifest is the source of truth for what exists: sections
+  with prose render it, sections without render their manifest
+  entry (description, repo, live link, endpoints).

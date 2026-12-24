@@ -428,7 +428,7 @@ this page as <a href="${esc(page.path || '/')}${sep}format=json">json</a> ·
  * Send a response with a content type and a modest edge-cache header.
  * Content is committed data, so a short shared cache is safe; writes are
  * deploys, which purge it.
- * @param {object} res - vercel/node response.
+ * @param {object} res - node http response.
  * @param {number} status - http status code.
  * @param {string} type - content-type value.
  * @param {string} body - response body.
@@ -443,7 +443,7 @@ const send = (res, status, type, body) => {
 
 /**
  * Parse the query string of a request url into a plain object.
- * @param {object} req - vercel/node request.
+ * @param {object} req - node http request.
  * @returns {object} query params (first value wins).
  */
 const queryOf = (req) => {

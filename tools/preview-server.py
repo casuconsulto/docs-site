@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Docs/wiki-face preview shim for the cloudzy preview environment.
+"""Docs/wiki-face server for the box (the preview-docs/preview-wiki units).
 
-The box has no node, so this stdlib-python server ports the docs face of
-api/router.js (home, project sections, prose manuals, generated code
-reference, wiki signpost, /api/* json, ?format=txt/json twins, static
-/assets) faithfully enough that preview tests the real server path, not
-a static approximation. Production stays the vercel function; this file
-is preview-only scaffolding and is not in the production deploy set.
+The box has no node, so this stdlib-python server ports api/router.js
+(home, project sections, prose manuals, generated code reference, wiki
+signpost and branch/entry pages, /api/* json, ?format=txt/json twins,
+static /assets). It is the serving process for both faces: the driver
+stages it beside the dist tree as server_file, and the canonical
+hostnames route to these units — a preview deploy of docs/wiki is a
+canonical content change. Keep its rendered copy in sync with api/*.js.
 
 Prefix-aware per docs/preview-environment.md (trackist repo): canonical
 /docs on preview.casuconsulto.click, legacy /preview/docs on
@@ -15,19 +16,19 @@ root-shaped (--host-prefix docs.preview.casuconsulto.click=, empty
 prefix): / serves the manual with root-relative links, and /docs/...
 still resolves on that host because the ssr preview_origin points at
 https://docs.preview.casuconsulto.click/docs. Root-relative links are
-rewritten under the prefix; og:url stays canonical production. Every
-response carries x-robots-tag: noindex, nofollow.
+rewritten under the prefix; og:url stays canonical. The server sends
+x-robots-tag: noindex, nofollow; caddy strips it on canonical hosts.
 
 Usage: preview-server.py --root <staged dist> --port 8011
        [--mode docs|wiki]
        [--prefix /docs] [--prefix /preview/docs]
        [--host-prefix docs.preview.casuconsulto.click=]
 
---mode wiki (dec 20 2026) serves the living-wiki face (port of
-api/_wiki.js: home, /<branch>/, /entry/<id>/, same json/txt twins
-and /api/wiki.json) so wiki.preview + canonical wiki route to a
-real box service instead of the explorer static tree; the explorer
-keeps its own preview label. canonical og:url stays production.
+--mode wiki serves the living-wiki face (port of api/_wiki.js:
+home, /<branch>/, /entry/<id>/, same json/txt twins and
+/api/wiki.json) from content/wiki.json, the explorer-dataset
+snapshot generated 2026-11-23. The explorer itself keeps its own
+preview label (explorer.preview.casuconsulto.click).
 """
 
 import argparse
@@ -57,6 +58,7 @@ def inline(text):
     stash = []
 
     def keep(m):
+        """Stash a code span so later inline passes leave it alone."""
         stash.append("<code>%s</code>" % m.group(1))
         return "\x00%d\x00" % (len(stash) - 1)
 
@@ -77,6 +79,7 @@ def render_markdown(md):
     out, i = [], 0
 
     def is_table_sep(s):
+        """True for a markdown table separator row (|---|---|)."""
         return bool(re.match(r"^\s*\|?[\s:|-]+\|?\s*$", s)) and "-" in s
 
     while i < len(lines):
@@ -140,6 +143,7 @@ class Store:
     """Manifest + wiki + generated docs + prose, read from the staged root."""
 
     def __init__(self, root):
+        """Load manifest, wiki snapshot, and generated docs from root."""
         self.root = root
         with open(os.path.join(root, "manifest.json")) as f:
             self.manifest = json.load(f)
@@ -153,9 +157,12 @@ class Store:
                     self.generated[slug] = json.load(f)
 
     def project(self, slug):
+        """Manifest entry for slug, or None."""
         return next((p for p in self.manifest["projects"] if p["slug"] == slug), None)
 
     def prose_for(self, project, file=None):
+        """Prose payload for a project: single file, or one manual from
+        a prose directory with sibling titles for the nav."""
         if not project.get("prose"):
             return None
         rel = re.sub(r"^content/", "", project["prose"])
@@ -356,16 +363,14 @@ is where the ecosystem explains how it runs; this is where oz explains
 oz — motifs, night packets, hypotheses, the whole beautiful mess of a
 life being documented while it's still being lived. no runbooks here.
 runbooks are next door, wearing a tie.</p>
-<p>%d branches, %d entries with full text,
-migrated from the living-wiki explorer (dataset generated
-%s, source: %s).
-the wiki all grown up, moved into its own house, still leaving dishes in
-the sink.</p>
-<p class="small">migration honesty: every entry whose body the explorer
-dataset carries (%d) is here in full. the explorer also holds
-%s static entry pages and
-%s plates (images) that did
-not migrate in this pass — originals untouched. machine-readable index:
+<p>%d branches, %d entries with full text.
+this is a snapshot: the living-wiki explorer dataset generated
+%s (source: %s),
+copied here whole. the entries are oz's personal documentation as of
+that date — motifs, night packets (overnight writing packets),
+hypotheses — organized into branches. the journal branch is listed
+with no readable entries; the snapshot carries none.</p>
+<p class="small">machine-readable index:
 <a href="/api/wiki.json">/api/wiki.json</a>. operational counterpart:
 <a href="https://docs.casuconsulto.click/">docs.casuconsulto.click</a>.</p>
 <label class="search">filter branches
@@ -375,14 +380,12 @@ not migrate in this pass — originals untouched. machine-readable index:
 %s
 </div>""" % (len(wiki["branches"]), readable,
              esc(wiki.get("generated") or "unknown"),
-             esc(wiki.get("source") or "the living wiki"), readable,
-             esc((wiki.get("stats") or {}).get("readable") or "?"),
-             esc((wiki.get("stats") or {}).get("plates") or "?"), cards)
+             esc(wiki.get("source") or "the living wiki"), cards)
     text = "\n".join(["the living wiki — wiki.casuconsulto.click", ""] +
                      ["- %s (/%s/) %d entries" % (b["name"], b["slug"], len(b["entries"]))
                       for b in wiki["branches"]])
     return {"title": "the living wiki",
-            "description": "the living wiki — personal, vibes-oriented documentation of oz's life. motifs, night packets, hypotheses, the beautiful mess.",
+            "description": "the living wiki — personal documentation of oz's life: motifs, night packets (overnight writing packets), hypotheses. a snapshot of the explorer dataset generated 2026-11-23: 19 branches, 208 entries with full text.",
             "path": "/", "bodyHtml": body, "text": text,
             "json": {"branches": [{"name": b["name"], "slug": b["slug"], "path": b.get("path"),
                                    "count": b.get("count"), "migrated": len(b["entries"])}
@@ -413,10 +416,10 @@ def wiki_branch_page(store, slug):
 <div class="cards">
 %s
 </div>""" % (esc(branch["name"]), len(branch["entries"]),
-             " of %s in the branch — the rest still live only in the explorer's static pages, they'll move in when they move in" % esc(branch["count"])
+             " of %s in the branch" % esc(branch["count"])
              if branch.get("count", 0) > len(branch["entries"]) else "",
              docs_counterpart_html(store, slug),
-             items or '<p>no readable entries migrated for this branch yet. the branch exists, the words are just still in transit.</p>')
+             items or '<p>no readable entries in this branch in the snapshot.</p>')
     return {"title": "%s — the living wiki" % branch["name"],
             "description": "living wiki branch: %s, %d entries." % (branch["name"], len(branch["entries"])),
             "path": "/%s/" % slug, "bodyHtml": body,
@@ -471,6 +474,7 @@ def resolve_page_wiki(store, parts):
 
 
 def project_card(p):
+    """Port of api/_home projectCard: one index card per project."""
     pending = p["status"] != "documented"
     badges = [] if pending else ['<span class="badge">documented</span>']
     if p.get("generated"):
@@ -493,7 +497,8 @@ def home_page(store):
     body = """<p class="kicker">an interactive hitchhiker's guide to oz's life and cognitive/operational ecosystem</p>
 <h1>the operators manual</h1>
 <p class="lede">%s</p>
-<p>here's the deal: oz builds an unreasonable number of systems, and
+<p>here's the deal: oz (the human) builds an unreasonable number of
+systems, often with tacitus (his ai agent), and
 every one of them eventually needs explaining to somebody — future oz,
 a collaborator, an agent waking up cold at 3am. this is where the
 explaining lives, so nobody has to reverse-engineer a deploy script
@@ -519,10 +524,9 @@ sections cross-link both ways. family, not roommates.</p>
 <article class="card" data-search="living wiki entries branches journal motifs identity personal vibes">
 <h3><a href="https://wiki.casuconsulto.click/">the living wiki ↗</a></h3>
 <p>%d branches, %d readable entries of
-personal documentation — the vibes division. if docs is the engine
-room, the wiki is the captain's log, except the captain keeps
-rewriting the log while the ship is moving and occasionally documents
-the documenting.</p>
+personal documentation — the vibes division, served as a snapshot of
+the explorer dataset generated %s.
+if docs is the engine room, the wiki is the captain's log.</p>
 <p class="badges"><a class="badge live" href="https://wiki.casuconsulto.click/">browse ↗</a>
 <a class="badge" href="/api/wiki.json">wiki index json</a></p>
 </article>
@@ -531,11 +535,11 @@ every page on this site answers <code>?format=json</code> and <code>?format=txt<
 because dumb clients are clients too.</p>""" % (
         esc(store.manifest["site"]["description"]),
         "\n".join(project_card(p) for p in documented + pending),
-        len(branches), readable)
+        len(branches), readable, esc(store.wiki.get("generated") or "unknown"))
     text = "\n".join(
         ["the operators manual — docs.casuconsulto.click",
          store.manifest["site"]["description"], "", "projects:"]
-        + ["- %s (/projects/%s/) [%s] %s" % (p["name"], p["slug"], p["status"], p["description"])
+        + ["- %s (/projects/%s/) %s" % (p["name"], p["slug"], p["description"])
            for p in all_p]
         + ["", "living wiki: /wiki/ — %d branches, %d readable entries" % (len(branches), readable),
            "manifest: /api/manifest.json"])
@@ -729,12 +733,16 @@ def make_handler(store, prefixes, host_prefixes=None, mode="docs"):
     """Build the request handler bound to a store and url prefixes."""
 
     class Handler(BaseHTTPRequestHandler):
+        """Request handler: token, assets, pages with json/txt twins."""
+
         protocol_version = "HTTP/1.1"
 
         def log_message(self, *args):
+            """Silence per-request stderr logging."""
             pass
 
         def send_body(self, status, ctype, body):
+            """Send a complete response (headers + body; HEAD: headers)."""
             data = body.encode("utf-8") if isinstance(body, str) else body
             self.send_response(status)
             self.send_header("Content-Type", ctype)
@@ -748,12 +756,15 @@ def make_handler(store, prefixes, host_prefixes=None, mode="docs"):
                 self.end_headers()
 
         def do_GET(self):
+            """GET: route through handle_req."""
             self.handle_req()
 
         def do_HEAD(self):
+            """HEAD: route through handle_req, body suppressed."""
             self.handle_req()
 
         def handle_req(self):
+            """Route one request: deploy token, asset, page, or 404."""
             parsed = urlparse(self.path)
             raw = unquote(parsed.path)
             if raw == "/.deploy-token":
@@ -822,6 +833,7 @@ def make_handler(store, prefixes, host_prefixes=None, mode="docs"):
             return self.send_body(status, "text/html; charset=utf-8", render(page, prefix))
 
         def serve_asset(self, raw):
+            """Serve a file under assets/ only; anything else 404s."""
             rel = os.path.normpath(raw.lstrip("/"))
             full = os.path.join(store.root, rel)
             if not full.startswith(os.path.join(store.root, "assets")) or not os.path.isfile(full):
@@ -836,6 +848,7 @@ def make_handler(store, prefixes, host_prefixes=None, mode="docs"):
 
 
 def main():
+    """Parse args, load the store, serve forever."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", required=True, help="staged docs-site root (dist)")
     ap.add_argument("--port", type=int, default=8011)

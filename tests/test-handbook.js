@@ -124,7 +124,6 @@ for (const needle of ['provenance and evidence: where this manual came from', 'h
   assert(provenance.includes(needle), `provenance chapter covers: ${needle}`);
 }
 assert(index.includes('first intended reader is Thomas'), 'index: Thomas is first reader, not only reader');
-assert(index.includes('YouTube'), 'index: series derivation noted');
 assert(provenance.includes('wider dissemination'), 'provenance: wider dissemination noted');
 // evidence lives in chapter 17; prose footnotes it, numbered by chapter
 const anchors = [];
@@ -177,7 +176,7 @@ const get = (port, p) => new Promise((resolve, reject) => {
     const manifestRaw = fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8');
     assert(!manifestRaw.includes('local:') && !manifestRaw.includes('~/workspace')
       && !manifestRaw.includes('vercel-apps/'), 'no local paths in manifest');
-    assert(section.body.includes('href="https://github.com/ozmos343/docs-site"'),
+    assert(section.body.includes('href="https://github.com/casuconsulto/docs-site"'),
       'handbook repo links to github');
     assert(!section.body.includes('~/workspace'), 'no local path rendered');
 

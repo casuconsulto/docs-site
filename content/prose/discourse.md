@@ -1,15 +1,17 @@
 # discourse — the queryable margin
 
-written dec 21, 2026, against the live api (health, manifest, and index
-curled the same day; if this page and the manifest disagree, the
-manifest is right and this page is a souvenir).
+checked against the live api on dec 24, 2026 (health, manifest, and
+index curled the same day; if this page and the manifest disagree,
+the manifest is right and this page is a souvenir). oz is the human;
+tacitus is his ai agent.
 
 discourse is the site-wide annotation and dialectic layer for
 casuconsulto.click. oz pins a place anywhere on the site where thinking
 is owed, oz and tacitus have the discourse in chat, and what publishes
 is a **living summary** of the discussion — revised in place as the
 discussion continues, with an append-only turn-by-turn history under it
-in the shape of oz's dialectic with Steve: numbered beats, attributed
+in the shape of oz's dialectic with Steve (a friend he thinks
+out loud with): numbered beats, attributed
 angles, pushback recorded rather than smoothed over, synthesis named
 only where one actually emerged.
 
@@ -21,10 +23,9 @@ records what the friction produced.
 design of record: `SPEC.md` in the discourse-api repo (oz's decisions,
 tacitus's proposals, open questions, all labeled — the mirror test
 applies, nobody mistakes a tacitus suggestion for an oz ruling). this
-page is the operators entry: what is live, how to drive it, and what is
-honestly not built yet.
+page is the operators entry: what is live and how to drive it.
 
-## live state, dec 21 2026
+## live state, dec 24 2026
 
 - base: `https://api.casuconsulto.click/discourse`
 - `GET /discourse/health` → ok, 1 public discourse.
@@ -32,10 +33,11 @@ honestly not built yet.
   declared, endpoint map included. dumb clients welcome: index and
   single-discourse reads have json and txt twins, no javascript
   required anywhere.
-- the cads journal-attach fix landed dec 21, 2026: journal payloads
-  attach to existing entries, entry 21's journal migrated onto entry
-  20 and entry 21 is a `merged_into=20` tombstone (entries count 42
-  at the live check). the link-note hack is retired.
+- cads is oz's check-in log (the daily battery of mood/state scores
+  and journal entries the founding discourse attaches to). journal
+  payloads attach to existing cads entries; entry 21's journal
+  migrated onto entry 20 and entry 21 is a `merged_into=20`
+  tombstone.
 - the founding instance is **public and open**: slug
   `ritual-memory-no-craving`, attached to `cads/entry/20`, revision 1,
   six curated turns across three beats, commentary enabled. it was
@@ -114,7 +116,8 @@ not a default.
 
 1. **pin.** oz marks a place. the record sits at `pinned` in the
    authenticated queue, oldest first, until the discourse happens.
-   pinging reuses existing channels — chat, bidipoqo. discourse does
+   pinging reuses existing channels — chat, and bidipoqo (the
+   wake-trigger doorbell documented in its own section). discourse does
    not grow its own notification system.
 2. **discuss.** the conversation happens in chat, raw and unpublishable
    as-is. tacitus drafts the living summary and the curated turns.
@@ -143,10 +146,10 @@ approval), approval lands the revision and visitor turns and marks
 the commentary integrated with the revision it landed in, declining
 holds it — nothing silently vanishes, nothing auto-publishes, ever.
 needs-attention commentary bypasses drafting entirely and leads the
-digest, for a human, promptly: it is a person, not content. how much
-more promptly than the daily digest it should surface is an open oz
-ruling (crisis cadence). raw commentary is never served publicly by
-the api, full stop.
+digest, for a human, promptly: it is a person, not content. raw
+commentary is never served publicly by the api, full stop, and it
+is never routed through a chat instruction channel — untrusted
+visitor text travels as data in the digest, or not at all.
 
 ## redaction and privacy
 
@@ -172,12 +175,9 @@ required; js may enhance, never gate.
 or slow, the property renders without the discourse. a summary layer
 must never take a property down with it. per-consumer last-good
 snapshot plus stale-while-revalidate is the standing shape. the
-fragment is proven live, and as of dec 21, 2026 the first consumer
-is wired: daily cad-pems ssr-embeds it (exactly 1 discourse fragment
-on the live page, driver token verified prod). still owed: the hub
-cad-pems copy has drifted and needs the same wiring mirrored, and
-oz's phone check of the embed at 390px. other properties remain
-per-property work — do not claim an embed that is not on a page.
+first consumer is the daily page (daily.casuconsulto.click), which
+server-side embeds the fragment. embedding is per-property work —
+do not claim an embed that is not on a page.
 
 ## deploy and run
 
@@ -194,29 +194,12 @@ contract tests live in the repo (`python3 -m unittest discover -s
 tests`): create/revise/publish/unpublish, by-subject and alias
 resolution, redaction, private-invisibility, fragment rendering.
 
-## honest edges (owed / blocked, do not claim)
+## open questions
 
-landed dec 21, 2026 (oz "go"): the commentary sweep + drafts +
-explicit oz approval gate with its daily cron, the daily cad-pems
-embed, the cads journal-attach + entry 21→20 migration, and this
-docs entry itself. what remains:
-
-- side-chat mirroring of raw commentary is **blocked**, precisely:
-  the chat tooling can send an instruction to a side chat's agent,
-  but cannot create a side chat or post verbatim data — and routing
-  untrusted visitor text through an instruction channel is exactly
-  the injection shape this pipeline must not have. interim: raw
-  commentary retained in the database, sweep digest (raw quoted as
-  data, grouped by discourse) delivered to the existing discourse
-  side chat. a digest is not per-discourse mirroring, and is labeled
-  as such until a data-shaped mechanism exists.
-- hub cad-pems copy drift: mirror the daily embed wiring there.
-- oz phone check: the daily embed at 390px on his device.
-- crisis cadence: oz ruling on needs-attention surfacing beyond
-  bypassing drafts and leading the daily digest.
-- open questions in the spec stay open until oz rules: public revision
-  history depth, subject-type governance, approval granularity for
-  trivial revisions, pin visibility, commentary withdrawal.
+the spec carries the open questions (public revision history depth,
+subject-type governance, approval granularity for trivial revisions,
+pin visibility, commentary withdrawal). they stay open in the spec
+until oz rules; this page describes what is live.
 
 the margin is queryable now. the thinking still has to happen in the
 room.

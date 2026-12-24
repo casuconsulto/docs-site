@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """migrate_wiki.py — copy the living wiki into content/wiki.json for SSR.
 
-Source: ~/workspace/vercel-apps/living-wiki-explorer/data.json (the explorer's
-generated dataset: 19 branches, 936 readable entries with full markdown
-bodies, generated 2026-11-23 from the Google Drive living wiki).
+Source: ~/workspace/taskitus/living-wiki-explorer/data.json (the
+explorer's generated dataset, generated 2026-11-23 from the Google
+Drive living wiki: 19 branches, 208 entries carrying full markdown
+bodies; the dataset stats count 936 readable explorer pages and 33
+plates, which are not in this copy).
 
 This is a COPY, never a move: the explorer and its data stay exactly where
 they are. The output keeps everything the docs site needs to server-render
@@ -15,9 +17,10 @@ pages — in one JSON file the router requires statically:
                    "entries": [{"id", "title", "path", "modified",
                                 "excerpt", "body", "truncated"}]}]}
 
-Plates (images) and the journal branch (0 readable entries in the source)
-are not migrated; that remainder is noted on the wiki index page. Re-running
-this script refreshes the copy from whatever the explorer dataset holds.
+Plates (images) are not copied, and the journal branch carries 0
+readable entries in the source. Re-running this script refreshes the
+copy from whatever the explorer dataset holds — that changes what the
+public wiki serves, so it is a deliberate act, not a refresh chore.
 """
 
 import json
@@ -26,7 +29,7 @@ import re
 import sys
 
 SOURCE = os.path.expanduser(
-    "~/workspace/vercel-apps/living-wiki-explorer/data.json")
+    "~/workspace/taskitus/living-wiki-explorer/data.json")
 OUT = os.path.join(os.path.dirname(__file__), "..", "content", "wiki.json")
 
 
@@ -65,7 +68,7 @@ def migrate(source=SOURCE, out=OUT):
     doc = {
         "generated": data.get("generated"),
         "source": data.get("source"),
-        "migratedFrom": "vercel-apps/living-wiki-explorer/data.json (copy; original untouched)",
+        "migratedFrom": "taskitus/living-wiki-explorer/data.json (copy; original untouched)",
         "stats": data.get("stats", {}),
         "branches": branches,
     }

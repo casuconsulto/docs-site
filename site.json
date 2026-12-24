@@ -1,4 +1,4 @@
 {
  "mode": "docs",
- "note": "which site this deployment serves: docs | wiki. SITE_MODE env overrides. the wiki vercel project deploys the same code with mode=wiki (see README)."
+ "note": "which site this deployment serves: docs | wiki. SITE_MODE env overrides. the wiki service runs the same code with mode=wiki (see README)."
 }

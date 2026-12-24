@@ -1,6 +1,6 @@
 # [0] AI & Cloud Inference Subsystem Reference
 
-This document details the AI inference architecture in **[0]**, implemented in [plugins/Ollama.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/plugins/Ollama.rb), [classes/CloudInference.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/classes/CloudInference.rb), and [classes/TokenLedger.rb](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/classes/TokenLedger.rb).
+This document details the AI inference architecture in **[0]**, implemented in `plugins/Ollama.rb`, `classes/CloudInference.rb`, and `classes/TokenLedger.rb`.
 
 It covers the multi-provider cloud and local inference engine, API key management, the distilled **Markus** persona, token usage auditing, cycle quota management, and automatic rotation.
 
@@ -132,7 +132,7 @@ It covers the multi-provider cloud and local inference engine, API key managemen
 ## 4. API Key & Credential Storage
 
 ### Method A: `.env` File (Recommended)
-Copy [.env.example](file:///g:/My%20Drive/RAG/The%20Living%20Wiki/agent-projects/NEWPC/extendobot/.env.example) to `.env`:
+Copy `.env.example` to `.env`:
 ```bash
 cp .env.example .env
 ```
