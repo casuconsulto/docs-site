@@ -1,11 +1,16 @@
 {
  "project": "gigglebitch-core",
- "generated": "2026-12-11",
- "sourceRoot": "/home/hatch/workspace/gigglebitch-core/gigglebitch",
+ "generated": "2026-12-24",
+ "sourceRoot": "gigglebitch-core/gigglebitch",
  "modules": [
   {
    "path": "__init__.py",
    "doc": "gigglebitch — the glitch engine (giGLebITCH: GL + ITCH).\n\nimporting the package registers every effect and detector: the\nfilter modules register themselves into EFFECTS / DETECTORS as a\nside effect of import, so consumers never import filters directly\njust to make a name resolvable. the public surface is Pipeline,\nthe EFFECTS / DETECTORS / BLENDS registries, register, and\nseed_from; the dsl lives in gigglebitch.dsl (compile_dsl) and is\ndeliberately not re-exported here, so importing the engine does\nnot drag in the parser for callers that only render.",
+   "symbols": []
+  },
+  {
+   "path": "_bacchus_tables.py",
+   "doc": "generated vocabulary tables for gigglebitch — the declaration is the authored artifact; this file is derived.",
    "symbols": []
   },
   {
@@ -649,623 +654,630 @@
   },
   {
    "path": "dsl.py",
-   "doc": "gigglebitch dsl — the dsl. one line = one layer.\n\nsyntax:\n  layer <effect> <param> <value> ... [as <name>] [blend <blend> [<opacity>]]\n  layer <name> as <effect> <param> <value> ... [blend <blend> [<opacity>]]\n  use <name>                  — re-use a named layer (flat copy)\n  use preset <name>           — inline another preset's layers\n  # comments and blank lines are ignored.\n\nnumbers carry their meaning: 35% is a percent (/100), 1/2 is a\nfraction, 10px is pixels (only on pixel parameters: cell,\nwavelength, window, shift, max_gap), bare numbers are counts or\nplain fractions. ranges keep the .. form, each end may carry %\nor be a fraction: decay 40%..80%, amount 2%..5%. a range rolls\ndeterministically from the seed.\n\nthe blend is how a layer fades into the one below it: `blend screen\n80%` is a screen blend at 80% — the blend picks HOW the layer and\nwhat's underneath combine, the opacity picks HOW MUCH of the layer\nshows, its transparency relative to the original image. `fade` is\naccepted as a synonym for `blend` and means exactly the same thing.\nomitting the blend means normal at 1.0. max 20 layers — a `use`\ncounts as the layers it expands to.\n\na percentage is checked after conversion against the parameter's\ndocumented range (the ranges in primitives.json), and so is every\nplain number — bare, fraction, or px — against the same table.\n60% and 0.6 are the same value and share the same fate: outside\nthe range is a 400 naming the parameter, either way. only the\nfloat parameters whose natural scale is a fraction accept % — they\nare listed in PERCENT_PARAMS below, and the registry carries the\nsame `\"percent\": true` marker (test_builder.py checks the two\nagree, and that PARAM_RANGES agrees with the registry too).\n% is not accepted on int, enum, bool, pixel, frequency or angle\nparameters, or with a space (50 % is an error: the lone % token is\na malformed value, not a percentage).\n\nthe ranges are honest now (Dec 4, 2026 range audit): the ten\n%-params take 0–1, the other float and int ranges were widened to\nwhat the code actually does, and the two genuine guards kept are\nvoronoi cells (4–20, memory) and ascii cell (floor 4, per-glyph\nloop cost). jitter and rotation have no cap — anything that does\nnot break the render is allowed. blur radius has no cap either\n(measured Dec 5, 2026: nothing breaks up to 500; motion is the\nslow one, ~2 s at radius 200 full res, ~5.5 s at 500, previews\ncheap).\n\nnamed layers: `as <name>` names the layer where it is defined\n(names are lowercase [a-z0-9-_], same rules as preset names).\n`use <name>` re-uses it verbatim at the point it appears — a copy,\nnot an alias: editing the named layer later does not retroactively\nchange earlier uses. a named layer must be defined before it is\nused. `use preset <name>` inlines another preset (resolved\nuser > server > global by the caller, through preset_resolver);\na preset's own named layers are resolved inside itself and do not\nleak out.\n\nsubs and aliases (specs/subs-args-design.md): a sub is a named\ngroup of filters — a subroutine — defined once, `sub <name>(<arg>,\n...) {` ... `}`, and referenced by its bare name. arguments are\ndeclared in the signature (name is optional, name: <default> is\noptional with a default, name! is required) and referenced in the\nbody with $ (threshold $edge). it renders against a snapshot of\nthe canvas as it was before the sub started; inner lines run\nserially, each with its own blend; the group result blends back\ninto the snapshot with the blend on the reference line. a sub is\nsealed: inner lines only ever see the previous layer's output,\nnever the sub's base. an alias is a parametrized single effect —\n`alias <name> <effect> <param> <value> ...` — with `?` (or\n`?name`) where a value is supplied at the use site; a `?` hole is\noptional — leave it out and the parameter is omitted. `?` is for\naliases only; subs use declared arguments and $. layers, subs and\naliases share one namespace per file; a name is only ever one\nkind of thing. definitions count 0 toward the 20-layer cap; a sub\nreference counts the layers its expansion produces. definitions\nmay nest inside a sub body; they register in the one global\nnamespace at their file position.\n\nerrors are dsl:line:col: message, with a \"did you mean\" suggestion\nwhere the registry can offer one. parsing is tolerant per line:\nparse_layers returns every error it found, so the ide can show\nthem all at once; compile_dsl raises DslValidationError carrying\nthe list (a ValueError subclass, so existing `except ValueError`\nhandling still works, with str() as the first error).",
+   "doc": "gigglebitch dsl — the dsl. one line = one layer.\n\nsyntax:\n  layer <effect> <param> <value> ... [as <name>] [blend <blend> [<opacity>]]\n  layer <name> as <effect> <param> <value> ... [blend <blend> [<opacity>]]\n  use <name>                  — re-use a named layer (flat copy)\n  use preset <name>           — inline another preset's layers\n  # comments and blank lines are ignored.\n\nnumbers carry their meaning: 35% is a percent (/100), 1/2 is a\nfraction, 10px is pixels (only on pixel parameters: cell,\nwavelength, window, shift, max_gap), bare numbers are counts or\nplain fractions. ranges keep the .. form, each end may carry %\nor be a fraction: decay 40%..80%, amount 2%..5%. a range rolls\ndeterministically from the seed.\n\nthe blend is how a layer fades into the one below it: `blend screen\n80%` is a screen blend at 80% — the blend picks HOW the layer and\nwhat's underneath combine, the opacity picks HOW MUCH of the layer\nshows, its transparency relative to the original image. `fade` is\naccepted as a synonym for `blend` and means exactly the same thing.\nomitting the blend means normal at 1.0. max 20 layers — a `use`\ncounts as the layers it expands to.\n\na percentage is checked after conversion against the parameter's\ndocumented range, and so is every\nplain number — bare, fraction, or px — against the same table.\n60% and 0.6 are the same value and share the same fate: outside\nthe range is a 400 naming the parameter, either way. only the\nfloat parameters whose natural scale is a fraction accept % — they\nare the PERCENT_PARAMS below. both tables are generated:\ndeclaration.json is the authored artifact (bacchus-nauer),\n_bacchus_tables.py is derived from it and hash-stamped, and\ntest_bacchus_drift.py fails if the two drift. there is no second\nhand copy left to cross-check.\n% is not accepted on int, enum, bool, pixel, frequency or angle\nparameters, or with a space (50 % is an error: the lone % token is\na malformed value, not a percentage).\n\nthe ranges are honest now (Dec 4, 2026 range audit): the\n%-params mostly take 0–1, the other float and int ranges were widened to\nwhat the code actually does, and the two genuine guards kept are\nvoronoi cells (4–20, memory) and ascii cell (floor 4, per-glyph\nloop cost). jitter and rotation have no cap — anything that does\nnot break the render is allowed. blur radius has no cap either\n(measured Dec 5, 2026: nothing breaks up to 500; motion is the\nslow one, ~2 s at radius 200 full res, ~5.5 s at 500, previews\ncheap).\n\nnamed layers: `as <name>` names the layer where it is defined\n(names are lowercase [a-z0-9-_], same rules as preset names).\n`use <name>` re-uses it verbatim at the point it appears — a copy,\nnot an alias: editing the named layer later does not retroactively\nchange earlier uses. a named layer must be defined before it is\nused. `use preset <name>` inlines another preset (resolved\nuser > server > global by the caller, through preset_resolver);\na preset's own named layers are resolved inside itself and do not\nleak out.\n\nsubs and aliases (specs/subs-args-design.md): a sub is a named\ngroup of filters — a subroutine — defined once, `sub <name>(<arg>,\n...) {` ... `}`, and referenced by its bare name. arguments are\ndeclared in the signature (name is optional, name: <default> is\noptional with a default, name! is required) and referenced in the\nbody with $ (threshold $edge). it renders against a snapshot of\nthe canvas as it was before the sub started; inner lines run\nserially, each with its own blend; the group result blends back\ninto the snapshot with the blend on the reference line. a sub is\nsealed: inner lines only ever see the previous layer's output,\nnever the sub's base. an alias is a parametrized single effect —\n`alias <name> <effect> <param> <value> ...` — with `?` (or\n`?name`) where a value is supplied at the use site; a `?` hole is\noptional — leave it out and the parameter is omitted. `?` is for\naliases only; subs use declared arguments and $. layers, subs and\naliases share one namespace per file; a name is only ever one\nkind of thing. definitions count 0 toward the 20-layer cap; a sub\nreference counts the layers its expansion produces. definitions\nmay nest inside a sub body; they register in the one global\nnamespace at their file position.\n\nerrors are dsl:line:col: message, with a \"did you mean\" suggestion\nwhere the registry can offer one. parsing is tolerant per line:\nparse_layers returns every error it found, so the ide can show\nthem all at once; compile_dsl raises DslValidationError carrying\nthe list (a ValueError subclass, so existing `except ValueError`\nhandling still works, with str() as the first error).",
    "symbols": [
     {
      "name": "_tokenize",
      "kind": "function",
      "signature": "_tokenize(raw, lineno)",
      "doc": "one physical line -> [(text, line, col)]. delimiters are\ntheir own tokens; everything else is a whitespace-delimited\nrun. `40%..80%` stays one token — `.` is not a delimiter.",
-     "line": 116
+     "line": 117
     },
     {
      "name": "_slice_lines",
      "kind": "function",
      "signature": "_slice_lines(lines, sl, sc, el, ec)",
      "doc": "raw text strictly between two positions: just after the\ncharacter at (sl, sc) and just before the character at (el,\nec). lines is a dict {lineno: raw} (or a list of (lineno,\nraw) pairs); columns are 1-based. used for a parenthesised\nlayer's inner text, which the serialiser re-emits verbatim —\nnewlines and indentation as written.",
-     "line": 124
+     "line": 125
+    },
+    {
+     "name": "_spelled_bounds",
+     "kind": "function",
+     "signature": "_spelled_bounds(ranges)",
+     "doc": "generated bounds are floats throughout; spell them by slot\ntype (int slots get int bounds) so range errors read exactly\nas they did from the hand tables — `bands is 0, outside its\nrange 1 to 100`, not `1.0 to 100.0`. values are unchanged;\nonly the bound spelling in messages is pinned.",
+     "line": 168
     },
     {
      "name": "_registry",
      "kind": "function",
      "signature": "_registry()",
-     "doc": "primitives.json, cached. None when the file cannot be found —\nthe parser then validates names against the engine signatures\nonly, and skips enum-value checks. the registry ships as package\ndata (gigglebitch/primitives.json); a repo-root primitives.json\nnext to the package is the legacy fallback for a source checkout\nthat predates the split.",
-     "line": 217
+     "doc": "primitives.json, cached. None when the file cannot be found —\nthe parser then validates names against the engine signatures\nonly, and skips enum-value checks. the registry is generated\nfrom declaration.json by bacchus-nauer (spec §4.12) and ships\nas package data (gigglebitch/primitives.json); there is no\nsecond copy to fall back to.",
+     "line": 195
     },
     {
      "name": "_effect_params",
      "kind": "function",
      "signature": "_effect_params(effect_name)",
      "doc": "{param name: spec dict} for an effect, from the registry when\navailable, else from the engine constructor signature. the union\nmatters: the engine accepts parameters the registry does not\ndocument (font_size), and the registry documents parameters the\nengine has — a name is valid if either source knows it.",
-     "line": 240
+     "line": 214
     },
     {
      "name": "_single_param",
      "kind": "function",
      "signature": "_single_param(effect_name)",
      "doc": "the effect's only parameter name when it has exactly one,\nelse None. the registry is authoritative (11 of 29 effects\nhave exactly one registry param); the engine signature is\nthe fallback when the registry does not know the effect. a\nbare value on a flat layer line (`mirror vertical`,\n`pixelate 12`) fills that one parameter.",
-     "line": 266
+     "line": 240
     },
     {
      "name": "_suggest",
      "kind": "function",
      "signature": "_suggest(word, candidates)",
      "doc": "closest valid name, or None. one best match within edit\ndistance — the same rule the bot's /dsl query resolution uses.",
-     "line": 283
+     "line": 257
     },
     {
      "name": "DslError",
      "kind": "class",
      "signature": "class DslError(ValueError)",
-     "doc": "one parse error, with its position. format() is the\nfile:line:col form the ide and the bot print.",
-     "line": 292
+     "doc": "one parse error, with its position. format() is the\nfile:line:col form the ide and the bot print. code is the\nstable machine code (bacchus-nauer spec §6.6 — codes are api,\nmessage text may improve freely): the fixture families are\nclassified at their raise sites (unknown-prim,\nunknown-parameter, unknown-enum-value, unknown-reference,\nout-of-range, duplicate-definition); anything not yet\nclassified carries the generic \"dsl-error\".",
+     "line": 266
     },
     {
      "name": "DslError.__init__",
      "kind": "method",
-     "signature": "__init__(self, message, line, col=1)",
+     "signature": "__init__(self, message, line, col=1, code='dsl-error')",
      "doc": null,
-     "line": 296
+     "line": 276
     },
     {
      "name": "DslError.format",
      "kind": "method",
      "signature": "format(self)",
      "doc": null,
-     "line": 302
+     "line": 283
     },
     {
      "name": "DslValidationError",
      "kind": "class",
      "signature": "class DslValidationError(ValueError)",
      "doc": "the whole parse failed. carries every error found, so the\nide can show them all; str() is the first one.",
-     "line": 306
+     "line": 287
     },
     {
      "name": "DslValidationError.__init__",
      "kind": "method",
      "signature": "__init__(self, errors)",
      "doc": null,
-     "line": 310
+     "line": 291
     },
     {
      "name": "DslValidationError.format_all",
      "kind": "method",
      "signature": "format_all(self)",
      "doc": null,
-     "line": 314
+     "line": 295
     },
     {
      "name": "ParamValue",
      "kind": "class",
      "signature": "class ParamValue(object)",
      "doc": "one parameter as written and as resolved. raw is the exact\ntoken(s) the user wrote (50%, 1/2, 40%..80%) — the serialiser\nwrites raw back, so switching views never rewrites the text.\nvalue is the resolved number / string / bool (ranges already\nrolled from the seed).",
-     "line": 318
+     "line": 299
     },
     {
      "name": "ParamValue.__init__",
      "kind": "method",
      "signature": "__init__(self, raw, value)",
      "doc": null,
-     "line": 327
+     "line": 308
     },
     {
      "name": "Placeholder",
      "kind": "class",
      "signature": "class Placeholder(object)",
      "doc": "a `?` placeholder in an alias definition. name is None for\nan anonymous `?`, or the name for `?name`. index is its\nposition in the definition's placeholder list (definition\norder). a placeholder is optional: an unfilled one omits the\nparameter, and extra values at the use site are dropped\nsilently.",
-     "line": 332
+     "line": 313
     },
     {
      "name": "Placeholder.__init__",
      "kind": "method",
      "signature": "__init__(self, name=None, index=0)",
      "doc": null,
-     "line": 341
+     "line": 322
     },
     {
      "name": "Placeholder.__repr__",
      "kind": "method",
      "signature": "__repr__(self)",
      "doc": null,
-     "line": 345
+     "line": 326
     },
     {
      "name": "ArgRef",
      "kind": "class",
      "signature": "class ArgRef(object)",
      "doc": "a `$name` reference to a sub's declared argument, in a\ntemplate layer's params, fade opacity or blend name. at\nexpansion it resolves against the use site's bound values: a\nParamValue is used as the parameter, an empty (None) argument\nomits the parameter (or the blend name, which falls back to\nnormal).",
-     "line": 349
+     "line": 330
     },
     {
      "name": "ArgRef.__init__",
      "kind": "method",
      "signature": "__init__(self, name)",
      "doc": null,
-     "line": 358
+     "line": 339
     },
     {
      "name": "ArgRef.__repr__",
      "kind": "method",
      "signature": "__repr__(self)",
      "doc": null,
-     "line": 361
+     "line": 342
     },
     {
      "name": "SubDef",
      "kind": "class",
      "signature": "class SubDef(object)",
      "doc": "a sub definition: name, the declared arguments (ordered\nlist of dicts {name, default, required} — default is the raw\ntoken or None, required means it must be supplied at every use\nsite), the template inner layers (model Layers, some carrying\nArgRef params or args), the argument slots (arg name -> list of\n{effect, param, spec} — every parameter slot the argument\nfills, for use-site validation), the definition line, and the\nraw definition text (header through `}`, for serialisation).",
-     "line": 365
+     "line": 346
     },
     {
      "name": "SubDef.__init__",
      "kind": "method",
      "signature": "__init__(self, name, args, template, slots, line, text)",
      "doc": null,
-     "line": 376
+     "line": 357
     },
     {
      "name": "AliasDef",
      "kind": "class",
      "signature": "class AliasDef(object)",
      "doc": "an alias definition: one real effect, its params (fixed\nParamValues and Placeholders), the ordered placeholder\ndescriptors, the definition line, and the raw line text.",
-     "line": 389
+     "line": 370
     },
     {
      "name": "AliasDef.__init__",
      "kind": "method",
      "signature": "__init__(self, name, effect, params, placeholders, line, text)",
      "doc": null,
-     "line": 395
+     "line": 376
     },
     {
      "name": "Layer",
      "kind": "class",
      "signature": "class Layer(object)",
      "doc": "one layer in the model. kind is 'effect' (a real layer),\n'use' (a named-layer reference), 'use_preset' (a preset\nreference), 'sub_ref' (a sub reference), 'alias' (an\nalias use, bare or `layer` form) or 'layer_ref' (a bare\nreference to a named layer). use forms carry their expansion\nin `expanded` so compile can flatten them and the serialiser\ncan still write the reference back. an expansion is a list of\nops: (\"fx\", layer), (\"enter\",) or (\"exit\", blend_name,\nopacity).",
-     "line": 405
+     "line": 386
     },
     {
      "name": "Layer.__init__",
      "kind": "method",
      "signature": "__init__(self, kind='effect', effect=None, params=None, name=None, fade_blend='normal', fade_opacity=None, fade_word='fade', use_name=None, preset_name=None, expanded=None, sub_name=None, alias_name=None, args=None, form=None, arg_fills=None, fade_written=False, layer_keyword=True, paren_text=None, bare_param=None)",
      "doc": null,
-     "line": 422
+     "line": 403
     },
     {
      "name": "Layer.fade_value",
      "kind": "method",
      "signature": "fade_value(self)",
      "doc": null,
-     "line": 471
+     "line": 452
     },
     {
      "name": "_check_range",
      "kind": "function",
      "signature": "_check_range(f, what, line, col, rng)",
      "doc": "a resolved number against its documented range. hi None\nmeans no cap. raises DslError naming the parameter.",
-     "line": 475
+     "line": 456
     },
     {
      "name": "_parse_number",
      "kind": "function",
      "signature": "_parse_number(tok, what, line, col, percent_range=None, allow_px=False, plain_range=None)",
      "doc": "one numeric token -> a number. tok may be a percent (50%),\na fraction (1/2), a pixel value (10px, only when allow_px), or\na bare number. a % is checked against percent_range; every\nother spelling is checked against plain_range (the same table\n— 60% and 0.6 share a fate). raises DslError naming the problem.",
-     "line": 485
+     "line": 466
     },
     {
      "name": "_parse_value",
      "kind": "function",
      "signature": "_parse_value(tok, rng, fx_name, param, spec, line, col, display=None)",
      "doc": "one parameter value token (or an a..b range) -> ParamValue.\nranges roll from rng now, deterministically per seed. display\noverrides the name in error messages (a sub/alias reference\nnames the sub, e.g. `celshade threshold ...`, while the range\nlookup still uses the real effect).",
-     "line": 539
+     "line": 521
     },
     {
      "name": "_parse_fade_bare",
      "kind": "function",
      "signature": "_parse_fade_bare(tokens, i, lineno)",
      "doc": "tokens[i] is a blend name with no fade/blend keyword before\nit — the keyword-less blend after a closing paren\n(`blur(radius: 8) normal 50%`). returns (blend,\nParamValue|None, next_i). the opacity after the blend is\noptional (default 1.0) and may be a percent, a fraction, or a\nplain number.",
-     "line": 589
+     "line": 571
     },
     {
      "name": "_parse_fade",
      "kind": "function",
      "signature": "_parse_fade(tokens, i, lineno)",
      "doc": "tokens[i] is 'blend' or 'fade' — the two words mean exactly\nthe same thing. returns (blend, ParamValue|None, next_i).\nthe opacity after the blend is optional (default 1.0) and may be\na percent, a fraction, or a plain number.",
-     "line": 611
+     "line": 593
     },
     {
      "name": "_placeholder_name",
      "kind": "function",
      "signature": "_placeholder_name(tok)",
      "doc": "a `?` or `?name` token -> the placeholder name (None for an\nanonymous `?`), or None if the token is not a placeholder.\ncallers check tok.startswith(\"?\") first to tell a malformed\nplaceholder (`?Foo`) from a plain value.",
-     "line": 645
+     "line": 627
     },
     {
      "name": "_token_plausible_for",
      "kind": "function",
      "signature": "_token_plausible_for(tok, spec)",
      "doc": "is tok a plausible value for a parameter with this registry\nspec? used only to tell a `name value` pair's name apart from\na positional value on a sub/alias reference line — a token\nthat cannot be a value for the next placeholder must be a\nname. never rolls rng and never raises.",
-     "line": 656
+     "line": 638
     },
     {
      "name": "_scan_paren_pairs",
      "kind": "function",
      "signature": "_scan_paren_pairs(tokens, i, effect, lines, allow_bare=False)",
      "doc": "tokens[i] is `(`. scan `name: value` pairs to the matching\n`)`. returns (pairs, next_i, (open_line, open_col),\n(close_line, close_col)); pairs is [(name, nline, ncol, value,\nvline, vcol)] in order, with name None for a bare positional\nvalue (only when allow_bare — a sub call, `celshade(30%)`,\nwhere a bare value fills the next unfilled argument; a filter's\nparens are a named-arg map and never take bare values).\nenforces the separator rule: pairs are separated by a comma, a\nnewline, or both — never neither. a single pair needs no\nseparator; a trailing comma/newline before `)` is fine. raises\nDslError per §2.8 (missing colon, missing value, missing\nseparator, unclosed paren). lines is the {lineno: raw} map, for\nquoting the offending text in the missing-separator error.",
-     "line": 693
+     "line": 675
     },
     {
      "name": "_scan_paren_pairs._unclosed",
      "kind": "function",
      "signature": "_unclosed()",
      "doc": null,
-     "line": 714
+     "line": 696
     },
     {
      "name": "_logical_lines",
      "kind": "function",
      "signature": "_logical_lines(lines)",
      "doc": "group physical lines into logical lines: a line with an\nunbalanced `(` joins with the following lines until the\nparens balance (or EOF). returns [(start_lineno,\n[(lineno, raw), ...])] for non-blank, non-comment lines.\na `#` starts a comment that runs to the end of the line —\nat the start of a line or trailing after code — so the code\npart is what is grouped and tokenized, and a `#` inside a\ncomment can never unbalance a paren span or be read as a\ntoken. blank lines (code part empty) are skipped — they carry\nno tokens, and a newline separator is read off token line\nnumbers, so skipping them changes nothing. a lone `}` line\nis never joined into a paren span: it closes a sub, and the\nunclosed paren is the paren scanner's error, not a swallowed\nbrace. token columns are unchanged: the comment sits after\nthe code, so nothing before it moves.",
-     "line": 796
+     "line": 778
     },
     {
      "name": "_Parser",
      "kind": "class",
      "signature": "class _Parser(object)",
      "doc": "one parse of one text. keeps the rng, the named layers, the\npreset stack (cycle guard) and the error list. also the\nsub/alias namespace (self.subs, self.aliases) and the\ndefinition list (self.definitions, in definition order), and\nthe sub body being parsed right now (self._body, None at\nthe top level).",
-     "line": 836
+     "line": 818
     },
     {
      "name": "_Parser.__init__",
      "kind": "function",
      "signature": "__init__(self, seed=0, preset_resolver=None)",
      "doc": null,
-     "line": 844
+     "line": 826
     },
     {
      "name": "_Parser._rng_for_values",
      "kind": "function",
      "signature": "_rng_for_values(self)",
      "doc": "the rng a value roll draws from right now: the\ndefinition rng while a definition is being parsed (its\nranges are template constants), the shared stream\notherwise (top-level layers and use sites, in flattened\norder).",
-     "line": 891
+     "line": 873
     },
     {
      "name": "_Parser._check_cap",
      "kind": "function",
      "signature": "_check_cap(self, n, lineno, col)",
      "doc": null,
-     "line": 901
+     "line": 883
     },
     {
      "name": "_Parser._register_placeholder",
      "kind": "function",
      "signature": "_register_placeholder(self, name, effect, param, spec, lineno, col)",
      "doc": "record a placeholder in the definition being parsed.\nreturns its index in the sink. a named placeholder given\ntwice in one definition is an error (a `name value` pair\nmust fill exactly one placeholder).",
-     "line": 910
+     "line": 892
     },
     {
      "name": "_Parser._placeholder_desc",
      "kind": "function",
      "signature": "_placeholder_desc(self, effect, param)",
      "doc": "the descriptor for a placeholder slot: effect, param and\nthe registry spec, so a filled value can be validated\nagainst the real parameter at the use site.",
-     "line": 928
+     "line": 910
     },
     {
      "name": "_Parser._lookup_name",
      "kind": "function",
      "signature": "_lookup_name(self, name)",
      "doc": "a bare name -> (kind, object) from the sub-local scope\nfirst, then the file namespace. kind is \"layer\", \"sub\"\nor \"alias\". None when the name is not defined.",
-     "line": 936
+     "line": 918
     },
     {
      "name": "_Parser._all_names",
      "kind": "function",
      "signature": "_all_names(self)",
      "doc": "every name the file knows, for did-you-mean.",
-     "line": 952
+     "line": 934
     },
     {
      "name": "_Parser._tokens_of",
      "kind": "function",
      "signature": "_tokens_of(group)",
      "doc": "[(text, line, col)] for a logical line's physical lines.",
-     "line": 960
+     "line": 942
     },
     {
      "name": "_Parser._collect_body",
      "kind": "function",
      "signature": "_collect_body(entries, i)",
      "doc": "collect the body of a sub definition from entries[i:]\n(a list of (lineno, group) pairs): up to the lone `}` that\nbalances the header's `{`. a nested `sub ... {` header\ndeepens the count, so a nested definition's `}` does not\nclose the outer one. returns (body, closed, next_i). a\nlone `}` inside a paren span is part of the span, never a\nclose (see _logical_lines).",
-     "line": 968
+     "line": 950
     },
     {
      "name": "_Parser.parse_text",
      "kind": "function",
      "signature": "parse_text(self, text, stack=())",
      "doc": null,
-     "line": 993
+     "line": 975
     },
     {
      "name": "_Parser._parse_sub",
      "kind": "function",
      "signature": "_parse_sub(self, tokens, lineno, raw_header, body, closed, stack)",
      "doc": "tokens is the `sub <name>[(<arg>, ...)] {` header line;\nbody is the list of (lineno, [(lineno, raw), ...]) logical\nlines inside, closed whether the balancing `}` was found.\nregisters the SubDef, or records errors and registers\nnothing. nested `sub` / `alias` lines inside the body are\ndefinitions in their own right — they register globally\nat their file position, not in this template.",
-     "line": 1052
+     "line": 1034
     },
     {
      "name": "_Parser._scan_fade",
      "kind": "function",
      "signature": "_scan_fade(layer, add)",
      "doc": "ArgRef slots in a layer's fade: a `$` opacity fills a\nblend-opacity slot, a `$` blend name fills a blend-name\nslot (whose values are the blend names).",
-     "line": 1272
+     "line": 1255
     },
     {
      "name": "_Parser._collect_arg_slots",
      "kind": "function",
      "signature": "_collect_arg_slots(self, template)",
      "doc": "arg name -> [{effect, param, spec}] for a sub template:\nevery parameter slot each declared argument fills. an\nargument that fills a slot of an inner sub inherits that\ninner argument's slots, so a value is validated against\nevery parameter it reaches.",
-     "line": 1288
+     "line": 1271
     },
     {
      "name": "_Parser._collect_arg_slots.add",
      "kind": "function",
      "signature": "add(arg, slot)",
      "doc": null,
-     "line": 1296
+     "line": 1279
     },
     {
      "name": "_Parser._parse_alias",
      "kind": "function",
      "signature": "_parse_alias(self, tokens, lineno, raw, lines=None)",
      "doc": "tokens[0] is 'alias'. `alias <name> <effect> <param>\n<value-or-?> ...` — one real effect, local to the file.\nthe params may also be written parenthesised:\n`alias softblur blur(radius: ?, mode: gaussian)`.\nreturns the AliasDef, or None (errors recorded).",
-     "line": 1341
+     "line": 1324
     },
     {
      "name": "_Parser._parse_dollar",
      "kind": "function",
      "signature": "_parse_dollar(self, tok, lineno, col)",
      "doc": "a `$name` value token -> ParamValue(ArgRef). valid only\nin a value slot inside a sub body; a `$name` that is not a\ndeclared argument of that sub, or a `$` anywhere else, is\nan error. a bare `$` (or `$` + an invalid name) is never a\nreference: `unexpected token '$'`.",
-     "line": 1484
+     "line": 1468
     },
     {
      "name": "_Parser._parse_opacity_token",
      "kind": "function",
      "signature": "_parse_opacity_token(self, otok, oline, ocol)",
      "doc": "one blend-opacity token -> ParamValue. `$name` is an\nargument reference (sub bodies only), `?` a placeholder\n(alias definitions only), anything else a number 0–1.",
-     "line": 1503
+     "line": 1487
     },
     {
      "name": "_Parser._parse_blend_name",
      "kind": "function",
      "signature": "_parse_blend_name(self, btok, bline, bcol)",
      "doc": "one blend name token -> the name. `$name` is an argument\nreference (sub bodies only — validated here, resolved at\nexpansion); a plain name must be a known blend.",
-     "line": 1537
+     "line": 1521
     },
     {
      "name": "_Parser._parse_fade_ctx",
      "kind": "function",
      "signature": "_parse_fade_ctx(self, tokens, i, lineno)",
      "doc": "_parse_fade, plus `$` / `?` in the blend name and\nopacity slots inside a definition (spec §1.3). returns\n(blend, ParamValue|None, next_i) — the blend is the literal\nname, or `$name` for an argument reference (resolved at\nexpansion).",
-     "line": 1553
+     "line": 1537
     },
     {
      "name": "_Parser._parse_fade_bare_ctx",
      "kind": "function",
      "signature": "_parse_fade_bare_ctx(self, tokens, i, lineno)",
      "doc": "_parse_fade_bare, plus `$` / `?` in the blend name and\nopacity slots inside a definition (spec §1.3).",
-     "line": 1571
+     "line": 1555
     },
     {
      "name": "_Parser._parse_param_value",
      "kind": "function",
      "signature": "_parse_param_value(self, effect, param, vtok, vline, vcol, spec)",
      "doc": "validate one parameter value token -> ParamValue.\nhandles `_` (error), `$` argument references (sub bodies\nonly — a `$name` outside a sub body is the \"not valid\nhere\" error), `?` placeholders (alias definitions only —\na `?` in a sub body is the alias-only error), enum\nvalues, and numeric values via _parse_value. raises\nDslError.",
-     "line": 1584
+     "line": 1568
     },
     {
      "name": "_Parser._parse_palette_mode_value",
      "kind": "function",
      "signature": "_parse_palette_mode_value(self, mtok, mline, mcol, effect)",
      "doc": "a palette mode value token -> ParamValue. `$` is an\nargument reference (sub bodies only); `?` registers a\nplaceholder of the enclosing alias definition; otherwise\nthe mode must be one of ramp/density/second/bag.",
-     "line": 1634
+     "line": 1618
     },
     {
      "name": "_Parser._resolve_fill",
      "kind": "function",
      "signature": "_resolve_fill(self, desc, tok, lineno, col, owner)",
      "doc": "validate one filled value against the placeholder's\nparameter (effect/param/spec from the descriptor) and\nreturn its ParamValue. ranges roll from the shared rng.\nowner is the sub/alias name, so errors read e.g.\n`celshade threshold is 150%, outside its range 0.0 to 1.0`.\na `$name` value is an argument reference of the enclosing\nsub (passed through, not validated here — the outer use\nsite validates it against this slot).",
-     "line": 1672
+     "line": 1656
     },
     {
      "name": "_Parser._flat_items",
      "kind": "function",
      "signature": "_flat_items(args, by_name)",
      "doc": "raw (token, col) args on a flat reference line ->\nstructured items: (\"pos\", tok, col) or (\"name\", name, ncol,\ntok, col). a token matching a declared name (and followed\nby another token) is a `name value` pair; anything else is\npositional. the binder decides, from the next unfilled\nslot, whether a positional token that cannot be a value\nmust be an unknown name.",
-     "line": 1712
+     "line": 1697
     },
     {
      "name": "_Parser._check_value_token",
      "kind": "function",
      "signature": "_check_value_token(self, tok, lineno, col)",
      "doc": "a value token that is never a value: `->` is not syntax,\nand `?` is for alias definitions, not use sites.",
-     "line": 1733
+     "line": 1718
     },
     {
      "name": "_Parser._value_plausible",
      "kind": "function",
      "signature": "_value_plausible(self, subdef, arg_name, tok)",
      "doc": "is tok a plausible value for this argument? a word where\na number belongs is a name, not a value — the binder treats\nit as an unknown argument name instead of miscounting the\nargs. an argument with no slots (unused) accepts anything.",
-     "line": 1749
+     "line": 1734
     },
     {
      "name": "_Parser._resolve_arg_value",
      "kind": "function",
      "signature": "_resolve_arg_value(self, subdef, arg_name, tok, lineno, col)",
      "doc": "validate one value token against every parameter slot an\nargument fills, and return its ParamValue. an argument with\nno slots (unused) takes the token as written — there is\nnothing to check it against, and it is never rendered.",
-     "line": 1759
+     "line": 1744
     },
     {
      "name": "_Parser._bind_one_value",
      "kind": "function",
      "signature": "_bind_one_value(self, subdef, arg_name, tok, lineno, col)",
      "doc": "one supplied value token for one sub argument ->\nParamValue (validated against every slot the argument\nfills) or ArgRef (a `$name` pass-through from an enclosing\nsub).",
-     "line": 1774
+     "line": 1759
     },
     {
      "name": "_Parser._bind_sub_args",
      "kind": "function",
      "signature": "_bind_sub_args(self, subdef, items, lineno, name_col)",
      "doc": "bind the use-site items of a sub reference to its\ndeclared arguments. items is [(\"pos\", tok, col) |\n(\"name\", name, ncol, tok, col)]. returns {arg name:\nParamValue | ArgRef | None} — a supplied or defaulted value\n(validated against every slot the argument fills), an\nArgRef pass-through from an enclosing sub, or None for an\nempty optional argument (the parameter is omitted).\nraises DslError per §1.2: unknown argument name, double\nfill, extra values, a required argument left out.",
-     "line": 1785
+     "line": 1770
     },
     {
      "name": "_Parser._bind_alias_one",
      "kind": "function",
      "signature": "_bind_alias_one(self, alias, idx, tok, lineno, col)",
      "doc": "one supplied value token for one alias hole ->\nParamValue (validated against the hole's parameter) or\nArgRef (a `$name` pass-through from an enclosing sub).",
-     "line": 1851
+     "line": 1836
     },
     {
      "name": "_Parser._bind_alias_args",
      "kind": "function",
      "signature": "_bind_alias_args(self, alias, items, lineno, name_col)",
      "doc": "bind the use-site items of an alias reference to its `?`\nholes. items is [(\"pos\", tok, col) | (\"name\", name, ncol,\ntok, col)]. returns {placeholder index: ParamValue | ArgRef\n| None} — a filled hole, an ArgRef pass-through from an\nenclosing sub, or None for an unfilled hole (the parameter\nis omitted, §3.2). too many values are dropped silently;\ntoo few leave the holes out. raises DslError for an unknown\nhole name or a double fill.",
-     "line": 1861
+     "line": 1846
     },
     {
      "name": "_Parser._resolve_blend_name",
      "kind": "function",
      "signature": "_resolve_blend_name(blend, fills)",
      "doc": "a template layer's blend name with a `$` argument\nreference resolved against fills (arg name -> ParamValue |\nNone). an empty argument falls back to normal.",
-     "line": 1928
+     "line": 1913
     },
     {
      "name": "_Parser._substitute_layer",
      "kind": "function",
      "signature": "_substitute_layer(self, layer, fills, lineno, col)",
      "doc": "a copy of a template effect layer with its argument\nreferences resolved from fills (arg name -> ParamValue, or\nNone for an empty argument — the parameter is omitted) and\nits ranges re-rolled from the shared rng, so a sub used\ntwice rolls differently. the copy is unnamed — a template\nlayer's name is only for use inside its own sub.",
-     "line": 1939
+     "line": 1924
     },
     {
      "name": "_Parser._expand_template_layer",
      "kind": "function",
      "signature": "_expand_template_layer(self, layer, fills, lineno, col, depth, expanding)",
      "doc": "expand one template layer (from a sub body) into its\nops, filling argument references from fills. lineno/col are\nthe reference line that triggered this expansion — errors\npoint at the use site.",
-     "line": 1973
+     "line": 1958
     },
     {
      "name": "_Parser._concrete_alias",
      "kind": "function",
      "signature": "_concrete_alias(self, alias, arg_fills, fills, lineno, col)",
      "doc": "the concrete effect layer for an alias use. arg_fills\nmaps the alias's placeholder index -> ParamValue, ArgRef\nor None; fills maps the enclosing sub's argument name ->\nParamValue or None (empty at the top level). an unfilled\nhole omits the parameter (§3.2); an ArgRef resolves\nagainst the enclosing sub's fills.",
-     "line": 2038
+     "line": 2023
     },
     {
      "name": "_Parser._expand_sub",
      "kind": "function",
      "signature": "_expand_sub(self, subdef, fills, lineno, col, depth, expanding, fade_blend, fade_opacity_value)",
      "doc": "expand a sub reference into its ops: (\"enter\",), the\ninner layers in definition order, then (\"exit\", blend,\nopacity). depth is the nesting depth of sub references\n(a top-level reference is 1, max 3); expanding is the\ntuple of sub names on the current expansion chain (a\ncycle guard — define-before-use makes a cycle impossible\nexcept by self-reference, which is caught at definition\ntime, but the guard stands).",
-     "line": 2060
+     "line": 2045
     },
     {
      "name": "_Parser._parse_reference",
      "kind": "function",
      "signature": "_parse_reference(self, tokens, lineno, resolved, stack, lines=None)",
      "doc": "a bare-name reference line: `celshade`, `celshade 30%`,\n`celshade(edge: 30%)`, `celshade threshold 30% fade screen\n50%`, `softblur radius 8`, `grain fade overlay 40%`,\n`grain as copy`. resolved is the (kind, object) from\n_lookup_name. inside a sub body the reference is validated\nbut not expanded (the template keeps it, with its bound\nargs); at the top level it expands now. a sub or alias call\nmay be parenthesised, with named and positional arguments\n(§1.2); the blend follows the `)` with the keyword optional.",
-     "line": 2086
+     "line": 2071
     },
     {
      "name": "_Parser._parse_use",
      "kind": "function",
      "signature": "_parse_use(self, tokens, lineno, stack)",
      "doc": "tokens[0] is 'use'. returns a Layer of kind use/use_preset.",
-     "line": 2286
+     "line": 2271
     },
     {
      "name": "_Parser._parse_alias_layer",
      "kind": "function",
      "signature": "_parse_alias_layer(self, rest, i, alias_name, as_name, lineno, stack)",
      "doc": "`layer <alias> <param> <value> ... [fade ...] [as <name>]`\n— the alias layer form. the param pairs fill the alias's\nplaceholders by parameter name; a parameter that is not a\nplaceholder of the alias is an error. a hole left out is\nomitted (§3.2), not an error. inside a sub body the use is\na template layer (expanded at the outer use site); at the\ntop level the concrete layer is built now.",
-     "line": 2359
+     "line": 2345
     },
     {
      "name": "_Parser._parse_line",
      "kind": "function",
      "signature": "_parse_line(self, tokens, lineno, stack, lines=None)",
      "doc": "one logical line. the `layer` keyword is optional — a\nline starting with an effect name is a layer; `layer use\n<name>`, `layer <alias> ...` and `layer <name> as <effect>\n...` keep their keyworded forms. an effect may be written\nflat (`blur radius 8`) or parenthesised\n(`blur(radius: 8)`); a bare value on a flat line fills the\neffect's only parameter (`mirror vertical`). lines is the\n{lineno: raw} map for the logical line, for paren text.\na bare name that is both an effect and a file-defined\nsub/alias/layer resolves to the definition, with a\nwarning (§1.3) — `layer` is the escape hatch.",
-     "line": 2469
+     "line": 2456
     },
     {
      "name": "_Parser._parse_effect_layer",
      "kind": "function",
      "signature": "_parse_effect_layer(self, tokens, i, effect, name, lineno, stack, layer_keyword, lines)",
      "doc": "an effect layer's parameters onward: tokens is the token\nlist (the effect name is at index i - 1), i is the first\nparameter token. flat (`blur radius 8`) or parenthesised\n(`blur(radius: 8)`); a bare value on a flat line fills the\neffect's only parameter (`mirror vertical`). returns the\nLayer, with form/layer_keyword/paren_text set so the\nserialiser re-emits the line as written.",
-     "line": 2625
+     "line": 2612
     },
     {
      "name": "_flatten_layer",
      "kind": "function",
      "signature": "_flatten_layer(layer)",
      "doc": "expand one model layer into the render ops it renders as.\nan op is (\"fx\", layer) for an effect layer, (\"enter\",) for a\nsub entry, (\"exit\", blend_name, opacity) for a sub exit.\na use form's expanded already holds ops.",
-     "line": 2817
+     "line": 2805
     },
     {
      "name": "_flatten",
      "kind": "function",
      "signature": "_flatten(layers)",
      "doc": null,
-     "line": 2827
+     "line": 2815
     },
     {
      "name": "parse_layers",
      "kind": "function",
      "signature": "parse_layers(text, seed=0, preset_resolver=None)",
      "doc": "parse dsl text into (model layers, errors). tolerant per line:\nevery bad line is reported, good lines still parse. an empty\ntext is not an error here — compile_dsl rejects it.",
-     "line": 2834
+     "line": 2822
     },
     {
      "name": "parse_document",
      "kind": "function",
      "signature": "parse_document(text, seed=0, preset_resolver=None)",
      "doc": "parse dsl text into (model layers, definitions, errors).\ndefinitions is the ordered list of {\"kind\", \"name\", \"line\",\n\"text\"} — sub and alias definitions, in definition order.\nparse_layers is the same parse without the definitions.",
-     "line": 2843
+     "line": 2831
     },
     {
      "name": "compile_dsl",
      "kind": "function",
      "signature": "compile_dsl(text, seed=0, history_depth=2, preset_resolver=None)",
      "doc": "compile dsl text into a Pipeline. raises DslValidationError\n(a ValueError) carrying every error found, or ValueError on an\nempty text. ranges roll deterministically from the seed.",
-     "line": 2853
+     "line": 2841
     },
     {
      "name": "count_layers",
      "kind": "function",
      "signature": "count_layers(text)",
      "doc": "how many layer lines the text has (use lines count once here;\nthe parser enforces the 20 cap after expansion). sub and\nalias definitions count 0 — the header, the body lines, the\nclosing brace and alias definition lines are not layers.",
-     "line": 2896
+     "line": 2884
     },
     {
      "name": "serialize_layer",
      "kind": "function",
      "signature": "serialize_layer(layer)",
      "doc": "one model layer back to dsl text. values are written exactly\nas the user wrote them (50% stays 50%, 1/2 stays 1/2); a layer\nthe graphical view built writes its values plainly. a reference\nline's fade is written only when it was given on the line —\na missing fade means the referenced item's own fade applies.",
-     "line": 2925
+     "line": 2913
     },
     {
      "name": "serialize_layers",
      "kind": "function",
      "signature": "serialize_layers(layers)",
      "doc": "the model back to dsl text, one line per layer.",
-     "line": 3021
+     "line": 3009
     },
     {
      "name": "serialize_document",
      "kind": "function",
      "signature": "serialize_document(layers, definitions)",
      "doc": "the model back to dsl text, definitions first (in\ndefinition order, verbatim), then the layers. a document\nthat round-trips through parse_document keeps its\ndefinitions.",
-     "line": 3027
+     "line": 3015
     }
    ]
   },
@@ -2016,8 +2028,8 @@
   }
  ],
  "stats": {
-  "modules": 11,
-  "symbols": 278,
-  "documented": 162
+  "modules": 12,
+  "symbols": 279,
+  "documented": 163
  }
 }
